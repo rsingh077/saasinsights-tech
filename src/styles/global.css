@@ -55,15 +55,11 @@
   }
 
   body {
-    @apply bg-neutral-50 text-neutral-600 font-body antialiased;
-    font-size: var(--text-base);
-    line-height: var(--leading-normal);
+    @apply bg-neutral-50 text-neutral-700 font-body antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
     margin: 0;
     min-height: 100vh;
-  }
-
-  ::selection {
-    @apply bg-brand-200 text-brand-900;
   }
 
   ::selection {
@@ -85,7 +81,7 @@
 
   /* Typography base */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display text-neutral-900 font-bold tracking-tight;
+    @apply font-display text-neutral-900 font-semibold tracking-tight;
   }
 
   h1 { @apply text-4xl md:text-5xl leading-tight; }
@@ -96,7 +92,7 @@
   h6 { @apply text-base md:text-lg leading-snug; }
 
   p {
-    @apply text-base leading-normal text-neutral-600;
+    @apply text-base leading-relaxed text-neutral-700;
     margin-bottom: 1.5rem;
   }
 
@@ -134,7 +130,7 @@
   }
 
   li {
-    @apply leading-normal text-neutral-600;
+    @apply leading-relaxed text-neutral-700;
   }
 
   /* Images */
@@ -152,7 +148,7 @@
   }
 
   td {
-    @apply p-3 border-b border-neutral-100 text-neutral-600;
+    @apply p-3 border-b border-neutral-100 text-neutral-700;
   }
 
   tr:hover td {
@@ -222,7 +218,7 @@
   }
 
   .tool-card__name {
-    @apply font-display text-lg md:text-xl font-semibold text-neutral-900 leading-snug;
+    @apply font-display text-lg font-semibold text-neutral-900 leading-snug;
   }
 
   .tool-card__tagline {
@@ -282,7 +278,7 @@
 
   /* Score Badge */
   .score-badge {
-    @apply inline-flex items-center justify-center w-14 h-14 rounded-score text-xl font-bold text-white font-display;
+    @apply inline-flex items-center justify-center w-12 h-12 rounded-score text-lg font-bold text-white font-display;
   }
 
   .score-badge-excellent {
@@ -315,7 +311,7 @@
   }
 
   .comparison-table td {
-    @apply p-3 border-b border-neutral-100 text-neutral-600;
+    @apply p-3 border-b border-neutral-100 text-neutral-700;
   }
 
   .comparison-table tr:hover td {
@@ -340,7 +336,7 @@
   }
 
   .nav-top__logo {
-    @apply font-display text-2xl font-bold text-neutral-900;
+    @apply font-display text-xl font-bold text-neutral-900;
   }
 
   .nav-top__link {
@@ -366,7 +362,7 @@
 
   /* Hero Section */
   .hero {
-    @apply px-4 md:px-8 py-20 md:py-32 lg:py-40 text-center bg-gradient-to-b from-neutral-50 to-white;
+    @apply px-4 md:px-8 py-16 md:py-24 lg:py-32 text-center bg-gradient-to-b from-neutral-50 to-white;
   }
 
   .hero__tag {
@@ -374,28 +370,28 @@
   }
 
   .hero__title {
-    @apply font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight tracking-tight mx-auto mb-6 max-w-3xl;
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight tracking-tight mx-auto mb-6 max-w-3xl;
   }
 
   .hero__subtitle {
-    @apply font-body text-xl md:text-2xl text-neutral-600 leading-normal mx-auto mb-10 max-w-2xl;
+    @apply font-body text-lg md:text-xl text-neutral-600 leading-normal mx-auto mb-8 max-w-2xl;
   }
 
   .hero__search {
-    @apply max-w-xl mx-auto mb-10;
+    @apply max-w-xl mx-auto mb-8;
   }
 
   .hero__trust {
-    @apply mt-12 text-sm text-neutral-500;
+    @apply mt-8 text-sm text-neutral-500;
   }
 
   /* Article/Review Layout */
   .article {
-    @apply max-w-article mx-auto px-4 md:px-8 py-12 md:py-20;
+    @apply max-w-article mx-auto px-4 md:px-8 py-12 md:py-16;
   }
 
   .article__header {
-    @apply mb-10 md:mb-14;
+    @apply mb-8 md:mb-12;
   }
 
   .article__meta {
@@ -403,11 +399,11 @@
   }
 
   .article__title {
-    @apply font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight tracking-tight mb-6;
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight tracking-tight mb-6;
   }
 
   .article__dek {
-    @apply font-editorial text-xl md:text-2xl text-neutral-600 leading-relaxed border-l-3 border-brand-500 pl-4 my-8;
+    @apply font-editorial text-lg md:text-xl text-neutral-600 leading-relaxed border-l-3 border-brand-500 pl-4 my-8;
   }
 
   .article__byline {
@@ -415,15 +411,15 @@
   }
 
   .article__content {
-    @apply font-editorial text-lg text-neutral-700 leading-relaxed;
+    @apply font-editorial text-base text-neutral-700 leading-relaxed max-w-prose;
   }
 
   .article__content h2 {
-    @apply font-display text-2xl md:text-3xl font-bold text-neutral-900 mt-14 mb-4;
+    @apply font-display text-2xl font-bold text-neutral-900 mt-12 mb-4;
   }
 
   .article__content h3 {
-    @apply font-display text-xl md:text-2xl font-semibold text-neutral-900 mt-10 mb-3;
+    @apply font-display text-xl font-semibold text-neutral-900 mt-10 mb-3;
   }
 
   .article__content p {
@@ -448,7 +444,7 @@
 
   /* Footer */
   .footer {
-    @apply bg-neutral-950 text-neutral-400 px-4 md:px-8 py-20 md:py-32;
+    @apply bg-neutral-950 text-neutral-400 px-4 md:px-8 py-16 md:py-24;
   }
 
   .footer__grid {
@@ -460,7 +456,7 @@
   }
 
   .footer__logo {
-    @apply font-display text-2xl md:text-3xl font-bold text-white;
+    @apply font-display text-2xl font-bold text-white;
   }
 
   .footer__tagline {
@@ -542,7 +538,7 @@
 
   /* Search input */
   .search-input {
-    @apply w-full px-4 py-3.5 text-base bg-white border border-neutral-300 rounded-lg placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition-all duration-fast;
+    @apply w-full px-4 py-3 text-base bg-white border border-neutral-300 rounded-lg placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition-all duration-fast;
   }
 
   .search-input-wrapper {
@@ -605,15 +601,15 @@
 
   /* Section spacing */
   .section {
-    @apply py-12 md:py-16 lg:py-20 xl:py-24;
+    @apply py-10 md:py-14 lg:py-16 xl:py-20;
   }
 
   .section-sm {
-    @apply py-8 md:py-12 lg:py-16;
+    @apply py-6 md:py-10 lg:py-12;
   }
 
   .section-lg {
-    @apply py-16 md:py-24 lg:py-32 xl:py-40;
+    @apply py-14 md:py-20 lg:py-24 xl:py-32;
   }
 
   /* TOC Sidebar */
@@ -733,6 +729,7 @@
   .icon-md { @apply w-5 h-5; }
   .icon-lg { @apply w-6 h-6; }
   .icon-xl { @apply w-8 h-8; }
+  .icon-2xl { @apply w-10 h-10; }
 
   /* Visually hidden */
   .sr-only {

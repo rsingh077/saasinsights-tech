@@ -7,6 +7,7 @@ interface Props {
   ctaSecondary?: { text: string; href: string };
   trustText?: string;
   trustLogos?: string[];
+  searchPlaceholder?: string;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   ctaSecondary = { text: 'See Methodology', href: '/methodology' },
   trustText = 'Trusted by 50,000+ readers monthly',
   trustLogos = [],
+  searchPlaceholder = 'Search tools, comparisons, reviews...',
 } = Astro.props;
 ---
 
@@ -37,12 +39,12 @@ const {
       <input
         type="search"
         class="search-input"
-        placeholder="Search tools, comparisons, reviews..."
+        placeholder={searchPlaceholder}
         aria-label="Search SaaS tools"
       />
     </div>
 
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
       <a href={ctaPrimary.href} class="btn-affiliate btn-lg w-full sm:w-auto">{ctaPrimary.text}</a>
       <a href={ctaSecondary.href} class="btn-secondary btn-lg w-full sm:w-auto">{ctaSecondary.text}</a>
     </div>

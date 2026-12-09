@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '@/utils';
 ---
 
 <header class="nav-top" role="banner">
-  <div class="container mx-auto px-4 md:px-6 lg:px-8 h-full flex items-center justify-between">
+  <div class="container mx-auto h-full flex items-center justify-between">
     <!-- Logo -->
     <a href="/" class="nav-top__logo flex items-center gap-2" aria-label="SaaSInsights.tech Home">
       <svg class="icon-lg text-brand-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -41,7 +41,7 @@ import { SITE_CONFIG } from '@/utils';
 
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="lg:hidden hidden border-t border-neutral-200 bg-white py-4">
-    <nav class="container mx-auto px-4 flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
+    <nav class="container mx-auto flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
       {SITE_CONFIG.navItems.map(item => (
         <a href={item.href} class="nav-top__link px-2 py-2">{item.label}</a>
       ))}

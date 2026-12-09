@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
+import { SITE_CONFIG } from '@/utils';
 ---
 
 <BaseLayout
@@ -41,7 +42,19 @@ import Hero from '@/components/Hero.astro';
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="comparisons-grid">
-        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="crm">
+        {SITE_CONFIG.categories.map((cat, i) => (
+          <a href={`/categories/${cat.slug}`} class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" key={i}>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="badge badge-category">{cat.name} <span class="text-xs text-neutral-500">({cat.count} tools)</span></span>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">{cat.name} Comparisons</h3>
+            <p class="text-neutral-600 mb-4">{cat.description}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-neutral-700">View Comparison →</span>
+            </div>
+          </a>
+        ))}
+        <a href="/comparisons/hubspot-vs-salesforce" class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
           <div class="flex items-center gap-3 mb-4">
             <span class="badge badge-category">CRM</span>
             <time class="text-sm text-neutral-500">Updated Dec 2024</time>
@@ -55,41 +68,9 @@ import Hero from '@/components/Hero.astro';
             </div>
             <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm">Read Comparison →</a>
           </div>
-        </article>
+        </a>
 
-        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="crm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">CRM</span>
-            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
-          </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Pipedrive vs Close</h3>
-          <p class="text-neutral-600 mb-4">Visual pipeline management vs built-in calling & sequences. The sales-focused CRM showdown.</p>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="score-badge score-badge-great text-xs">8.9</span>
-              <span class="score-badge score-badge-good text-xs">8.5</span>
-            </div>
-            <a href="/comparisons/pipedrive-vs-close" class="btn-primary btn-sm">Read Comparison →</a>
-          </div>
-        </article>
-
-        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="crm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">CRM</span>
-            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
-          </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">HubSpot vs Pipedrive</h3>
-          <p class="text-neutral-600 mb-4">Marketing + sales all-in-one vs pure sales pipeline focus. Which fits your growth stage?</p>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="score-badge score-badge-excellent text-xs">9.4</span>
-              <span class="score-badge score-badge-great text-xs">8.9</span>
-            </div>
-            <a href="/comparisons/hubspot-vs-pipedrive" class="btn-primary btn-sm">Read Comparison →</a>
-          </div>
-        </article>
-
-        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="pm">
+        <a href="/comparisons/notion-vs-clickup" class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
           <div class="flex items-center gap-3 mb-4">
             <span class="badge badge-category">Project Management</span>
             <time class="text-sm text-neutral-500">Updated Dec 2024</time>
@@ -103,44 +84,7 @@ import Hero from '@/components/Hero.astro';
             </div>
             <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm">Read Comparison →</a>
           </div>
-        </article>
-
-        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="pm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Project Management</span>
-            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
-          </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Linear vs Jira</h3>
-          <p class="text-neutral-600 mb-4">Modern, fast issue tracking vs enterprise powerhouse. Speed and UX vs customization depth.</p>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="score-badge score-badge-excellent text-xs">9.3</span>
-              <span class="score-badge score-badge-good text-xs">7.8</span>
-            </div>
-            <a href="/comparisons/linear-vs-jira" class="btn-primary btn-sm">Read Comparison →</a>
-          </div>
-        </article>
-
-        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="pm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Project Management</span>
-            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
-          </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Asana vs Monday.com</h3>
-          <p class="text-neutral-600 mb-4">Team collaboration focus vs visual workflow builder. Two giants of modern PM compared.</p>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="score-badge score-badge-great text-xs">8.5</span>
-              <span class="score-badge score-badge-great text-xs">8.3</span>
-            </div>
-            <a href="/comparisons/asana-vs-monday" class="btn-primary btn-sm">Read Comparison →</a>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="text-center mt-10">
-        <button id="load-more" class="btn-secondary btn-lg" style="display: none;">Load More Comparisons</button>
+        </a>
       </div>
     </div>
   </section>
@@ -150,18 +94,40 @@ import Hero from '@/components/Hero.astro';
     <div class="container mx-auto">
       <h2 id="by-category-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Browse by Category</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <a href="/categories/crm#comparisons" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-2">CRM Comparisons</h3>
-          <p class="text-neutral-600 mb-4">3 comparisons: HubSpot vs Salesforce, Pipedrive vs Close, HubSpot vs Pipedrive</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">View CRM Comparisons →</span>
-        </a>
-        <a href="/categories/project-management#comparisons" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-2">Project Management</h3>
-          <p class="text-neutral-600 mb-4">4 comparisons: Notion vs ClickUp, Linear vs Jira, Asana vs Monday, Linear vs ClickUp</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">View PM Comparisons →</span>
-        </a>
+        {SITE_CONFIG.categories.slice(0, 3).map(cat => (
+          <a href={`/categories/${cat.slug}`} class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-100 flex items-center justify-center group-hover:bg-brand-200 transition-colors">
+              <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
+                {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
+                {cat.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
+                {cat.icon === 'bar-chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
+                {cat.icon === 'code' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />}
+                {cat.icon === 'sparkles' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M5 21v-4M3 19h4M21 3v4M19 5h4M21 21v-4M19 19h4M8 12l2-2 2 2M16 12l2 2-2 2" />}
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
+            <p class="text-sm text-neutral-500 mb-3">{cat.count} tools reviewed</p>
+            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} →</span>
+          </a>
+        ))}
+        {SITE_CONFIG.categories.slice(3).map(cat => (
+          <a href={`/categories/${cat.slug}`} class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-100 flex items-center justify-center group-hover:bg-brand-200 transition-colors">
+              <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
+                {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
+                {cat.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
+                {cat.icon === 'bar-chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
+                {cat.icon === 'code' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />}
+                {cat.icon === 'sparkles' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M5 21v-4M3 19h4M21 3v4M19 5h4M21 21v-4M19 19h4M8 12l2-2 2 2M16 12l2 2-2 2" />}
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
+            <p class="text-sm text-neutral-500 mb-3">{cat.count} tools reviewed</p>
+            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} →</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -178,34 +144,4 @@ import Hero from '@/components/Hero.astro';
       </form>
     </div>
   </section>
-
-  <script is:inline>
-    // Client-side filtering for comparisons
-    const filterButtons = document.querySelectorAll('[data-filter]');
-    const comparisonCards = document.querySelectorAll('.comparison-card');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-
-        // Update active button
-        filterButtons.forEach(b => {
-          b.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
-          b.classList.add('bg-transparent', 'text-brand-600', 'border-brand-300');
-        });
-        btn.classList.remove('bg-transparent', 'text-brand-600', 'border-brand-300');
-        btn.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
-
-        // Filter cards
-        comparisonCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'block';
-            card.classList.add('reveal', 'visible');
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-  </script>
 </BaseLayout>

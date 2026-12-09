@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "type": "review",
+    "title": "HubSpot CRM Review: The Complete 2024 Analysis",
+    "description": "Powerful free tier, excellent automation, but gets pricey at scale. Our 40-hour hands-on test.",
+    "category": "CRM",
+    "score": 9.4,
+    "url": "/reviews/hubspot",
+    "tags": []
+  },
+  {
+    "type": "review",
+    "title": "Notion Review: The Ultimate Workspace for 2024",
+    "description": "Incredible flexibility, generous free plan, but a learning curve. Our deep dive after 100+ hours of daily use.",
+    "category": "Project Management",
+    "score": 9.1,
+    "url": "/reviews/notion",
+    "tags": []
+  },
+  {
+    "type": "comparison",
+    "title": "HubSpot vs Salesforce: Which CRM Wins in 2024?",
+    "description": "Compare HubSpot vs Salesforce side-by-side. Pricing, features, pros/cons, and our expert verdict. Updated for 2024.",
+    "category": "CRM",
+    "url": "/comparisons/hubspot-vs-salesforce",
+    "tags": []
+  },
+  {
+    "type": "comparison",
+    "title": "Notion vs ClickUp: Best All-in-One Workspace?",
+    "description": "Notion vs ClickUp compared: flexibility vs features, pricing, databases, project views, automation. Updated 2024.",
+    "category": "Project Management",
+    "url": "/comparisons/notion-vs-clickup",
+    "tags": []
+  },
+  {
+    "type": "alternative",
+    "title": "Best Alternatives to HubSpot in 2024 — Top 10 Options Compared",
+    "description": "Looking for cheaper, simpler, or more powerful alternatives to HubSpot? We tested 15 CRM tools to find the best options for every use case and budget.",
+    "category": "CRM",
+    "url": "/alternatives/to-hubspot",
+    "tags": []
+  },
+  {
+    "type": "alternative",
+    "title": "Best Alternatives to Salesforce in 2024 â€” Top 10 Options Compared",
+    "description": "Salesforce is powerful but complex and expensive. Here are the best alternatives for teams that don't need enterprise-grade customization.",
+    "category": "CRM",
+    "url": "/alternatives/to-salesforce",
+    "tags": []
+  },
+  {
+    "type": "category",
+    "title": "CRM",
+    "description": "Customer Relationship Management software helps you manage contacts, track deals, and automate sales workflows.",
+    "category": "CRM",
+    "url": "/categories/crm",
+    "tags": []
+  },
+  {
+    "type": "category",
+    "title": "Project Management",
+    "description": "Project management tools help teams plan, track, and collaborate on work. From simple task lists to complex portfolio management.",
+    "category": "Project Management",
+    "url": "/categories/project-management",
+    "tags": []
+  }
+]
