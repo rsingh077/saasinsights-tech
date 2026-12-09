@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout
+  title="Affiliate Disclosure — SaaSInsights.tech"
+  description="Our affiliate relationship transparency. How we earn revenue, what it means for our reviews, and your rights as a reader."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <main class="article">
+    <header class="article__header">
+      <h1 class="article__title">Affiliate Disclosure</h1>
+      <p class="article__dek">Full transparency about how we make money and what it means for our editorial independence.</p>
+    </header>
+
+    <section class="article__content">
+      <h2>The Short Version</h2>
+      <p>We earn a commission when you click certain links on our site and make a purchase. This does not cost you anything extra. We only recommend tools we've genuinely tested and believe in.</p>
+
+      <h2>How It Works</h2>
+      <p>When you click an affiliate link (marked with ↗) and purchase a subscription, the vendor pays us a percentage of that sale. This is standard practice in software publishing.</p>
+      <p>Typical commission rates in SaaS:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>First-year: 15-30% of subscription value</li>
+        <li>Renewals: 5-15% (sometimes lifetime)</li>
+        <li>Enterprise deals: Flat fees or custom arrangements</li>
+      </ul>
+
+      <h2>What This Means for You</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>No extra cost.</strong> You pay the same price whether you use our link or go direct.</li>
+        <li><strong>No influence on scores.</strong> We've recommended non-affiliate tools over affiliate ones when they were better.</li>
+        <li><strong>Clear labeling.</strong> Every affiliate link carries the ↗ icon and <code>rel="sponsored"</code> attribute.</li>
+        <li><strong>You can bypass us.</strong> Go direct to the vendor — we don't track you beyond the click.</li>
+      </ul>
+
+      <h2>Our Commitment to Independence</h2>
+      <p>Affiliate revenue funds our testing, but it does not buy influence. Specifically:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>We create our own test accounts — no vendor demos</li>
+        <li>We publish negative findings (cons sections are real)</li>
+        <li>We link to non-affiliate alternatives when they're better</li>
+        <li>We've turned down higher-paying partnerships for inferior tools</li>
+      </ul>
+
+      <h2>FTC Compliance</h2>
+      <p>This disclosure complies with the Federal Trade Commission's Endorsement Guides (16 CFR Part 255). The FTC requires that we disclose material connections that might affect the weight or credibility of our endorsements.</p>
+
+      <h2>Questions?</h2>
+      <p>If you have questions about our affiliate practices, email <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a>.</p>
+
+      <h2>Last Updated</h2>
+      <p>December 2024</p>
+    </section>
+  </main>
+</BaseLayout>

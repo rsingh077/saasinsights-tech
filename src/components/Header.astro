@@ -1,0 +1,54 @@
+---
+import { SITE_CONFIG } from '@/utils';
+---
+
+<header class="nav-top" role="banner">
+  <div class="container mx-auto px-4 md:px-6 lg:px-8 h-full flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="nav-top__logo flex items-center gap-2" aria-label="SaaSInsights.tech Home">
+      <svg class="icon-lg text-brand-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+      <span>SaaSInsights.tech</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-1" role="navigation" aria-label="Main navigation">
+      {SITE_CONFIG.navItems.map(item => (
+        <a href={item.href} class="nav-top__link">{item.label}</a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="/newsletter" class="btn-primary btn-sm">Subscribe</a>
+      <a href="/categories" class="btn-affiliate btn-sm">Browse Tools</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      class="lg:hidden p-2 text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-neutral-200 bg-white py-4">
+    <nav class="container mx-auto px-4 flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
+      {SITE_CONFIG.navItems.map(item => (
+        <a href={item.href} class="nav-top__link px-2 py-2">{item.label}</a>
+      ))}
+      <div class="flex flex-col gap-2 pt-4 border-t border-neutral-200">
+        <a href="/newsletter" class="btn-primary btn-sm w-full text-center">Subscribe</a>
+        <a href="/categories" class="btn-affiliate btn-sm w-full text-center">Browse Tools</a>
+      </div>
+    </nav>
+  </div>
+</header>

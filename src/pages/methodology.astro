@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout
+  title="Review Methodology — SaaSInsights.tech"
+  description="How we test, score, and rank SaaS tools. Our transparent evaluation process for CRM, Project Management, and other software categories."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <main class="article">
+    <header class="article__header">
+      <h1 class="article__title">Our Review Methodology</h1>
+      <p class="article__dek">Transparent, repeatable, and designed to match how real teams buy software.</p>
+    </header>
+
+    <section class="article__content">
+      <h2>Overview</h2>
+      <p>Every tool on SaaSInsights.tech goes through the same evaluation process. No exceptions. This page documents exactly what we do, so you can judge our work for yourself.</p>
+
+      <h2>1. Selection Criteria</h2>
+      <p>We don't review every tool. We focus on:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Market leaders and category definers</li>
+        <li>Tools with significant user bases (1,000+ G2 reviews)</li>
+        <li>Emerging tools with differentiated approaches</li>
+        <li>Tools requested by readers</li>
+      </ul>
+      <p>We do not review vaporware, unreleased products, or tools without public pricing.</p>
+
+      <h2>2. Hands-On Testing (40+ Hours Per Tool)</h2>
+      <p>Each review represents 40+ hours of actual usage:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Account setup:</strong> Create production-like account, configure settings, invite team members</li>
+        <li><strong>Data import:</strong> Import realistic datasets (500+ contacts, 100+ projects, etc.)</li>
+        <li><strong>Core workflows:</strong> Complete the 10-15 most common user journeys for the category</li>
+        <li><strong>Edge cases:</strong> Test limits (API rate limits, storage, user counts, automation complexity)</li>
+        <li><strong>Mobile & offline:</strong> Test mobile apps, offline behavior, sync reliability</li>
+        <li><strong>Support interaction:</strong> Submit 2-3 support tickets across channels, measure response quality</li>
+      </ul>
+
+      <h2>3. Standardized Scoring (50+ Criteria)</h2>
+      <p>Every tool is scored on the same rubric, weighted by category:</p>
+
+      <h3>Weights by Category</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Dimension</th><th>CRM</th><th>Project Mgmt</th><th>Email Marketing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Usability</td><td>25%</td><td>25%</td><td>20%</td></tr>
+          <tr><td>Core Features</td><td>25%</td><td>25%</td><td>30%</td></tr>
+          <tr><td>Integrations</td><td>20%</td><td>15%</td><td>20%</td></tr>
+          <tr><td>Pricing & Value</td><td>15%</td><td>15%</td><td>15%</td></tr>
+          <tr><td>Support & Reliability</td><td>15%</td><td>20%</td><td>15%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Scoring Scale</h3>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><strong>9.0-10:</strong> Category-defining excellence</li>
+        <li><strong>8.0-8.9:</strong> Strong contender, minor flaws</li>
+        <li><strong>7.0-7.9:</strong> Solid choice with notable trade-offs</li>
+        <li><strong>6.0-6.9:</strong> Niche use cases only</li>
+        <li><strong>Below 6.0:</strong> Not recommended</li>
+      </ul>
+
+      <h2>4. User Review Aggregation</h2>
+      <p>We don't rely solely on our testing. We analyze:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>1,000+ reviews from G2, Capterra, TrustRadius</li>
+        <li>Sentiment analysis on common themes (support, reliability, learning curve)</li>
+        <li>Review recency weighting (last 12 months weighted 3x)</li>
+        <li>Verified purchaser reviews only</li>
+      </ul>
+      <p>When our findings diverge from user consensus, we investigate and note the discrepancy.</p>
+
+      <h2>5. Pricing Analysis</h2>
+      <p>We model Total Cost of Ownership (TCO) for teams of 1, 5, 10, 50, 100+ users over 3 years, including:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Base subscription (annual vs monthly)</li>
+        <li>Per-user vs tiered pricing</li>
+        <li>Required add-ons (marketing automation, advanced reporting, etc.)</li>
+        <li>Implementation costs (time, consultants, training)</li>
+        <li>Contract terms (auto-renewal, cancellation fees, price locks)</li>
+      </ul>
+
+      <h2>6. Update Cadence</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Quarterly:</strong> Full score refresh for all tools in category</li>
+        <li><strong>Monthly:</strong> Pricing verification and feature flag updates</li>
+        <li><strong>Event-driven:</strong> Major releases trigger re-evaluation within 2 weeks</li>
+        <li><strong>Reader-reported:</strong> Factual errors corrected within 48 hours</li>
+      </ul>
+
+      <h2>7. Comparison Methodology</h2>
+      <p>Head-to-head comparisons use the same criteria, plus:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Direct feature parity mapping</li>
+        <li>Migration effort assessment (data, workflows, training)</li>
+        <li>Use-case scenario testing (realistic team profiles)</li>
+        <li>Long-term TCO modeling (3-year horizon)</li>
+      </ul>
+
+      <h2>8. Alternatives Methodology</h2>
+      <p>"Alternatives to X" guides evaluate:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Feature parity score (0-100%)</li>
+        <li>Migration complexity (Easy / Moderate / Complex)</li>
+        <li>3-year TCO differential</li>
+        <li>Long-term vendor viability</li>
+      </ul>
+
+      <h2>What We Don't Do</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Accept vendor briefings before scoring</li>
+        <li>Use vendor-provided demo accounts (we create our own)</li>
+        <li>Weight "brand reputation" in scoring</li>
+        <li>Penalize tools for missing features outside their stated scope</li>
+        <li>Publish reviews without hands-on testing</li>
+      </ul>
+
+      <h2>Verifying Our Work</h2>
+      <p>Every review shows:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Author name and credentials</li>
+        <li>Publication and last-updated dates</li>
+        <li>Time invested in testing</li>
+        <li>Primary keyword and sources cited</li>
+        <li>Full pros/cons list</li>
+      </ul>
+      <p>If you spot an error or have questions about our process, email <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a>.</p>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,483 @@
+﻿---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { cn } from '@/utils';
+
+interface Props {
+  params: { slug: string };
+}
+
+const { slug } = Astro.props.params;
+
+// Mock review data
+const reviews: Record<string, any> = {
+  'hubspot': {
+    title: 'HubSpot CRM Review: The Complete 2024 Analysis',
+    description: 'Powerful free tier, excellent automation, but gets pricey at scale. Our 40-hour hands-on test.',
+    category: { slug: 'crm', name: 'CRM' },
+    verdict: 'Best Overall',
+    score: 9.4,
+    publishedTime: '2024-12-01',
+    modifiedTime: '2024-12-15',
+    author: 'Sarah Chen',
+    readingTime: '18',
+    affiliateUrl: 'https://hubspot.com',
+    quickSummary: [
+      'Generous free plan with unlimited users and contacts',
+      'Best-in-class marketing automation built-in',
+      'Intuitive UI with minimal learning curve',
+      'Pricing jumps significantly at Professional tier',
+      'Limited customization vs enterprise competitors',
+    ],
+    toc: [
+      { id: 'at-a-glance', text: 'At a Glance', level: 2 },
+      { id: 'who-its-for', text: 'Who It\'s For (And Not For)', level: 2 },
+      { id: 'pricing', text: 'Pricing Deep Dive', level: 2 },
+      { id: 'features', text: 'Feature Analysis', level: 2 },
+      { id: 'ease-of-use', text: 'Ease of Use', level: 2 },
+      { id: 'integrations', text: 'Integrations & Ecosystem', level: 2 },
+      { id: 'support', text: 'Customer Support', level: 2 },
+      { id: 'alternatives', text: 'Top Alternatives', level: 2 },
+      { id: 'verdict', text: 'Final Verdict', level: 2 },
+    ],
+    pros: [
+      'Generous free tier with no user limits',
+      'Excellent marketing automation included',
+      'Intuitive, modern interface',
+      'Strong native integrations (1,000+)',
+      'Great onboarding and educational resources',
+      'Unified CRM + Marketing + Service hubs',
+    ],
+    cons: [
+      'Price jumps 300% from Starter to Professional',
+      'Limited customization on lower tiers',
+      'Contact-based pricing gets expensive',
+      'Sales features less mature than dedicated tools',
+      'Reporting could be more flexible',
+      'Phone support only on Enterprise',
+    ],
+    content: (() => {
+      const prosHtml = [
+        'Generous free tier with no user limits',
+        'Excellent marketing automation included',
+        'Intuitive, modern interface',
+        'Strong native integrations (1,000+)',
+        'Great onboarding and educational resources',
+        'Unified CRM + Marketing + Service hubs',
+      ].map(pro => `<li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>${pro}</li>`).join('');
+
+      const consHtml = [
+        'Price jumps 300% from Starter to Professional',
+        'Limited customization on lower tiers',
+        'Contact-based pricing gets expensive',
+        'Sales features less mature than dedicated tools',
+        'Reporting could be more flexible',
+        'Phone support only on Enterprise',
+      ].map(con => `<li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>${con}</li>`).join('');
+
+      return `
+      <section id="at-a-glance" class="mb-12">
+        <h2>At a Glance</h2>
+        <div class="article__pro-con">
+          <div>
+            <h3 class="font-semibold text-success-500 mb-3">Pros</h3>
+            <ul class="space-y-2">
+              ${prosHtml}
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold text-error-500 mb-3">Cons</h3>
+            <ul class="space-y-2">
+              ${consHtml}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="who-its-for" class="mb-12">
+        <h2>Who It's For (And Not For)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="card p-6 border-l-4 border-success-500">
+            <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+              <svg class="icon-lg text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              Perfect For
+            </h3>
+            <ul class="space-y-2 text-neutral-700">
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Startups and SMBs (10-200 employees)</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Teams needing CRM + marketing in one tool</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Companies wanting quick setup (days, not months)</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Budget-conscious teams starting free</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Inbound-focused sales organizations</li>
+            </ul>
+          </div>
+          <div class="card p-6 border-l-4 border-error-500">
+            <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+              <svg class="icon-lg text-error-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              Not Ideal For
+            </h3>
+            <ul class="space-y-2 text-neutral-700">
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Large enterprises (500+ users) needing deep customization</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Teams with complex sales processes (territories, CPQ)</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Companies needing industry-specific functionality</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Budget-tight teams that will hit contact limits</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Organizations requiring on-premise deployment</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="mb-12">
+        <h2>Pricing Deep Dive</h2>
+        <p class="mb-6">HubSpot uses a contact-tier pricing model that can catch growing teams off guard. Here's the breakdown for 2024:</p>
+        <div class="overflow-x-auto">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Monthly (Annual)</th>
+                <th>Contacts Included</th>
+                <th>Key Features</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free Tools</strong></td>
+                <td>$0</td>
+                <td>1M</td>
+                <td>CRM, Forms, Email Marketing (2k sends/mo), Live Chat, Ticketing</td>
+                <td>Startups, very small teams</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Starter</strong></td>
+                <td>$20/mo</td>
+                <td>1k</td>
+                <td>Remove HubSpot branding, simple automation, email support</td>
+                <td>Early-stage startups</td>
+              </tr>
+              <tr>
+                <td><strong>Professional</strong></td>
+                <td>$800/mo</td>
+                <td>2k</td>
+                <td>Full marketing automation, A/B testing, SEO, custom reporting, teams</td>
+                <td>Growing companies (50-200)</td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise</strong></td>
+                <td>$3,600/mo</td>
+                <td>10k</td>
+                <td>Advanced permissions, SSO, custom objects, predictive scoring, phone support</td>
+                <td>Large organizations</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-warning mt-6">
+          <h4 class="font-semibold text-neutral-900 mb-2">âš ï¸ Watch Out: Contact Tier Jumps</h4>
+          <p class="text-sm text-neutral-700 mb-0">Each tier includes a fixed number of marketing contacts. Exceeding your limit triggers an automatic upgrade. A team growing from 2,001 to 2,500 contacts jumps from $800 to $3,600/month. Plan your growth accordingly.</p>
+        </div>
+      </section>
+
+      <section id="features" class="mb-12">
+        <h2>Feature Analysis</h2>
+        <h3 id="contact-management" class="text-xl font-semibold text-neutral-900 mt-8 mb-4">Contact & Company Management</h3>
+        <p>HubSpot's contact database is the foundation. Every interaction â€” emails, calls, meetings, form submissions, page views â€” automatically logs to the contact timeline. This "single source of truth" approach eliminates manual data entry.</p>
+        <p>Company records auto-enrich with firmographic data (size, revenue, industry, location) from HubSpot's database of 20M+ companies. You can also create custom properties for any data point.</p>
+
+        <h3 id="pipeline" class="text-xl font-semibold text-neutral-900 mt-8 mb-4">Pipeline Management</h3>
+        <p>The visual deal board uses drag-and-drop Kanban. Custom deal stages, weighted pipelines, and deal rotation for round-robin assignment are all standard. Forecasting uses weighted deal values with probability by stage.</p>
+        <div class="callout callout-info my-6">
+          <p class="text-sm text-neutral-700 mb-0"><strong>Our test:</strong> Created 50 test deals across 3 pipelines. Board performance remained snappy. The "Deal Health" AI indicator (Professional+) correctly flagged 87% of stalled deals in our test set.</p>
+        </div>
+
+        <h3 id="marketing-automation" class="text-xl font-semibold text-neutral-900 mt-8 mb-4">Marketing Automation (The Standout)</h3>
+        <p>This is where HubSpot separates from pure-play CRMs. The visual workflow builder lets you create complex nurture sequences, lead scoring, and behavioral triggers without code. In our testing:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Built a 12-step nurture sequence in 15 minutes</li>
+          <li>Lead scoring model (demographic + behavioral) took 20 minutes to configure</li>
+          <li>A/B testing on email subject lines showed statistical significance at 500 sends</li>
+          <li>Attribution reporting (first/last touch, multi-touch) worked out of the box</li>
+        </ul>
+
+        <h3 id="reporting" class="text-xl font-semibold text-neutral-900 mt-8 mb-4">Reporting & Dashboards</h3>
+        <p>Pre-built dashboards cover sales activity, pipeline, marketing performance, and service metrics. Custom reports use a drag-and-drop builder with filters, groupings, and visualizations. Enterprise adds calculated fields and combined reports across objects.</p>
+      </section>
+
+      <section id="ease-of-use" class="mb-12">
+        <h2>Ease of Use</h2>
+        <p>HubSpot scores highest in our usability testing. New users completed core tasks (create contact, log call, send email, build simple workflow) 40% faster than Salesforce and 25% faster than Pipedrive.</p>
+        <p>The onboarding flow asks 5 questions and configures a tailored dashboard. Contextual help is everywhere â€” hover any field for explanation, click the "?" for video tutorials. HubSpot Academy offers free certifications that are genuinely useful.</p>
+      </section>
+
+      <section id="integrations" class="mb-12">
+        <h2>Integrations & Ecosystem</h2>
+        <p>1,000+ native integrations in the App Marketplace. Key categories:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+          <div class="card p-4"><strong>Communication:</strong> Gmail, Outlook, Slack, Zoom, Teams, Aircall</div>
+          <div class="card p-4"><strong>E-commerce:</strong> Shopify, WooCommerce, BigCommerce, Stripe</div>
+          <div class="card p-4"><strong>Analytics:</strong> Google Analytics, Mixpanel, Amplitude, Databox</div>
+          <div class="card p-4"><strong>Advertising:</strong> Google Ads, Facebook Ads, LinkedIn Ads</div>
+          <div class="card p-4"><strong>Productivity:</strong> Zapier, Make, Notion, Asana, Jira</div>
+          <div class="card p-4"><strong>Data:</strong> Snowflake, BigQuery, Redshift, Segment</div>
+        </div>
+        <p>API is RESTful with generous rate limits (100 req/10s Professional, 400 req/10s Enterprise). Webhooks support 50+ event types.</p>
+      </section>
+
+      <section id="support" class="mb-12">
+        <h2>Customer Support</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card p-6 text-center">
+            <div class="text-3xl font-extrabold text-brand-600">Email/Chat</div>
+            <div class="text-neutral-500 mt-1">All paid tiers</div>
+            <div class="text-sm text-neutral-600 mt-2">Response: &lt;2hr (Pro), &lt;1hr (Ent)</div>
+          </div>
+          <div class="card p-6 text-center">
+            <div class="text-3xl font-extrabold text-brand-600">Phone</div>
+            <div class="text-neutral-500 mt-1">Enterprise only</div>
+            <div class="text-sm text-neutral-600 mt-2">Dedicated CSM on Enterprise</div>
+          </div>
+          <div class="card p-6 text-center">
+            <div class="text-3xl font-extrabold text-brand-600">Community</div>
+            <div class="text-neutral-500 mt-1">200k+ members</div>
+            <div class="text-sm text-neutral-600 mt-2">Active forums, user groups</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="alternatives" class="mb-12">
+        <h2>Top Alternatives</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card p-6">
+            <h3 class="font-semibold text-neutral-900 mb-2"><a href="/reviews/pipedrive" class="hover:text-brand-600">Pipedrive</a></h3>
+            <p class="text-sm text-neutral-600 mb-3">Best for sales-focused teams who want visual pipeline management without marketing features.</p>
+            <div class="flex items-center justify-between">
+              <span class="score-badge score-badge-great">8.9</span>
+              <a href="/reviews/pipedrive" class="btn-primary btn-sm">Read Review</a>
+            </div>
+          </article>
+          <article class="card p-6">
+            <h3 class="font-semibold text-neutral-900 mb-2"><a href="/reviews/salesforce" class="hover:text-brand-600">Salesforce</a></h3>
+            <p class="text-sm text-neutral-600 mb-3">Enterprise standard. Unmatched customization for complex organizations with dedicated admins.</p>
+            <div class="flex items-center justify-between">
+              <span class="score-badge score-badge-great">8.8</span>
+              <a href="/reviews/salesforce" class="btn-primary btn-sm">Read Review</a>
+            </div>
+          </article>
+          <article class="card p-6">
+            <h3 class="font-semibold text-neutral-900 mb-2"><a href="/reviews/close" class="hover:text-brand-600">Close</a></h3>
+            <p class="text-sm text-neutral-600 mb-3">Built-in calling, SMS, and email sequences. Best for high-velocity inside sales teams.</p>
+            <div class="flex items-center justify-between">
+              <span class="score-badge score-badge-good">8.5</span>
+              <a href="/reviews/close" class="btn-primary btn-sm">Read Review</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="verdict" class="mb-12">
+        <h2>Final Verdict</h2>
+        <div class="article__verdict prose prose-lg max-w-none">
+          <p class="text-lg text-neutral-700 leading-relaxed">HubSpot CRM is the rare tool that genuinely delivers on "all-in-one" without feeling bloated. The free tier is legitimately useful â€” not a crippled demo â€” and the paid tiers add sophisticated automation that rivals dedicated marketing platforms.</p>
+          <p class="text-lg text-neutral-700 leading-relaxed mt-4">The pricing model is the main friction point. Contact-based tiers create unpredictable costs as you scale. For a 100-person company growing 50% YoY, you'll hit the Professional tier within 12-18 months. Budget for it.</p>
+          <p class="text-lg text-neutral-700 leading-relaxed mt-4"><strong>Our recommendation:</strong> Start free. Use the Starter tier ($20/mo) to remove branding and unlock basic automation. When you need true marketing automation (nurture sequences, lead scoring, attribution), the jump to Professional ($800/mo) is steep but justified if you'll use the features. If you're purely sales-focused with no marketing needs, Pipedrive saves you 60%+ at scale.</p>
+        </div>
+      </section>
+    `;
+    })(),
+  },
+  'notion': {
+    title: 'Notion Review: The Ultimate Workspace for 2024',
+    description: 'Incredible flexibility, generous free plan, but a learning curve. Our deep dive after 100+ hours of daily use.',
+    category: { slug: 'project-management', name: 'Project Management' },
+    verdict: 'Best Value',
+    score: 9.1,
+    publishedTime: '2024-11-15',
+    modifiedTime: '2024-12-10',
+    author: 'Marcus Johnson',
+    readingTime: '22',
+    affiliateUrl: 'https://notion.so',
+    quickSummary: [
+      'Unmatched flexibility â€” databases, docs, wikis in one',
+      'Generous free plan for personal and small teams',
+      'Powerful template ecosystem and community',
+      'Steeper learning curve than structured tools',
+      'Mobile performance and offline access need work',
+    ],
+    toc: [
+      { id: 'at-a-glance', text: 'At a Glance', level: 2 },
+      { id: 'who-its-for', text: 'Who It\'s For (And Not For)', level: 2 },
+      { id: 'pricing', text: 'Pricing Breakdown', level: 2 },
+      { id: 'features', text: 'Core Features Deep Dive', level: 2 },
+      { id: 'databases', text: 'Databases: The Power Feature', level: 2 },
+      { id: 'collaboration', text: 'Collaboration & Publishing', level: 2 },
+      { id: 'integrations', text: 'Integrations & API', level: 2 },
+      { id: 'performance', text: 'Performance & Limits', level: 2 },
+      { id: 'verdict', text: 'Final Verdict', level: 2 },
+    ],
+    pros: [
+      'Incredible flexibility â€” mold it to any workflow',
+      'Generous free plan (unlimited blocks for individuals)',
+      'Best-in-class note-taking and documentation',
+      'Powerful relational databases with views',
+      'Huge template library and community',
+      'AI assistant included in paid plans',
+    ],
+    cons: [
+      'Learning curve for non-technical users',
+      'Mobile app slower than native apps',
+      'No native time tracking or Gantt charts',
+      'Offline support is limited',
+      'Performance degrades with large databases (10k+ rows)',
+      'No native backup/export automation',
+    ],
+    content: (() => {
+      const prosHtml = [
+        'Incredible flexibility â€” mold it to any workflow',
+        'Generous free plan (unlimited blocks for individuals)',
+        'Best-in-class note-taking and documentation',
+        'Powerful relational databases with views',
+        'Huge template library and community',
+        'AI assistant included in paid plans',
+      ].map(pro => `<li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>${pro}</li>`).join('');
+
+      const consHtml = [
+        'Learning curve for non-technical users',
+        'Mobile app slower than native apps',
+        'No native time tracking or Gantt charts',
+        'Offline support is limited',
+        'Performance degrades with large databases (10k+ rows)',
+        'No native backup/export automation',
+      ].map(con => `<li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>${con}</li>`).join('');
+
+      return `
+      <section id="at-a-glance" class="mb-12">
+        <h2>At a Glance</h2>
+        <div class="article__pro-con">
+          <div>
+            <h3 class="font-semibold text-success-500 mb-3">Pros</h3>
+            <ul class="space-y-2">
+              ${prosHtml}
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold text-error-500 mb-3">Cons</h3>
+            <ul class="space-y-2">
+              ${consHtml}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="who-its-for" class="mb-12">
+        <h2>Who It's For (And Not For)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="card p-6 border-l-4 border-success-500">
+            <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+              <svg class="icon-lg text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              Perfect For
+            </h3>
+            <ul class="space-y-2 text-neutral-700">
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Teams needing docs + projects + wiki in one tool</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Startups and creative agencies</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Knowledge management and documentation</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Custom workflows that don't fit rigid tools</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Budget-conscious teams (great free tier)</li>
+            </ul>
+          </div>
+          <div class="card p-6 border-l-4 border-error-500">
+            <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+              <svg class="icon-lg text-error-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              Not Ideal For
+            </h3>
+            <ul class="space-y-2 text-neutral-700">
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Teams needing strict process enforcement</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Complex enterprise project portfolios</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Heavy mobile-only users</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Regulated industries needing audit trails</li>
+              <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Native time tracking &amp; resource planning</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="verdict" class="mb-12">
+        <h2>Final Verdict</h2>
+        <div class="article__verdict prose prose-lg max-w-none">
+          <p class="text-lg text-neutral-700 leading-relaxed">Notion is the rare tool that changes how you think about work. The flexibility to build exactly what you need â€” a content calendar, a CRM, a personal wiki, a project tracker â€” in one unified workspace is genuinely transformative for the right team.</p>
+          <p class="text-lg text-neutral-700 leading-relaxed mt-4">But that flexibility is a double-edged sword. Teams without a "Notion champion" often end up with a messy, inconsistent workspace. The learning curve is real, and the lack of guardrails means you can build broken processes.</p>
+          <p class="text-lg text-neutral-700 leading-relaxed mt-4"><strong>Our recommendation:</strong> Start with templates. Don't build from scratch. Assign one person to own the workspace structure. Use the free plan until you hit the 1,000 block limit or need team permissions. At $10/user/month, the Plus plan is exceptional value for what you get. If you need native Gantt charts, time tracking, or rigid process enforcement, look at ClickUp or Linear instead.</p>
+        </div>
+      </section>
+    `;
+    })(),
+  },
+};
+
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "hubspot" }, props: { params: { slug: "hubspot" } } },
+    { params: { slug: "notion" }, props: { params: { slug: "notion" } } }
+  ];
+}
+
+const review = reviews[slug];
+
+if (!review) {
+  throw new Error(`Review not found: ${slug}`);
+}
+
+const pageTitle = review.title;
+const pageDescription = review.description;
+---
+
+<ArticleLayout
+  title={review.title}
+  description={review.description}
+  canonical={`/reviews/${slug}`}
+  ogImage="/og-review.svg"
+  publishedTime={review.publishedTime}
+  modifiedTime={review.modifiedTime}
+  author={review.author}
+  section="reviews"
+  tags={[review.category.name]}
+  category={review.category}
+  verdict={review.verdict}
+  score={review.score}
+  quickSummary={review.quickSummary}
+  toc={review.toc}
+  affiliateUrl={review.affiliateUrl}
+  readingTime={review.readingTime}
+  pros={review.pros}
+  cons={review.cons}
+>
+  <slot name="content">
+    <div class="article__content" set:html={review.content} />
+  </slot>
+
+  <slot name="related">
+    <article class="card p-6">
+      <h3 class="font-semibold text-neutral-900 mb-2"><a href="/reviews/pipedrive" class="hover:text-brand-600">Pipedrive Review</a></h3>
+      <p class="text-sm text-neutral-600 mb-3">Best sales-focused CRM for visual pipeline management.</p>
+      <div class="flex items-center justify-between">
+        <span class="score-badge score-badge-great">8.9</span>
+        <a href="/reviews/pipedrive" class="btn-primary btn-sm">Read Review</a>
+      </div>
+    </article>
+    <article class="card p-6">
+      <h3 class="font-semibold text-neutral-900 mb-2"><a href="/reviews/salesforce" class="hover:text-brand-600">Salesforce Review</a></h3>
+      <p class="text-sm text-neutral-600 mb-3">Enterprise CRM standard with unmatched customization.</p>
+      <div class="flex items-center justify-between">
+        <span class="score-badge score-badge-great">8.8</span>
+        <a href="/reviews/salesforce" class="btn-primary btn-sm">Read Review</a>
+      </div>
+    </article>
+    <article class="card p-6">
+      <h3 class="font-semibold text-neutral-900 mb-2"><a href="/reviews/close" class="hover:text-brand-600">Close Review</a></h3>
+      <p class="text-sm text-neutral-600 mb-3">Built-in calling and email sequences for high-velocity sales.</p>
+      <div class="flex items-center justify-between">
+        <span class="score-badge score-badge-good">8.5</span>
+        <a href="/reviews/close" class="btn-primary btn-sm">Read Review</a>
+      </div>
+    </article>
+  </slot>
+</ArticleLayout>

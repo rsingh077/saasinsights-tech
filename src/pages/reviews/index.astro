@@ -1,0 +1,277 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+import ToolCard from '@/components/ToolCard.astro';
+---
+
+<BaseLayout
+  title="In-Depth SaaS Reviews â€” SaaSInsights.tech"
+  description="Expert SaaS tool reviews with 40+ hours of hands-on testing. HubSpot, Notion, Linear, Salesforce, and 50+ more. Pros, cons, pricing, and verdicts."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <Hero
+    tag="50+ Reviews Â· 40+ Hours Testing Each"
+    title="In-Depth SaaS Tool Reviews"
+    subtitle="We spend 40+ hours testing each tool so you don't have to. Real workflows, real data, honest verdicts. No marketing fluff."
+    ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
+    ctaSecondary={{ text: 'See Comparisons', href: '/comparisons' }}
+    trustText="Trusted by 50,000+ readers monthly"
+  />
+
+  <!-- Latest Reviews -->
+  <section class="section bg-white" aria-labelledby="latest-reviews-heading">
+    <div class="container mx-auto">
+      <div class="mb-10">
+        <h2 id="latest-reviews-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-2">Latest Reviews</h2>
+        <p class="text-lg text-neutral-600">Our most recently updated analyses</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="reviews-grid">
+        <ToolCard
+          name="HubSpot CRM"
+          tagline="Best all-in-one CRM for growing teams"
+          rating={9.4}
+          reviewCount={1250}
+          verdict="best-overall"
+          features={["Contact Management", "Email Tracking", "Pipeline Management", "Marketing Automation", "Free Plan"]}
+          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
+          cta={{ text: 'Read Review', href: '/reviews/hubspot', affiliate: true }}
+          pros={["Generous free tier", "Excellent automation", "Great UX", "Strong integrations"]}
+          cons={["Gets expensive at scale", "Limited customization on free"]}
+          category="CRM"
+        />
+
+        <ToolCard
+          name="Notion"
+          tagline="Best flexible workspace for teams"
+          rating={9.1}
+          reviewCount={980}
+          verdict="best-value"
+          features={["Docs & Wikis", "Project Management", "Databases", "AI Assistant", "Templates"]}
+          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
+          cta={{ text: 'Read Review', href: '/reviews/notion', affiliate: true }}
+          pros={["Incredibly flexible", "Great free plan", "Powerful databases", "Active community"]}
+          cons={["Learning curve", "Mobile app slower", "No native time tracking"]}
+          category="Project Management"
+        />
+
+        <ToolCard
+          name="Linear"
+          tagline="Best issue tracking for product teams"
+          rating={9.3}
+          reviewCount={560}
+          verdict="best-startups"
+          features={["Issue Tracking", "Sprints", "Roadmaps", "Git Integration", "Keyboard-First"]}
+          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
+          cta={{ text: 'Read Review', href: '/reviews/linear', affiliate: true }}
+          pros={["Exceptional UX", "Fast performance", "Great GitHub sync", "Thoughtful design"]}
+          cons={["Less customizable", "No free private teams", "Limited reporting"]}
+          category="Project Management"
+        />
+
+        <ToolCard
+          name="Salesforce"
+          tagline="Enterprise CRM standard"
+          rating={8.8}
+          reviewCount={2100}
+          verdict="best-enterprise"
+          features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Enterprise Security"]}
+          pricing={{ startingPrice: 25, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'Read Review', href: '/reviews/salesforce', affiliate: true }}
+          pros={["Unmatched customization", "Massive ecosystem", "Powerful automation", "Enterprise-grade"]}
+          cons={["Steep learning curve", "Expensive", "Complex setup", "Overkill for small teams"]}
+          category="CRM"
+        />
+
+        <ToolCard
+          name="Pipedrive"
+          tagline="Best sales-focused CRM"
+          rating={8.9}
+          reviewCount={890}
+          verdict="best-value"
+          features={["Visual Pipeline", "Activity Reminders", "Email Integration", "Sales Reporting", "Mobile App"]}
+          pricing={{ startingPrice: 14, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'Read Review', href: '/reviews/pipedrive', affiliate: true }}
+          pros={["Intuitive pipeline view", "Great for sales teams", "Good mobile app", "Reasonable pricing"]}
+          cons={["Limited marketing features", "Basic reporting", "No free plan"]}
+          category="CRM"
+        />
+
+        <ToolCard
+          name="ClickUp"
+          tagline="Feature-packed all-in-one PM"
+          rating={8.7}
+          reviewCount={1450}
+          verdict="best-enterprise"
+          features={["Tasks & Docs", "Goals", "Time Tracking", "Whiteboards", "Automation"]}
+          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
+          cta={{ text: 'Read Review', href: '/reviews/clickup', affiliate: true }}
+          pros={["Feature-packed", "Highly customizable", "Great free plan", "All-in-one"]}
+          cons={["Overwhelming UI", "Performance issues", "Steep learning curve", "Notification overload"]}
+          category="Project Management"
+        />
+
+        <ToolCard
+          name="Salesforce"
+          tagline="Enterprise CRM standard"
+          rating={8.8}
+          reviewCount={2100}
+          verdict="best-enterprise"
+          features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Enterprise Security"]}
+          pricing={{ startingPrice: 25, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'Read Review', href: '/reviews/salesforce', affiliate: true }}
+          pros={["Unmatched customization", "Massive ecosystem", "Powerful automation", "Enterprise-grade"]}
+          cons={["Steep learning curve", "Expensive", "Complex setup", "Overkill for small teams"]}
+          category="CRM"
+        />
+
+        <ToolCard
+          name="Pipedrive"
+          tagline="Best sales-focused CRM"
+          rating={8.9}
+          reviewCount={890}
+          verdict="best-value"
+          features={["Visual Pipeline", "Activity Reminders", "Email Integration", "Sales Reporting", "Mobile App"]}
+          pricing={{ startingPrice: 14, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'Read Review', href: '/reviews/pipedrive', affiliate: true }}
+          pros={["Intuitive pipeline view", "Great for sales teams", "Good mobile app", "Reasonable pricing"]}
+          cons={["Limited marketing features", "Basic reporting", "No free plan"]}
+          category="CRM"
+        />
+      </div>
+
+      <div class="text-center mt-10">
+        <button id="load-more-reviews" class="btn-secondary btn-lg" style="display: none;">Load More Reviews</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews by Category -->
+  <section class="section bg-neutral-50" aria-labelledby="by-category-heading">
+    <div class="container mx-auto">
+      <h2 id="by-category-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Reviews by Category</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <a href="/categories/crm#reviews" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2">CRM Reviews</h3>
+          <p class="text-neutral-600 mb-4">2 reviews: HubSpot, Salesforce, Pipedrive</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read CRM Reviews â†’</span>
+        </a>
+        <a href="/categories/project-management#reviews" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2">Project Management</h3>
+          <p class="text-neutral-600 mb-4">2 reviews: Notion, Linear</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read PM Reviews â†’</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Review -->
+  <section class="section bg-brand-50" aria-labelledby="methodology-heading">
+    <div class="container mx-auto max-w-4xl">
+      <h2 id="methodology-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">How We Review</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">1</span>
+            Hands-On Testing
+          </h3>
+          <p class="text-neutral-600">We create real accounts, import real data, and use each tool for actual workflows â€” not just feature checklists.</p>
+        </div>
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">2</span>
+            Standardized Scoring
+          </h3>
+          <p class="text-neutral-600">50+ criteria across 5 dimensions: Usability, Features, Integrations, Value, Support. Weighted by category needs.</p>
+        </div>
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">3</span>
+            User Review Aggregation
+          </h3>
+          <p class="text-neutral-600">We analyze 1,000+ reviews from G2, Capterra, TrustRadius to validate our findings and catch edge cases.</p>
+        </div>
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">4</span>
+            Regular Updates
+          </h3>
+          <p class="text-neutral-600">Scores refreshed quarterly. Major feature launches trigger immediate re-evaluation. Pricing updates monthly.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <h4 class="font-semibold text-neutral-900 mb-2">ðŸ” Transparency First</h4>
+        <p class="text-sm text-neutral-700 mb-0">We earn affiliate commissions on some links. This never influences our scores or recommendations. <a href="/methodology" class="underline text-brand-600 hover:text-brand-700">Read our full methodology â†’</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
+    <div class="container mx-auto">
+      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get New Reviews Weekly</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">We publish 2-3 new in-depth reviews every month. 40+ hours of testing each.</p>
+      <form class="newsletter-form" action="/newsletter" method="POST">
+        <label for="email" class="sr-only">Email address</label>
+        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Client-side filtering and sorting for reviews
+    const categoryFilter = document.getElementById('category-filter');
+    const sortFilter = document.getElementById('sort-filter');
+    const reviewCards = document.querySelectorAll('#reviews-grid .tool-card');
+
+    function filterAndSort() {
+      const category = categoryFilter.value;
+      const sort = sortFilter.value;
+
+      let cardsArray = Array.from(reviewCards);
+
+      // Filter
+      if (category !== 'all') {
+        cardsArray = cardsArray.filter(card => {
+          const cardCategory = card.querySelector('.badge-category')?.textContent?.toLowerCase().replace(' ', '-');
+          return cardCategory === category;
+        });
+      }
+
+      // Sort
+      cardsArray.sort((a, b) => {
+        if (sort === 'score-high' || sort === 'score-low') {
+          const scoreA = parseFloat(a.querySelector('.score-badge')?.textContent || '0');
+          const scoreB = parseFloat(b.querySelector('.score-badge')?.textContent || '0');
+          return sort === 'score-high' ? scoreB - scoreA : scoreA - scoreB;
+        }
+        if (sort === 'name') {
+          const nameA = a.querySelector('.tool-card__name')?.textContent || '';
+          const nameB = b.querySelector('.tool-card__name')?.textContent || '';
+          return nameA.localeCompare(nameB);
+        }
+        return 0; // date - keep original order
+      });
+
+      // Re-append
+      const grid = document.getElementById('reviews-grid');
+      cardsArray.forEach(card => grid.appendChild(card));
+    }
+
+    categoryFilter?.addEventListener('change', filterAndSort);
+    sortFilter?.addEventListener('change', filterAndSort);
+  </script>
+</BaseLayout>

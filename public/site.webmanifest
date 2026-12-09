@@ -1,0 +1,36 @@
+{
+  "name": "SaaSInsights.tech",
+  "short_name": "SaaSInsights",
+  "description": "Expert SaaS tool comparisons, reviews, and buying guides",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "technology"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Categories",
+      "short_name": "Categories",
+      "description": "Browse all software categories",
+      "url": "/categories",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Comparisons",
+      "short_name": "Compare",
+      "description": "Side-by-side tool comparisons",
+      "url": "/comparisons",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout
+  title="Terms of Use — SaaSInsights.tech"
+  description="Terms and conditions for using SaaSInsights.tech. Please read carefully before using this website."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <main class="article">
+    <header class="article__header">
+      <h1 class="article__title">Terms of Use</h1>
+      <p class="article__dek">Last updated: December 2024</p>
+    </header>
+
+    <section class="article__content">
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing and using SaaSInsights.tech ("the Site"), you agree to be bound by these Terms of Use ("Terms"). If you do not agree, please do not use the Site.</p>
+
+      <h2>2. Use of Content</h2>
+      <p>All content on this Site — including reviews, comparisons, articles, graphics, and code — is owned by SaaSInsights.tech or its licensors and protected by copyright and intellectual property laws.</p>
+      <p>You may:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>View and read content for personal, non-commercial purposes</li>
+        <li>Share links to our content with attribution</li>
+        <li>Quote brief excerpts (under 100 words) with a link back to the source</li>
+      </ul>
+      <p>You may not:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Republish full articles without written permission</li>
+        <li>Use our content for commercial purposes</li>
+        <li>Remove copyright notices or attribution</li>
+        <li>Scrape, crawl, or extract content programmatically</li>
+        <li>Create derivative works</li>
+      </ul>
+
+      <h2>3. Affiliate Links and Recommendations</h2>
+      <p>The Site contains affiliate links. We earn commissions on qualifying purchases. Our <a href="/disclosure" class="underline text-brand-600 hover:text-brand-700">Affiliate Disclosure</a> explains this in detail.</p>
+      <p>Recommendations are based on independent testing. Affiliate status does not influence scores, rankings, or editorial decisions.</p>
+
+      <h2>4. No Professional Advice</h2>
+      <p>Content on this Site is for informational purposes only and does not constitute legal, financial, tax, or professional advice. Always consult qualified professionals for decisions affecting your business.</p>
+      <p>Software features, pricing, and terms change frequently. We strive for accuracy but cannot guarantee real-time correctness. Verify critical details with the vendor before purchasing.</p>
+
+      <h2>5. User Conduct</h2>
+      <p>You agree not to:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Violate any applicable law or regulation</li>
+        <li>Interfere with the Site's security or performance</li>
+        <li>Submit false, misleading, or harmful content through forms</li>
+        <li>Attempt to gain unauthorized access to any system</li>
+        <li>Use the Site for spam, harassment, or illegal activities</li>
+      </ul>
+
+      <h2>6. Newsletter Subscription</h2>
+      <p>By subscribing to our newsletter, you consent to receive periodic emails. You may unsubscribe at any time via the link in each email. See our <a href="/privacy" class="underline text-brand-600 hover:text-brand-700">Privacy Policy</a> for data handling details.</p>
+
+      <h2>7. Disclaimers</h2>
+      <p><strong>THE SITE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED.</strong></p>
+      <p>We do not warrant that:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>The Site will be uninterrupted, timely, secure, or error-free</li>
+        <li>Content is accurate, complete, or current</li>
+        <li>Defects will be corrected</li>
+        <li>The Site is free of viruses or harmful components</li>
+      </ul>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by law, SaaSInsights.tech shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities, arising from your use of the Site.</p>
+      <p>Our total liability shall not exceed the amount you paid to use the Site (which is zero for free access).</p>
+
+      <h2>9. Indemnification</h2>
+      <p>You agree to indemnify and hold harmless SaaSInsights.tech, its officers, employees, and affiliates from any claims, damages, or expenses arising from your violation of these Terms or misuse of the Site.</p>
+
+      <h2>10. Governing Law</h2>
+      <p>These Terms are governed by the laws of the State of Delaware, USA, without regard to conflict of law principles. Any disputes shall be resolved in the state or federal courts of Delaware.</p>
+
+      <h2>11. Changes to Terms</h2>
+      <p>We may update these Terms at any time. Continued use of the Site after changes constitutes acceptance. Material changes will be announced via site banner.</p>
+
+      <h2>12. Contact</h2>
+      <p>Questions about these Terms? Email <a href="mailto:legal@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">legal@saasinsights.tech</a>.</p>
+    </section>
+  </main>
+</BaseLayout>

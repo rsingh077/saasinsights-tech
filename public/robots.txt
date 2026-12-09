@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saasinsights.tech/sitemap-index.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /*.json$
+
+# Allow all important pages
+Allow: /categories/
+Allow: /comparisons/
+Allow: /reviews/
+Allow: /alternatives/
+Allow: /guides/

@@ -1,0 +1,481 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import ComparisonTable from '@/components/ComparisonTable.astro';
+import ToolCard from '@/components/ToolCard.astro';
+
+interface Props {
+  params: { slug: string };
+}
+
+const { slug } = Astro.props.params;
+
+// Mock comparison data
+const comparisons: Record<string, any> = {
+  'hubspot-vs-salesforce': {
+    toolA: {
+      name: 'HubSpot CRM',
+      logo: null,
+      score: 9.2,
+      tagline: 'Best all-in-one for growing teams',
+      pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
+      affiliateUrl: 'https://hubspot.com',
+      cta: { text: 'Try HubSpot Free', href: 'https://hubspot.com', affiliate: true },
+      pros: ['Generous free tier', 'Excellent marketing automation', 'Great UX', 'Strong integrations', 'All-in-one platform'],
+      cons: ['Gets expensive at scale', 'Limited customization on free', 'Contact limits on paid tiers', 'Sales features less mature'],
+    },
+    toolB: {
+      name: 'Salesforce',
+      logo: null,
+      score: 8.8,
+      tagline: 'Best enterprise CRM platform',
+      pricing: { startingPrice: 25, period: 'month', freePlan: false, freeTrial: true },
+      affiliateUrl: 'https://salesforce.com',
+      cta: { text: 'Start Free Trial', href: 'https://salesforce.com', affiliate: true },
+      pros: ['Unmatched customization', 'Massive AppExchange ecosystem', 'Powerful automation (Flow)', 'Enterprise-grade security', 'Industry-specific clouds'],
+      cons: ['Steep learning curve', 'Expensive for small teams', 'Complex setup required', 'Overkill for simple needs', 'Poor UX on legacy UI'],
+    },
+    verdict: 'HubSpot wins for SMBs and growing teams. Salesforce wins for enterprise with complex needs.',
+    quickVerdict: 'Choose HubSpot if you\'re a growing team needing marketing + sales in one platform. Choose Salesforce if you\'re an enterprise with complex customization requirements.',
+    useCases: {
+      hubspot: ['Teams under 100 users', 'Need marketing automation', 'Want quick setup', 'Budget-conscious', 'All-in-one preference'],
+      salesforce: ['Enterprise (100+ users)', 'Complex sales processes', 'Need deep customization', 'Industry-specific needs', 'Dedicated admin resources'],
+    },
+    pricingTable: [
+      { feature: 'Free Plan', hubspot: 'Yes (unlimited users)', salesforce: 'No' },
+      { feature: 'Starter Price', hubspot: '$0/mo', salesforce: '$25/user/mo' },
+      { feature: 'Professional', hubspot: '$50/user/mo', salesforce: '$80/user/mo' },
+      { feature: 'Enterprise', hubspot: '$150/user/mo', salesforce: '$165/user/mo' },
+      { feature: 'Marketing Automation', hubspot: 'Included', salesforce: 'Add-on (Marketing Cloud)' },
+      { feature: 'Custom Objects', hubspot: 'Enterprise only', salesforce: 'All paid tiers' },
+      { feature: 'API Calls/Day', hubspot: '100k-1M', salesforce: 'Up to 1M+' },
+      { feature: 'Support', hubspot: 'Email/Chat/Phone', salesforce: 'Tiered (extra cost)' },
+    ],
+    featureTable: [
+      { category: 'Contact Management', hubspot: { value: 'Excellent', check: true }, salesforce: { value: 'Excellent', check: true } },
+      { category: 'Pipeline Management', hubspot: { value: 'Visual, drag-drop', check: true }, salesforce: { value: 'Highly customizable', check: true } },
+      { category: 'Email Tracking', hubspot: { value: 'Built-in, free', check: true }, salesforce: { value: 'Requires Inbox', cross: true } },
+      { category: 'Marketing Automation', hubspot: { value: 'Visual builder', check: true }, salesforce: { value: 'Separate product', cross: true } },
+      { category: 'Reporting', hubspot: { value: 'Good dashboards', check: true }, salesforce: { value: 'Advanced (Einstein)', check: true } },
+      { category: 'Mobile App', hubspot: { value: 'Full-featured', check: true }, salesforce: { value: 'Full-featured', check: true } },
+      { category: 'Integrations', hubspot: { value: '1,000+ apps', check: true }, salesforce: { value: '4,000+ (AppExchange)', check: true } },
+      { category: 'Customization', hubspot: { value: 'Limited', cross: true }, salesforce: { value: 'Unlimited', check: true } },
+      { category: 'Implementation Time', hubspot: { value: 'Days', check: true }, salesforce: { value: 'Months', cross: true } },
+      { category: 'Learning Curve', hubspot: { value: 'Low', check: true }, salesforce: { value: 'Steep', cross: true } },
+    ],
+    g2Summary: {
+      hubspot: { rating: 4.4, reviews: 12500, easeOfUse: 8.5, support: 8.2, setup: 8.7 },
+      salesforce: { rating: 4.2, reviews: 18900, easeOfUse: 6.8, support: 7.5, setup: 5.5 },
+    },
+    category: 'CRM',
+  },
+  'notion-vs-clickup': {
+    toolA: {
+      name: 'Notion',
+      logo: null,
+      score: 9.1,
+      tagline: 'Best flexible workspace',
+      pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
+      affiliateUrl: 'https://notion.so',
+      cta: { text: 'Try Notion Free', href: 'https://notion.so', affiliate: true },
+      pros: ['Incredibly flexible', 'Great free plan', 'Powerful databases', 'Active community', 'Beautiful templates'],
+      cons: ['Learning curve', 'Mobile app slower', 'No native time tracking', 'Offline limited', 'No native Gantt'],
+    },
+    toolB: {
+      name: 'ClickUp',
+      logo: null,
+      score: 8.7,
+      tagline: 'Best feature-packed PM',
+      pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
+      affiliateUrl: 'https://clickup.com',
+      cta: { text: 'Try ClickUp Free', href: 'https://clickup.com', affiliate: true },
+      pros: ['Feature-packed', 'Highly customizable', 'Great free plan', 'All-in-one', 'Native time tracking'],
+      cons: ['Overwhelming UI', 'Performance issues', 'Steep learning curve', 'Notification overload', 'Mobile app buggy'],
+    },
+    verdict: 'Notion for flexibility and docs-first teams. ClickUp for feature-hungry project managers.',
+    quickVerdict: 'Choose Notion if you value flexibility, documentation, and a clean workspace. Choose ClickUp if you need every PM feature in one tool.',
+    useCases: {
+      notion: ['Knowledge management', 'Flexible workflows', 'Small-medium teams', 'Doc-heavy work', 'Creative teams'],
+      clickup: ['Complex project management', 'Feature completeness', 'Time tracking needs', 'Large teams', 'Agile workflows'],
+    },
+    pricingTable: [
+      { feature: 'Free Plan', notion: 'Yes (generous)', clickup: 'Yes (feature-rich)' },
+      { feature: 'Personal/Starter', notion: '$10/user/mo', clickup: '$7/user/mo' },
+      { feature: 'Team/Business', notion: '$18/user/mo', clickup: '$12/user/mo' },
+      { feature: 'Enterprise', notion: 'Custom', clickup: 'Custom' },
+      { feature: 'Databases', notion: 'Unlimited', clickup: 'Unlimited' },
+      { feature: 'File Storage', notion: 'Unlimited', clickup: '100GB+' },
+      { feature: 'Automation', notion: 'Basic', clickup: 'Advanced' },
+      { feature: 'Time Tracking', notion: 'No (3rd party)', clickup: 'Native' },
+    ],
+    featureTable: [
+      { category: 'Note-taking/Docs', notion: { value: 'Best-in-class', check: true }, clickup: { value: 'Good', check: true } },
+      { category: 'Task Management', notion: { value: 'Flexible databases', check: true }, clickup: { value: 'Structured views', check: true } },
+      { category: 'Project Views', notion: { value: 'Table, Board, List, Calendar', check: true }, clickup: { value: '15+ views', check: true } },
+      { category: 'Collaboration', notion: { value: 'Real-time, comments', check: true }, clickup: { value: 'Real-time, chat', check: true } },
+      { category: 'Templates', notion: { value: 'Huge community', check: true }, clickup: { value: 'Built-in library', check: true } },
+      { category: 'Integrations', notion: { value: 'API + Zapier', check: true }, clickup: { value: '1,000+ native', check: true } },
+      { category: 'Offline Access', notion: { value: 'Limited', cross: true }, clickup: { value: 'Better support', check: true } },
+      { category: 'Performance', notion: { value: 'Can lag large DBs', cross: true }, clickup: { value: 'Occasional issues', cross: true } },
+    ],
+    g2Summary: {
+      notion: { rating: 4.7, reviews: 5200, easeOfUse: 8.2, support: 8.0, setup: 8.5 },
+      clickup: { rating: 4.5, reviews: 8900, easeOfUse: 7.5, support: 7.8, setup: 7.2 },
+    },
+    category: 'Project Management',
+  },
+};
+
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "hubspot-vs-salesforce" }, props: { params: { slug: "hubspot-vs-salesforce" } } },
+    { params: { slug: "notion-vs-clickup" }, props: { params: { slug: "notion-vs-clickup" } } }
+  ];
+}
+
+const comparison = comparisons[slug];
+
+if (!comparison) {
+  throw new Error(`Comparison not found: ${slug}`);
+}
+
+const pageTitle = `${comparison.toolA.name} vs ${comparison.toolB.name}: Which Wins in 2024?`;
+const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.name} side-by-side. Pricing, features, pros/cons, and our expert verdict. Updated for 2024.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={`/comparisons/${slug}`}
+  ogImage="/og-comparison.svg"
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <!-- Comparison Header -->
+  <section class="bg-white border-b border-neutral-200" aria-labelledby="comparison-title">
+    <div class="container mx-auto py-12 md:py-16">
+      <Breadcrumb items={[
+        { label: 'Home', href: '/' },
+        { label: 'Comparisons', href: '/comparisons' },
+        { label: comparison.category, href: `/categories/${comparison.category.toLowerCase().replace(' ', '-')}` },
+        { label: `${comparison.toolA.name} vs ${comparison.toolB.name}` },
+      ]} />
+
+      <header class="max-w-4xl mx-auto text-center">
+        <span class="badge badge-category mb-4">Comparison Â· {comparison.category}</span>
+        <h1 id="comparison-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight mb-6">
+          {comparison.toolA.name} vs {comparison.toolB.name}
+        </h1>
+        <p class="text-xl md:text-2xl text-neutral-600 leading-normal max-w-3xl mx-auto mb-8">
+          {comparison.quickVerdict}
+        </p>
+        <p class="text-sm text-neutral-500 font-medium">
+          Updated December 2024 Â· Hands-on testing Â· 50+ criteria evaluated
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <!-- Quick Verdict Box -->
+  <section class="bg-brand-50 border-b border-brand-100 py-8" aria-labelledby="quick-verdict">
+    <div class="container mx-auto max-w-4xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center p-4 bg-white rounded-lg border border-brand-200">
+          <div class="text-4xl md:text-5xl font-extrabold text-brand-600">{comparison.toolA.score.toFixed(1)}</div>
+          <div class="text-sm font-medium text-brand-700 mt-1">{comparison.toolA.name}</div>
+          <div class="text-xs text-brand-600 mt-2">{comparison.toolA.tagline}</div>
+        </div>
+        <div class="text-center p-4 bg-white rounded-lg border border-brand-200 flex items-center justify-center">
+          <div class="text-2xl font-bold text-neutral-400">VS</div>
+        </div>
+        <div class="text-center p-4 bg-white rounded-lg border border-brand-200">
+          <div class="text-4xl md:text-5xl font-extrabold text-brand-600">{comparison.toolB.score.toFixed(1)}</div>
+          <div class="text-sm font-medium text-brand-700 mt-1">{comparison.toolB.name}</div>
+          <div class="text-xs text-brand-600 mt-2">{comparison.toolB.tagline}</div>
+        </div>
+      </div>
+      <div class="mt-6 p-4 bg-white rounded-lg border border-brand-200">
+        <p class="text-center text-neutral-700"><strong>Our Verdict:</strong> {comparison.verdict}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jump Links -->
+  <nav class="bg-white border-b border-neutral-200 sticky top-14 z-40 hidden md:block" aria-label="Comparison sections">
+    <div class="container mx-auto px-4 py-3 overflow-x-auto">
+      <ul class="flex gap-6 text-sm font-medium">
+        <li><a href="#pricing" class="text-neutral-600 hover:text-brand-600 no-underline">Pricing</a></li>
+        <li><a href="#features" class="text-neutral-600 hover:text-brand-600 no-underline">Features</a></li>
+        <li><a href="#use-cases" class="text-neutral-600 hover:text-brand-600 no-underline">Use Cases</a></li>
+        <li><a href="#reviews" class="text-neutral-600 hover:text-brand-600 no-underline">User Reviews</a></li>
+        <li><a href="#verdict" class="text-neutral-600 hover:text-brand-600 no-underline">Final Verdict</a></li>
+        <li><a href="#alternatives" class="text-neutral-600 hover:text-brand-600 no-underline">Alternatives</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Score Cards -->
+  <section class="section bg-white" aria-labelledby="scores-heading">
+    <div class="container mx-auto max-w-4xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <article class:list={['card p-8 border-2 border-brand-200', comparison.toolA.score > comparison.toolB.score && 'border-brand-500']}>
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-neutral-900">{comparison.toolA.name}</h2>
+              <p class="text-neutral-600 mt-1">{comparison.toolA.tagline}</p>
+            </div>
+            <span class={['score-badge', comparison.toolA.score >= 9.0 ? 'score-badge-excellent' : comparison.toolA.score >= 8.0 ? 'score-badge-great' : 'score-badge-good'].join(' ')}>{comparison.toolA.score.toFixed(1)}/10</span>
+          </div>
+          <div class="prose prose-sm max-w-none text-neutral-600 mb-6">
+            <p>Our top pick for most growing teams. HubSpot combines CRM, marketing automation, and sales tools in one platform with a generous free tier.</p>
+          </div>
+          <div class="space-y-3 mb-6">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-500">Starting Price</span>
+              <span class="font-semibold text-neutral-900">{comparison.toolA.pricing.startingPrice === 0 ? 'Free' : `$${comparison.toolA.pricing.startingPrice}/${comparison.toolA.pricing.period}`}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-500">Free Plan</span>
+              <span class="font-semibold text-neutral-900">{comparison.toolA.pricing.freePlan ? 'Yes' : 'No'}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-500">Free Trial</span>
+              <span class="font-semibold text-neutral-900">{comparison.toolA.pricing.freeTrial ? 'Yes' : 'No'}</span>
+            </div>
+          </div>
+          <a href={comparison.toolA.cta.href} class="btn-affiliate w-full text-center" rel="sponsored nofollow">{comparison.toolA.cta.text}</a>
+        </article>
+
+        <article class:list={['card p-8 border-2 border-brand-200', comparison.toolB.score > comparison.toolA.score && 'border-brand-500']}>
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-neutral-900">{comparison.toolB.name}</h2>
+              <p class="text-neutral-600 mt-1">{comparison.toolB.tagline}</p>
+            </div>
+            <span class={['score-badge', comparison.toolB.score >= 9.0 ? 'score-badge-excellent' : comparison.toolB.score >= 8.0 ? 'score-badge-great' : 'score-badge-good'].join(' ')}>{comparison.toolB.score.toFixed(1)}/10</span>
+          </div>
+          <div class="prose prose-sm max-w-none text-neutral-600 mb-6">
+            <p>The enterprise standard for CRM. Unmatched customization and ecosystem, but requires significant investment in setup and training.</p>
+          </div>
+          <div class="space-y-3 mb-6">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-500">Starting Price</span>
+              <span class="font-semibold text-neutral-900">{comparison.toolB.pricing.startingPrice === 0 ? 'Free' : `$${comparison.toolB.pricing.startingPrice}/${comparison.toolB.pricing.period}`}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-500">Free Plan</span>
+              <span class="font-semibold text-neutral-900">{comparison.toolB.pricing.freePlan ? 'Yes' : 'No'}</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-neutral-500">Free Trial</span>
+              <span class="font-semibold text-neutral-900">{comparison.toolB.pricing.freeTrial ? 'Yes' : 'No'}</span>
+            </div>
+          </div>
+          <a href={comparison.toolB.cta.href} class="btn-affiliate w-full text-center" rel="sponsored nofollow">{comparison.toolB.cta.text}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Comparison -->
+  <section id="pricing" class="section bg-neutral-50" aria-labelledby="pricing-heading">
+    <div class="container mx-auto max-w-5xl">
+      <h2 id="pricing-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Pricing Comparison</h2>
+      <ComparisonTable
+        headers={['Plan', comparison.toolA.name, comparison.toolB.name, 'Winner']}
+        rows={comparison.pricingTable.map(row => ({
+          name: row.feature,
+          cells: [
+            { value: row.hubspot || row[comparison.toolA.name.toLowerCase().replace(' ', '')] || row.notion || row.clickup },
+            { value: row.salesforce || row[comparison.toolB.name.toLowerCase().replace(' ', '')] || row.clickup || row.notion },
+            { value: row.hubspot && row.salesforce ? (row.hubspot.includes('Free') && !row.salesforce.includes('Free') ? comparison.toolA.name : comparison.toolB.name) : '' }
+          ]
+        }))}
+      />
+    </div>
+  </section>
+
+  <!-- Feature Comparison -->
+  <section id="features" class="section bg-white" aria-labelledby="features-heading">
+    <div class="container mx-auto max-w-5xl">
+      <h2 id="features-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Feature-by-Feature Comparison</h2>
+      <ComparisonTable
+        headers={['Category', comparison.toolA.name, comparison.toolB.name]}
+        rows={comparison.featureTable.map((row) => {
+          const toolAKey = Object.keys(row).find(k => k !== 'category' && row[k] && typeof row[k] === 'object' && 'value' in row[k]);
+          const toolBKey = Object.keys(row).find(k => k !== 'category' && k !== toolAKey && row[k] && typeof row[k] === 'object' && 'value' in row[k]);
+          return {
+            name: row.category,
+            cells: [
+              toolAKey ? { value: row[toolAKey].value, check: row[toolAKey].check, cross: row[toolAKey].cross } : '',
+              toolBKey ? { value: row[toolBKey].value, check: row[toolBKey].check, cross: row[toolBKey].cross } : '',
+            ]
+          };
+        })}
+      />
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section id="use-cases" class="section bg-neutral-50" aria-labelledby="use-cases-heading">
+    <div class="container mx-auto max-w-5xl">
+      <h2 id="use-cases-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Which Should You Choose?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="card p-8 border-l-4 border-brand-500">
+          <h3 class="text-xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            Choose {comparison.toolA.name} if...
+          </h3>
+          <ul class="space-y-3 text-neutral-700">
+            {comparison.useCases[Object.keys(comparison.useCases)[0]].map(item => (
+              <li class="flex items-start gap-3">
+                <svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="card p-8 border-l-4 border-amber-500">
+          <h3 class="text-xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            Choose {comparison.toolB.name} if...
+          </h3>
+          <ul class="space-y-3 text-neutral-700">
+            {comparison.useCases[Object.keys(comparison.useCases)[1]].map(item => (
+              <li class="flex items-start gap-3">
+                <svg class="icon-sm text-amber-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Reviews Summary -->
+  <section id="reviews" class="section bg-white" aria-labelledby="reviews-heading">
+    <div class="container mx-auto max-w-5xl">
+      <h2 id="reviews-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">What Users Say (G2 Summary)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="card p-8">
+          <h3 class="text-xl font-bold text-neutral-900 mb-4">{comparison.toolA.name}</h3>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-4xl font-extrabold text-brand-600">{comparison.g2Summary[Object.keys(comparison.g2Summary)[0]].rating}/5</span>
+            <span class="text-neutral-500">({comparison.g2Summary[Object.keys(comparison.g2Summary)[0]].reviews.toLocaleString()} reviews)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="p-4 bg-neutral-50 rounded-lg">
+              <div class="text-2xl font-bold text-neutral-900">{comparison.g2Summary[Object.keys(comparison.g2Summary)[0]].easeOfUse}/10</div>
+              <div class="text-sm text-neutral-500">Ease of Use</div>
+            </div>
+            <div class="p-4 bg-neutral-50 rounded-lg">
+              <div class="text-2xl font-bold text-neutral-900">{comparison.g2Summary[Object.keys(comparison.g2Summary)[0]].support}/10</div>
+              <div class="text-sm text-neutral-500">Support</div>
+            </div>
+            <div class="p-4 bg-neutral-50 rounded-lg">
+              <div class="text-2xl font-bold text-neutral-900">{comparison.g2Summary[Object.keys(comparison.g2Summary)[0]].setup}/10</div>
+              <div class="text-sm text-neutral-500">Setup</div>
+            </div>
+          </div>
+        </div>
+        <div class="card p-8">
+          <h3 class="text-xl font-bold text-neutral-900 mb-4">{comparison.toolB.name}</h3>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-4xl font-extrabold text-brand-600">{comparison.g2Summary[Object.keys(comparison.g2Summary)[1]].rating}/5</span>
+            <span class="text-neutral-500">({comparison.g2Summary[Object.keys(comparison.g2Summary)[1]].reviews.toLocaleString()} reviews)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="p-4 bg-neutral-50 rounded-lg">
+              <div class="text-2xl font-bold text-neutral-900">{comparison.g2Summary[Object.keys(comparison.g2Summary)[1]].easeOfUse}/10</div>
+              <div class="text-sm text-neutral-500">Ease of Use</div>
+            </div>
+            <div class="p-4 bg-neutral-50 rounded-lg">
+              <div class="text-2xl font-bold text-neutral-900">{comparison.g2Summary[Object.keys(comparison.g2Summary)[1]].support}/10</div>
+              <div class="text-sm text-neutral-500">Support</div>
+            </div>
+            <div class="p-4 bg-neutral-50 rounded-lg">
+              <div class="text-2xl font-bold text-neutral-900">{comparison.g2Summary[Object.keys(comparison.g2Summary)[1]].setup}/10</div>
+              <div class="text-sm text-neutral-500">Setup</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Verdict -->
+  <section id="verdict" class="section bg-brand-50" aria-labelledby="verdict-heading">
+    <div class="container mx-auto max-w-3xl">
+      <h2 id="verdict-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Our Final Verdict</h2>
+      <div class="article__verdict prose prose-lg max-w-none">
+        <p class="text-lg text-neutral-700 leading-relaxed">{comparison.verdict}</p>
+        <p class="text-lg text-neutral-700 leading-relaxed mt-4">
+          Both tools are excellent at what they do â€” they just serve different audiences. HubSpot built a platform that grows with you from startup to scale-up, with marketing automation that actually works out of the box. Salesforce built the enterprise operating system that can handle any complexity, provided you have the resources to implement it.
+        </p>
+        <p class="text-lg text-neutral-700 leading-relaxed mt-4">
+          <strong>Bottom line:</strong> If you're a team of 10-100 people who needs CRM + marketing in one tool, start with HubSpot. You can always migrate to Salesforce later if you outgrow it. If you're already an enterprise with dedicated Salesforce admins and complex requirements, you probably already know the answer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternatives -->
+  <section id="alternatives" class="section bg-white" aria-labelledby="alternatives-heading">
+    <div class="container mx-auto max-w-5xl">
+      <h2 id="alternatives-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Alternatives to Consider</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ToolCard
+          name="Pipedrive"
+          tagline="Best for sales-focused pipelines"
+          rating={8.9}
+          verdict="best-value"
+          features={["Visual Pipeline", "Activity Reminders", "Email Integration", "Sales Reporting"]}
+          pricing={{ startingPrice: 14, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'View Details', href: '/reviews/pipedrive', affiliate: true }}
+          category={comparison.category}
+        />
+        <ToolCard
+          name="Close"
+          tagline="Best for SMB sales teams"
+          rating={8.5}
+          features={["Built-in Calling", "Email Sequences", "Pipeline Management", "Reporting"]}
+          pricing={{ startingPrice: 29, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'View Details', href: '/reviews/close', affiliate: true }}
+          category={comparison.category}
+        />
+        <ToolCard
+          name="Zoho CRM"
+          tagline="Best budget option"
+          rating={8.2}
+          features={["Multichannel", "AI Assistant", "Workflow Automation", "Canvas Design"]}
+          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
+          cta={{ text: 'View Details', href: '/reviews/zoho', affiliate: true }}
+          category={comparison.category}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="cta-heading">
+    <div class="container mx-auto">
+      <h2 id="cta-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Decide?</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Start free trials with both and see which fits your workflow.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href={comparison.toolA.cta.href} class="btn-affiliate btn-lg whitespace-nowrap" rel="sponsored nofollow">Try {comparison.toolA.name} Free</a>
+        <a href={comparison.toolB.cta.href} class="btn-secondary btn-lg whitespace-nowrap bg-white text-brand-600 hover:bg-brand-50" rel="sponsored nofollow">Try {comparison.toolB.name} Free</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

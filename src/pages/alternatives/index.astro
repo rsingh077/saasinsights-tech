@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+---
+
+<BaseLayout
+  title="Software Alternatives — SaaSInsights.tech"
+  description="Find the best alternatives to popular SaaS tools. HubSpot alternatives, Salesforce alternatives, Notion alternatives, and 20+ more. Compare pricing, features, and migration paths."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <Hero
+    tag="20+ Alternative Guides · Updated Monthly"
+    title="Best Software Alternatives"
+    subtitle="Looking to switch? We've analyzed the top alternatives to every major SaaS tool. Compare pricing, features, migration effort, and find your perfect replacement."
+    ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
+    ctaSecondary={{ text: 'See Comparisons', href: '/comparisons' }}
+    trustText="Trusted by 50,000+ readers monthly"
+  />
+
+  <!-- Popular Alternatives -->
+  <section class="section bg-white" aria-labelledby="popular-alts-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-12">
+        <h2 id="popular-alts-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Popular Alternative Guides</h2>
+        <p class="text-lg text-neutral-600">Most searched alternatives this month</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">CRM</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Alternatives to HubSpot</h3>
+          <p class="text-neutral-600 mb-4">10 options: Pipedrive, Close, Zoho, Freshsales, Attio, and more. Cheaper, simpler, or more powerful.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">10 alternatives compared</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+
+        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">CRM</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Alternatives to Salesforce</h3>
+          <p class="text-neutral-600 mb-4">10 options: HubSpot, Pipedrive, Attio, Close, Zoho, Copper. Less complex, more affordable.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">10 alternatives compared</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/categories" class="btn-secondary btn-lg">Browse All Categories →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Choose Alternatives -->
+  <section class="section bg-neutral-50" aria-labelledby="methodology-heading">
+    <div class="container mx-auto max-w-4xl">
+      <h2 id="methodology-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">How We Evaluate Alternatives</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">1</span>
+            Feature Parity Analysis
+          </h3>
+          <p class="text-neutral-600">We map every core feature of the target tool and score each alternative on how well it matches — or exceeds — functionality.</p>
+        </div>
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">2</span>
+            Migration Effort Assessment
+          </h3>
+          <p class="text-neutral-600">Data export/import, API compatibility, workflow recreation, team retraining time. We rate migration as Easy / Moderate / Complex.</p>
+        </div>
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">3</span>
+            Total Cost of Ownership
+          </h3>
+          <p class="text-neutral-600">Not just sticker price. We model 3-year TCO for teams of 5, 20, 100 including implementation, training, and add-ons.</p>
+        </div>
+        <div class="card p-6 border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">4</span>
+            Long-Term Viability
+          </h3>
+          <p class="text-neutral-600">Company funding, roadmap transparency, community health, API stability. We avoid recommending tools at risk of shutdown or acquisition.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <h4 class="font-semibold text-neutral-900 mb-2">🔄 Always Current</h4>
+        <p class="text-sm text-neutral-700 mb-0">Alternative guides are updated monthly. Pricing, features, and scores reflect the latest versions. <a href="/methodology" class="underline text-brand-600 hover:text-brand-700">See full methodology →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Migration Resources -->
+  <section class="section bg-brand-50" aria-labelledby="migration-heading">
+    <div class="container mx-auto max-w-4xl">
+      <h2 id="migration-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Switching Tools? We've Got Guides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="/guides/crm-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">CRM Migration Guide</h3>
+          <p class="text-neutral-600 mb-4">Step-by-step: data export, field mapping, pipeline recreation, team training, and go-live checklist.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        </a>
+        <a href="/guides/pm-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Project Management Migration</h3>
+          <p class="text-neutral-600 mb-4">Moving projects, tasks, docs, and workflows. Preserving history and team adoption strategies.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        </a>
+        <a href="/guides/email-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Email Platform Migration</h3>
+          <p class="text-neutral-600 mb-4">List import, template recreation, automation rebuild, deliverability warm-up, and compliance.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        </a>
+        <a href="/guides/analytics-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Analytics Migration</h3>
+          <p class="text-neutral-600 mb-4">Event schema mapping, historical data, user identity resolution, and parallel tracking periods.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
+    <div class="container mx-auto">
+      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get New Alternative Guides</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">We publish new "Alternatives to X" guides every month.</p>
+      <form class="newsletter-form" action="/newsletter" method="POST">
+        <label for="email" class="sr-only">Email address</label>
+        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

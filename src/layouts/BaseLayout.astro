@@ -1,0 +1,165 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+  noIndex?: boolean;
+  noFollow?: boolean;
+}
+
+const {
+  title,
+  description = 'Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don\'t have to.',
+  canonical,
+  ogImage = '/og-default.jpg',
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  author = 'SaaSInsights Team',
+  section,
+  tags = [],
+  noIndex = false,
+  noFollow = false,
+} = Astro.props;
+
+const siteUrl = 'https://saasinsights.tech';
+const pageUrl = canonical || Astro.url.pathname;
+const fullUrl = new URL(pageUrl, siteUrl).toString();
+const fullOgImage = new URL(ogImage, siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title} | SaaSInsights.tech</title>
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={fullUrl} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={fullUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:site_name" content="SaaSInsights.tech" />
+
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {ogType === 'article' && author && (
+      <meta property="article:author" content={author} />
+    )}
+    {ogType === 'article' && section && (
+      <meta property="article:section" content={section} />
+    )}
+    {tags.length > 0 && tags.map(tag => (
+      <meta property="article:tag" content={tag} />
+    ))}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={fullUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+    <meta name="twitter:site" content="@saasinsights" />
+
+    {noIndex && <meta name="robots" content="noindex" />}
+    {noFollow && <meta name="robots" content="nofollow" />}
+    {!noIndex && !noFollow && <meta name="robots" content="index, follow" />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="SaaSInsights.tech" href="/rss.xml" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Organization Schema for brand/entity recognition -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SaaSInsights.tech",
+      "url": "https://saasinsights.tech",
+      "logo": "https://saasinsights.tech/favicon.svg",
+      "sameAs": [
+        "https://twitter.com/saasinsights",
+        "https://github.com/saasinsights"
+      ],
+      "description": "Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don't have to.",
+      "foundingDate": "2024",
+      "knowsAbout": ["SaaS", "Software Reviews", "CRM", "Project Management", "Email Marketing"]
+    }, null, 2)} />
+  </head>
+  <body class="font-body antialiased bg-neutral-50 text-neutral-600">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <slot name="header" />
+
+    <main id="main-content" class="min-h-[calc(100vh-200px)]">
+      <slot />
+    </main>
+
+    <slot name="footer" />
+
+    <script is:inline>
+      // Reveal animation on scroll
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      // TOC active link highlighting
+      const tocLinks = document.querySelectorAll('.toc-sidebar__link');
+      const headings = document.querySelectorAll('.article__content h2, .article__content h3');
+      if (tocLinks.length && headings.length) {
+        const tocObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const id = entry.target.getAttribute('id');
+            if (entry.isIntersecting) {
+              tocLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        }, { rootMargin: '-100px 0px -66%' });
+        headings.forEach(h => tocObserver.observe(h));
+      }
+    </script>
+  </body>
+</html>

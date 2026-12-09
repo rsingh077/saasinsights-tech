@@ -1,0 +1,29 @@
+---
+interface Props {
+  items: Array<{ label: string; href?: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <ol class="flex items-center gap-2" role="list">
+    {items.map((item, index) => (
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        {item.href ? (
+          <a href={item.href} itemprop="item" class="hover:text-brand-600 no-underline">
+            <span itemprop="name">{item.label}</span>
+            <meta itemprop="position" content={index + 1} />
+          </a>
+        ) : (
+          <span itemprop="name" class="breadcrumb__current">{item.label}</span>
+        )}
+        {index < items.length - 1 && (
+          <svg class="breadcrumb__separator icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

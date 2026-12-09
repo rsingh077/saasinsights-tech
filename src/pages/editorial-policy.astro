@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout
+  title="Editorial Policy — SaaSInsights.tech"
+  description="Our editorial standards, independence guarantees, and commitment to accurate, unbiased SaaS reviews."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <main class="article">
+    <header class="article__header">
+      <h1 class="article__title">Editorial Policy</h1>
+      <p class="article__dek">The principles that guide every piece of content we publish.</p>
+    </header>
+
+    <section class="article__content">
+      <h2>Independence First</h2>
+      <p>Our reviews, comparisons, and recommendations are entirely independent. No vendor, investor, or partner influences our editorial decisions. We do not accept payment for:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Review scores or ratings</li>
+        <li>Placement in "best of" lists</li>
+        <li>Favorable framing or omission of negatives</li>
+        <li>Expedited review timelines</li>
+      </ul>
+
+      <h2>No Vendor Review or Approval</h2>
+      <p>We do not share drafts with vendors before publication. We do not offer "right of reply" that alters our conclusions. Vendors may contact us after publication to flag factual errors, which we correct promptly.</p>
+
+      <h2>Testing Methodology</h2>
+      <p>Every tool we review undergoes hands-on testing:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Real account creation with production-like data</li>
+        <li>Completion of core workflows (not feature tours)</li>
+        <li>Standardized scoring across 50+ criteria</li>
+        <li>Aggregation of 1,000+ user reviews from G2, Capterra, TrustRadius</li>
+        <li>Pricing analysis for teams of 1, 5, 10, 50, 100+ users</li>
+      </ul>
+
+      <h2>Transparency About Affiliate Relationships</h2>
+      <p>We earn commissions when readers click affiliate links and make purchases. This revenue supports our independent testing. However:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Affiliate status never influences scores or rankings</li>
+        <li>We link to non-affiliate alternatives when they're better</li>
+        <li>Affiliate links are clearly marked with ↗ icon and rel="sponsored"</li>
+        <li>See our <a href="/disclosure" class="underline text-brand-600 hover:text-brand-700">full Affiliate Disclosure</a></li>
+      </ul>
+
+      <h2>Corrections and Updates</h2>
+      <p>We publish the "Updated" date on every review. When we discover errors:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Factual errors: corrected immediately with note</li>
+        <li>Outdated pricing/features: updated within 48 hours of verification</li>
+        <li>Major feature launches: re-evaluation within 2 weeks</li>
+      </ul>
+
+      <h2>AI Usage Policy</h2>
+      <p>We use AI as a research and editing aid (summarizing specifications, checking grammar, suggesting structure). We do not use AI to generate reviews, scores, or recommendations. Every published word is written and verified by our human analysts.</p>
+
+      <h2>Conflicts of Interest</h2>
+      <p>Our analysts and editors hold no equity, advisory roles, or employment relationships with companies we cover. If a conflict arises, the individual recuses themselves and the piece is reassigned.</p>
+
+      <h2>Reader Trust</h2>
+      <p>Our reputation is our only asset. We'd rather lose revenue than lose credibility. If you believe we've fallen short, email <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a>.</p>
+    </section>
+  </main>
+</BaseLayout>

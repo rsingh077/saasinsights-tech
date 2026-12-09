@@ -1,0 +1,222 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+---
+
+<BaseLayout
+  title="Buying Guides — SaaSInsights.tech"
+  description="Expert buying guides for SaaS software. How to choose a CRM, project management tool, email marketing platform, and more. Decision frameworks, checklists, and templates."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <Hero
+    tag="15+ Guides · Decision Frameworks"
+    title="SaaS Buying Guides"
+    subtitle="Not sure what you need? Our buying guides walk you through the decision process with frameworks, checklists, and templates tailored to your team size and use case."
+    ctaPrimary={{ text: 'Browse Categories', href: '/categories' }}
+    ctaSecondary={{ text: 'See Comparisons', href: '/comparisons' }}
+    trustText="Trusted by 50,000+ readers monthly"
+  />
+
+  <!-- Featured Guides -->
+  <section class="section bg-white" aria-labelledby="featured-guides-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-12">
+        <h2 id="featured-guides-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Featured Guides</h2>
+        <p class="text-lg text-neutral-600">Start here if you're not sure which tool category you need</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/guides/how-to-choose-crm" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">CRM</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">How to Choose a CRM</h3>
+          <p class="text-neutral-600 mb-4">A step-by-step framework for selecting the right CRM based on team size, sales process, budget, and integration needs.</p>
+          <ul class="space-y-2 text-sm text-neutral-600 mb-6">
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>5-question decision framework</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Team size & budget matrix</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Must-have vs nice-to-have checklist</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Migration planning template</li>
+          </ul>
+          <a href="/guides/how-to-choose-crm" class="btn-primary btn-sm">Read Guide →</a>
+        </a>
+
+        <a href="/guides/how-to-choose-pm-tool" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Project Management</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">How to Choose a Project Management Tool</h3>
+          <p class="text-neutral-600 mb-4">Match your team's workflow to the right tool. Kanban vs Gantt, docs vs tasks, simple vs powerful.</p>
+          <ul class="space-y-2 text-sm text-neutral-600 mb-6">
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Workflow type assessment</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Team structure matrix</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Feature priority worksheet</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Trial evaluation scorecard</li>
+          </ul>
+          <a href="/guides/how-to-choose-pm-tool" class="btn-primary btn-sm">Read Guide →</a>
+        </a>
+
+        <a href="/guides/how-to-choose-email-platform" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Email Marketing</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">How to Choose an Email Marketing Platform</h3>
+          <p class="text-neutral-600 mb-4">From newsletters to complex automations. Find the right ESP for your list size, technical skills, and growth goals.</p>
+          <ul class="space-y-2 text-sm text-neutral-600 mb-6">
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>List size & growth projection</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Automation complexity needs</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Deliverability & compliance</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Integration requirements</li>
+          </ul>
+          <a href="/guides/how-to-choose-email-platform" class="btn-primary btn-sm">Read Guide →</a>
+        </a>
+
+        <a href="/guides/how-to-choose-analytics" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Analytics</span>
+            <span class="badge badge-new">Updated Nov 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">How to Choose Product Analytics</h3>
+          <p class="text-neutral-600 mb-4">Event tracking, funnels, retention, cohorts. Pick the right tool for your data maturity and team skills.</p>
+          <ul class="space-y-2 text-sm text-neutral-600 mb-6">
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Event volume & data scale</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Self-hosted vs cloud</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>SQL vs no-code querying</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Privacy & compliance needs</li>
+          </ul>
+          <a href="/guides/how-to-choose-analytics" class="btn-primary btn-sm">Read Guide →</a>
+        </a>
+
+        <a href="/guides/crm-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Migration</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">CRM Migration Guide</h3>
+          <p class="text-neutral-600 mb-4">Complete step-by-step guide to switching CRMs without losing data, breaking workflows, or losing team adoption.</p>
+          <ul class="space-y-2 text-sm text-neutral-600 mb-6">
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Pre-migration audit checklist</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Data export & cleaning</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Field mapping & pipeline recreation</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Team training & go-live plan</li>
+          </ul>
+          <a href="/guides/crm-migration" class="btn-primary btn-sm">Read Guide →</a>
+        </a>
+
+        <a href="/guides/saas-budget-planning" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Budgeting</span>
+            <span class="badge badge-new">Updated Dec 2024</span>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">SaaS Budget Planning for 2025</h3>
+          <p class="text-neutral-600 mb-4">How to forecast, optimize, and negotiate your SaaS stack. Benchmarks by company stage and team size.</p>
+          <ul class="space-y-2 text-sm text-neutral-600 mb-6">
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Spend benchmarks by stage</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Optimization playbook</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Negotiation scripts & tactics</li>
+            <li class="flex items-center gap-2"><svg class="icon-sm text-success-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></sql>Renewal calendar template</li>
+          </ul>
+          <a href="/guides/saas-budget-planning" class="btn-primary btn-sm">Read Guide →</a>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Guides by Category -->
+  <section class="section bg-neutral-50" aria-labelledby="all-guides-heading">
+    <div class="container mx-auto">
+      <h2 id="all-guides-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">All Guides by Category</h2>
+      <div class="space-y-10 max-w-4xl mx-auto">
+        <div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-3">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            CRM Guides
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/guides/how-to-choose-crm" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">How to Choose a CRM</span><p class="text-sm text-neutral-500 mt-1">Decision framework for any team size</p></a>
+            <a href="/guides/crm-migration" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">CRM Migration Guide</span><p class="text-sm text-neutral-500 mt-1">Switch CRMs without losing data</p></a>
+            <a href="/guides/crm-implementation" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">CRM Implementation Checklist</span><p class="text-sm text-neutral-500 mt-1">90-day rollout plan for success</p></a>
+            <a href="/guides/crm-roi-calculator" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">CRM ROI Calculator</span><p class="text-sm text-neutral-500 mt-1">Prove the value to leadership</p></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-3">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+            Project Management Guides
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/guides/how-to-choose-pm-tool" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">How to Choose a PM Tool</span><p class="text-sm text-neutral-500 mt-1">Match workflow to the right tool</p></a>
+            <a href="/guides/pm-migration" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">PM Tool Migration Guide</span><p class="text-sm text-neutral-500 mt-1">Move projects without chaos</p></a>
+            <a href="/guides/agile-tool-selection" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Agile Tool Selection</span><p class="text-sm text-neutral-500 mt-1">Scrum, Kanban, or hybrid?</p></a>
+            <a href="/guides/pm-for-remote-teams" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">PM for Remote Teams</span><p class="text-sm text-neutral-500 mt-1">Async-first tool recommendations</p></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-3">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            Email Marketing Guides
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/guides/how-to-choose-email-platform" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">How to Choose an Email Platform</span><p class="text-sm text-neutral-500 mt-1">ESP selection for any list size</p></a>
+            <a href="/guides/email-migration" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Email Platform Migration</span><p class="text-sm text-neutral-500 mt-1">Switch ESPs without deliverability loss</p></a>
+            <a href="/guides/email-automation-framework" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Automation Framework</span><p class="text-sm text-neutral-500 mt-1">Build sequences that convert</p></a>
+            <a href="/guides/deliverability-checklist" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Deliverability Checklist</span><p class="text-sm text-neutral-500 mt-1">Inbox placement best practices</p></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-3">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            Analytics & Data Guides
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/guides/how-to-choose-analytics" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">How to Choose Product Analytics</span><p class="text-sm text-neutral-500 mt-1">Event tracking to cohort analysis</p></a>
+            <a href="/guides/analytics-migration" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Analytics Migration Guide</span><p class="text-sm text-neutral-500 mt-1">Schema mapping & parallel tracking</p></a>
+            <a href="/guides/event-naming-conventions" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Event Naming Conventions</span><p class="text-sm text-neutral-500 mt-1">Scalable taxonomy for teams</p></a>
+            <a href="/guides/privacy-compliance-analytics" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Privacy & Compliance</span><p class="text-sm text-neutral-500 mt-1">GDPR, CCPA, and analytics</p></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-3">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+            Dev Tools & Infrastructure
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/guides/frontend-hosting-comparison" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Frontend Hosting Comparison</span><p class="text-sm text-neutral-500 mt-1">Vercel, Netlify, Cloudflare, AWS</p></a>
+            <a href="/guides/ci-cd-tool-selection" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">CI/CD Tool Selection</span><p class="text-sm text-neutral-500 mt-1">GitHub Actions, GitLab, CircleCI</p></a>
+            <a href="/guides/monitoring-stack" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Observability Stack Guide</span><p class="text-sm text-neutral-500 mt-1">Logs, metrics, traces, alerting</p></a>
+            <a href="/guides/database-selection" class="card p-4 hover:border-brand-300 hover:shadow-card transition-all duration-base group"><span class="text-sm font-medium text-neutral-900 group-hover:text-brand-600">Database Selection Guide</span><p class="text-sm text-neutral-500 mt-1">PostgreSQL, MySQL, MongoDB, PlanetScale</p></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
+    <div class="container mx-auto">
+      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get New Guides Monthly</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">We publish comprehensive buying guides and migration resources every month.</p>
+      <form class="newsletter-form" action="/newsletter" method="POST">
+        <label for="email" class="sr-only">Email address</label>
+        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

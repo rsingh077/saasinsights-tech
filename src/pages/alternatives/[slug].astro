@@ -1,0 +1,358 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import { SITE_CONFIG } from '@/utils';
+
+interface Props {
+  params: { slug: string };
+}
+
+const { slug } = Astro.props.params;
+
+// Mock alternatives data
+const alternatives: Record<string, any> = {
+  'to-hubspot': {
+    targetTool: 'HubSpot',
+    targetCategory: 'CRM',
+    description: 'Looking for cheaper, simpler, or more powerful alternatives to HubSpot? We tested 15 CRM tools to find the best options for every use case and budget.',
+    topPicks: [
+      {
+        name: 'Pipedrive',
+        tagline: 'Best for sales-focused teams',
+        rating: 8.9,
+        reviewCount: 890,
+        verdict: 'best-value',
+        features: ['Visual Pipeline', 'Activity Reminders', 'Email Integration', 'Sales Reporting', 'Mobile App'],
+        pricing: { startingPrice: 14, period: 'month', freePlan: false, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/pipedrive', affiliate: true },
+        pros: ['Intuitive pipeline view', 'Great for sales teams', 'Good mobile app', 'Reasonable pricing'],
+        cons: ['Limited marketing features', 'Basic reporting', 'No free plan'],
+      },
+      {
+        name: 'Close',
+        tagline: 'Best for high-velocity inside sales',
+        rating: 8.5,
+        reviewCount: 420,
+        verdict: 'best-startups',
+        features: ['Built-in Calling', 'Email Sequences', 'Pipeline Management', 'SMS', 'Reporting'],
+        pricing: { startingPrice: 29, period: 'month', freePlan: false, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/close', affiliate: true },
+        pros: ['Built-in calling/SMS', 'Excellent email sequences', 'Fast for outbound sales', 'Great reporting'],
+        cons: ['No marketing features', 'No free plan', 'Learning curve for sequences'],
+      },
+      {
+        name: 'Zoho CRM',
+        tagline: 'Best budget-friendly option',
+        rating: 8.2,
+        reviewCount: 1100,
+        verdict: 'best-free',
+        features: ['Multichannel', 'AI Assistant (Zia)', 'Workflow Automation', 'Canvas Design', 'Free Plan'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/zoho', affiliate: true },
+        pros: ['Generous free tier (3 users)', 'Very affordable paid plans', 'AI assistant included', 'Highly customizable'],
+        cons: ['UI feels dated', 'Complex setup', 'Support can be slow', 'Mobile app needs work'],
+      },
+    ],
+    allAlternatives: [
+      { name: 'Pipedrive', rating: 8.9, bestFor: 'Sales Teams', price: '$14-99/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/pipedrive', affiliate: true } },
+      { name: 'Close', rating: 8.5, bestFor: 'Inside Sales', price: '$29-129/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'View', href: '/reviews/close', affiliate: true } },
+      { name: 'Zoho CRM', rating: 8.2, bestFor: 'Budget', price: 'Free - $52/mo', freeTrial: 'Yes', g2: '4.1/5', cta: { text: 'View', href: '/reviews/zoho', affiliate: true } },
+      { name: 'Freshsales', rating: 8.0, bestFor: 'AI Features', price: '$15-69/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/freshsales', affiliate: true } },
+      { name: 'Copper', rating: 8.3, bestFor: 'Google Users', price: '$23-119/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/copper', affiliate: true } },
+      { name: 'Monday CRM', rating: 8.1, bestFor: 'Visual Teams', price: '$10-40/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/monday-crm', affiliate: true } },
+      { name: 'Salesforce', rating: 8.8, bestFor: 'Enterprise', price: '$25-300/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/salesforce', affiliate: true } },
+      { name: 'Attio', rating: 8.4, bestFor: 'Modern Teams', price: 'Free - $45/mo', freeTrial: 'Yes', g2: '4.6/5', cta: { text: 'View', href: '/reviews/attio', affiliate: true } },
+      { name: 'Folk', rating: 8.1, bestFor: 'Relationship-Focused', price: 'Free - $39/mo', freeTrial: 'Yes', g2: '4.5/5', cta: { text: 'View', href: '/reviews/folk', affiliate: true } },
+      { name: 'Less Annoying CRM', rating: 7.9, bestFor: 'Simplicity', price: '$15/mo', freeTrial: 'Yes', g2: '4.7/5', cta: { text: 'View', href: '/reviews/less-annoying', affiliate: true } },
+    ],
+    howToChoose: [
+      { factor: 'Team Size', guidance: 'Under 10: Pipedrive, Close, or Zoho. 10-100: HubSpot, Copper, Freshsales. 100+: Salesforce, HubSpot Enterprise.' },
+      { factor: 'Primary Need', guidance: 'Sales pipeline: Pipedrive. Marketing + Sales: HubSpot. Budget: Zoho. Google ecosystem: Copper.' },
+      { factor: 'Budget', guidance: 'Free: Zoho (3 users), HubSpot (unlimited). Under $20/user: Pipedrive, Less Annoying. $20-50: Copper, Freshsales. $50+: HubSpot Pro, Salesforce.' },
+      { factor: 'Technical Resources', guidance: 'No admin: HubSpot, Pipedrive, Close. Dedicated admin: Salesforce, Zoho, Attio.' },
+    ],
+  },
+  'to-salesforce': {
+    targetTool: 'Salesforce',
+    targetCategory: 'CRM',
+    description: 'Salesforce is powerful but complex and expensive. Here are the best alternatives for teams that don\'t need enterprise-grade customization.',
+    topPicks: [
+      {
+        name: 'HubSpot CRM',
+        tagline: 'Best all-in-one alternative',
+        rating: 9.4,
+        reviewCount: 1250,
+        verdict: 'best-overall',
+        features: ['Contact Management', 'Email Tracking', 'Pipeline Management', 'Marketing Automation', 'Free Plan'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/hubspot', affiliate: true },
+        pros: ['Generous free tier', 'Excellent automation', 'Great UX', 'Strong integrations'],
+        cons: ['Gets expensive at scale', 'Limited customization on free'],
+      },
+      {
+        name: 'Pipedrive',
+        tagline: 'Best for sales pipeline focus',
+        rating: 8.9,
+        reviewCount: 890,
+        verdict: 'best-value',
+        features: ['Visual Pipeline', 'Activity Reminders', 'Email Integration', 'Sales Reporting', 'Mobile App'],
+        pricing: { startingPrice: 14, period: 'month', freePlan: false, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/pipedrive', affiliate: true },
+        pros: ['Intuitive pipeline view', 'Great for sales teams', 'Good mobile app', 'Reasonable pricing'],
+        cons: ['Limited marketing features', 'Basic reporting', 'No free plan'],
+      },
+      {
+        name: 'Attio',
+        tagline: 'Best modern, flexible alternative',
+        rating: 8.4,
+        reviewCount: 280,
+        verdict: 'best-startups',
+        features: ['Custom Objects', 'Real-time Collaboration', 'Powerful API', 'Notion-like UX', 'Free Plan'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
+        cta: { text: 'Read Review', href: '/reviews/attio', affiliate: true },
+        pros: ['Beautiful, modern UI', 'Highly customizable', 'Great for product-led teams', 'Strong API'],
+        cons: ['Newer, smaller ecosystem', 'Limited native integrations', 'No marketing automation'],
+      },
+    ],
+    allAlternatives: [
+      { name: 'HubSpot CRM', rating: 9.4, bestFor: 'All-in-One', price: 'Free - $150/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'View', href: '/reviews/hubspot', affiliate: true } },
+      { name: 'Pipedrive', rating: 8.9, bestFor: 'Sales Focus', price: '$14-99/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/pipedrive', affiliate: true } },
+      { name: 'Attio', rating: 8.4, bestFor: 'Modern Teams', price: 'Free - $45/mo', freeTrial: 'No', g2: '4.6/5', cta: { text: 'View', href: '/reviews/attio', affiliate: true } },
+      { name: 'Close', rating: 8.5, bestFor: 'Inside Sales', price: '$29-129/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'View', href: '/reviews/close', affiliate: true } },
+      { name: 'Zoho CRM', rating: 8.2, bestFor: 'Budget', price: 'Free - $52/mo', freeTrial: 'Yes', g2: '4.1/5', cta: { text: 'View', href: '/reviews/zoho', affiliate: true } },
+      { name: 'Copper', rating: 8.3, bestFor: 'Google Users', price: '$23-119/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/copper', affiliate: true } },
+      { name: 'Monday CRM', rating: 8.1, bestFor: 'Visual Teams', price: '$10-40/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/monday-crm', affiliate: true } },
+      { name: 'Freshsales', rating: 8.0, bestFor: 'AI Features', price: '$15-69/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/freshsales', affiliate: true } },
+      { name: 'Folk', rating: 8.1, bestFor: 'Relationships', price: 'Free - $39/mo', freeTrial: 'Yes', g2: '4.5/5', cta: { text: 'View', href: '/reviews/folk', affiliate: true } },
+      { name: 'Nutshell', rating: 7.8, bestFor: 'SMB Simplicity', price: '$16-42/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/nutshell', affiliate: true } },
+    ],
+    howToChoose: [
+      { factor: 'Why Leaving Salesforce', guidance: 'Too expensive: HubSpot, Pipedrive. Too complex: HubSpot, Attio. Need simpler UI: Pipedrive, Copper, Attio.' },
+      { factor: 'Must-Have Features', guidance: 'Custom objects: Attio, HubSpot Enterprise. Marketing automation: HubSpot. CPQ: Stay on Salesforce or HubSpot Enterprise.' },
+      { factor: 'Migration Effort', guidance: 'HubSpot has native Salesforce sync. Attio offers migration support. Pipedrive has import tools. Plan 2-4 weeks for data migration.' },
+    ],
+  },
+};
+
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "to-hubspot" }, props: { params: { slug: "to-hubspot" } } },
+    { params: { slug: "to-salesforce" }, props: { params: { slug: "to-salesforce" } } }
+  ];
+}
+
+const alt = alternatives[slug];
+
+if (!alt) {
+  throw new Error(`Alternatives page not found: ${slug}`);
+}
+
+const pageTitle = `Best Alternatives to ${alt.targetTool} in 2024 â€” Top ${alt.allAlternatives.length} Options Compared`;
+const pageDescription = alt.description;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={`/alternatives/${slug}`}
+  ogImage="/og-alternatives.svg"
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <!-- Alternatives Header -->
+  <section class="bg-white border-b border-neutral-200" aria-labelledby="alt-title">
+    <div class="container mx-auto py-12 md:py-16">
+      <Breadcrumb items={[
+        { label: 'Home', href: '/' },
+        { label: 'Alternatives', href: '/alternatives' },
+        { label: alt.targetCategory, href: `/categories/${alt.targetCategory.toLowerCase()}` },
+        { label: `Alternatives to ${alt.targetTool}` },
+      ]} />
+
+      <header class="max-w-4xl mx-auto text-center">
+        <span class="badge badge-category mb-4">Alternatives Â· {alt.targetCategory}</span>
+        <h1 id="alt-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight mb-6">
+          Best Alternatives to {alt.targetTool}
+        </h1>
+        <p class="text-xl md:text-2xl text-neutral-600 leading-normal max-w-3xl mx-auto mb-8">
+          {alt.description}
+        </p>
+        <p class="text-sm text-neutral-500 font-medium">
+          Updated December 2024 Â· {alt.allAlternatives.length} tools analyzed Â· Hands-on testing
+        </p>
+      </header>
+    </div>
+  </section>
+
+
+  <!-- Top 3 Detailed -->
+  <section class="section bg-white" aria-labelledby="top-alts-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="top-alts-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">Our Top 3 Picks</h2>
+        <p class="text-lg text-neutral-600">Best overall replacements for different needs</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {alt.topPicks.map((tool, index) => (
+          <ToolCard
+            {...tool}
+            category={alt.targetCategory}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Comparison Table -->
+  <section class="section bg-neutral-50" aria-labelledby="full-table-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="full-table-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">All {alt.allAlternatives.length} Alternatives Compared</h2>
+        <p class="text-lg text-neutral-600">Sort and filter to find your perfect match</p>
+      </header>
+
+      <div class="overflow-x-auto -mx-4 md:mx-0 px-4 md:px-0">
+        <table class="comparison-table" role="table">
+          <thead>
+            <tr>
+              <th scope="col" class="w-56">Tool</th>
+              <th scope="col">Score</th>
+              <th scope="col">Best For</th>
+              <th scope="col">Starting Price</th>
+              <th scope="col">Free Option</th>
+              <th scope="col">G2 Rating</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {alt.allAlternatives.map((tool, index) => (
+              <tr class={index === 0 ? 'comparison-card--winner' : ''}>
+                <td class="font-medium text-neutral-900">
+                  <div class="flex items-center gap-3">
+                    <span>{tool.name}</span>
+                    {index === 0 && <span class="badge badge-verdict text-xs">Top Pick</span>}
+                  </div>
+                </td>
+                <td>
+                  <span class={['score-badge',
+                    tool.rating >= 9.0 ? 'score-badge-excellent' :
+                    tool.rating >= 8.0 ? 'score-badge-great' :
+                    tool.rating >= 7.0 ? 'score-badge-good' :
+                    tool.rating >= 6.0 ? 'score-badge-fair' : 'score-badge-poor'].join(' ')}>
+                    {tool.rating.toFixed(1)}
+                  </span>
+                </td>
+                <td class="font-medium text-neutral-700">{tool.bestFor}</td>
+                <td class="font-semibold text-neutral-900">{tool.price}</td>
+                <td>
+                  {tool.freeTrial === 'Yes' ? (
+                    <span class="badge badge-category">Free trial</span>
+                  ) : (
+                    <span class="text-neutral-400">No</span>
+                  )}
+                </td>
+                <td class="text-neutral-700">{tool.g2}</td>
+                <td>
+                  <a href={tool.cta.href} class="btn-primary btn-sm" rel={tool.cta.affiliate ? 'sponsored nofollow' : 'nofollow'}>{tool.cta.text}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Choose -->
+  <section class="section bg-white" aria-labelledby="choose-heading">
+    <div class="container mx-auto max-w-3xl">
+      <h2 id="choose-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">How to Choose the Right Alternative</h2>
+      <div class="space-y-6">
+        {alt.howToChoose.map((item, index) => (
+          <div class="card p-6 border-l-4 border-brand-500 reveal" style={`transition-delay: ${index * 100}ms`}>
+            <h3 class="text-lg font-bold text-neutral-900 mb-3">{item.factor}</h3>
+            <p class="text-neutral-700">{item.guidance}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="callout callout-info mt-10">
+        <h4 class="font-semibold text-neutral-900 mb-2">ðŸ’¡ Pro Tip: Test Before You Commit</h4>
+        <p class="text-sm text-neutral-700 mb-0">Most tools offer 14-day free trials. We recommend: 1) Sign up for your top 3 picks, 2) Import a sample of your real data, 3) Run your actual workflow for a week, 4) Get team feedback. The tool that feels right in a demo often differs from the one your team actually adopts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Migration Considerations -->
+  <section class="section bg-neutral-50" aria-labelledby="migration-heading">
+    <div class="container mx-auto max-w-3xl">
+      <h2 id="migration-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Switching from {alt.targetTool}: What to Expect</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card p-6 border-l-4 border-success-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <svg class="icon-lg text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            Usually Easy
+          </h3>
+          <ul class="space-y-2 text-neutral-700">
+            <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Contact & company data (CSV import)</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Deal/opportunity pipelines</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Basic custom fields</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-success-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Email templates & sequences</li>
+          </ul>
+        </div>
+        <div class="card p-6 border-l-4 border-warning-500">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <svg class="icon-lg text-warning-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            Requires Planning
+          </h3>
+          <ul class="space-y-2 text-neutral-700">
+            <li class="flex items-start gap-2"><svg class="icon-sm text-warning-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Complex automation workflows</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-warning-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Custom objects & relationships</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-warning-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Advanced reporting & dashboards</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-warning-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Integrations (may need reconfiguration)</li>
+          </ul>
+        </div>
+        <div class="card p-6 border-l-4 border-error-500 md:col-span-2">
+          <h3 class="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <svg class="icon-lg text-error-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            Often Not Portable
+          </h3>
+          <ul class="space-y-2 text-neutral-700 grid grid-cols-1 md:grid-cols-2 gap-2">
+            <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>AI/ML models trained on your data</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Historical activity logs (limited export)</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Custom code/extensions (Apex, etc.)</li>
+            <li class="flex items-start gap-2"><svg class="icon-sm text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>Territory management & complex hierarchies</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="/guides/crm-migration" class="btn-primary">Read Our Full CRM Migration Guide â†’</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="alt-cta-heading">
+    <div class="container mx-auto">
+      <h2 id="alt-cta-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Switch?</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Start free trials with our top 3 picks and compare them side-by-side.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        {alt.topPicks.slice(0, 3).map(tool => (
+          <a href={tool.cta.href} class="btn-affiliate btn-lg whitespace-nowrap" rel="sponsored nofollow">Try {tool.name}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

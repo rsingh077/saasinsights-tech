@@ -1,0 +1,211 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+---
+
+<BaseLayout
+  title="Tool Comparisons — SaaSInsights.tech"
+  description="Side-by-side SaaS tool comparisons. HubSpot vs Salesforce, Notion vs ClickUp, Linear vs Jira, and 20+ more. Expert analysis to help you choose."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <Hero
+    tag="25+ Comparisons · Updated Monthly"
+    title="Side-by-Side Tool Comparisons"
+    subtitle="Can't decide between two tools? Our head-to-head comparisons break down pricing, features, pros/cons, and give you a clear verdict."
+    ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
+    ctaSecondary={{ text: 'See All Reviews', href: '/reviews' }}
+    trustText="Trusted by 50,000+ readers monthly"
+  />
+
+  <!-- Comparison Grid -->
+  <section class="section bg-white" aria-labelledby="comparisons-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-12">
+        <h2 id="comparisons-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">All Comparisons</h2>
+        <p class="text-lg text-neutral-600">Filter by category or search for a specific matchup</p>
+      </header>
+
+      <div class="mb-10 flex flex-wrap justify-center gap-3">
+        <button class="btn-secondary btn-sm" data-filter="all">All</button>
+        <button class="btn-secondary btn-sm" data-filter="crm">CRM</button>
+        <button class="btn-secondary btn-sm" data-filter="pm">Project Management</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="comparisons-grid">
+        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="crm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">CRM</span>
+            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">HubSpot vs Salesforce</h3>
+          <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. We compare pricing, features, automation, and scalability.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-excellent text-xs">9.2</span>
+              <span class="score-badge score-badge-great text-xs">8.8</span>
+            </div>
+            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm">Read Comparison →</a>
+          </div>
+        </article>
+
+        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="crm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">CRM</span>
+            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Pipedrive vs Close</h3>
+          <p class="text-neutral-600 mb-4">Visual pipeline management vs built-in calling & sequences. The sales-focused CRM showdown.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-great text-xs">8.9</span>
+              <span class="score-badge score-badge-good text-xs">8.5</span>
+            </div>
+            <a href="/comparisons/pipedrive-vs-close" class="btn-primary btn-sm">Read Comparison →</a>
+          </div>
+        </article>
+
+        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="crm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">CRM</span>
+            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">HubSpot vs Pipedrive</h3>
+          <p class="text-neutral-600 mb-4">Marketing + sales all-in-one vs pure sales pipeline focus. Which fits your growth stage?</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-excellent text-xs">9.4</span>
+              <span class="score-badge score-badge-great text-xs">8.9</span>
+            </div>
+            <a href="/comparisons/hubspot-vs-pipedrive" class="btn-primary btn-sm">Read Comparison →</a>
+          </div>
+        </article>
+
+        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="pm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Project Management</span>
+            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Notion vs ClickUp</h3>
+          <p class="text-neutral-600 mb-4">Flexibility vs feature completeness. Docs-first workspace vs all-in-one project management.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-excellent text-xs">9.1</span>
+              <span class="score-badge score-badge-great text-xs">8.7</span>
+            </div>
+            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm">Read Comparison →</a>
+          </div>
+        </article>
+
+        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="pm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Project Management</span>
+            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Linear vs Jira</h3>
+          <p class="text-neutral-600 mb-4">Modern, fast issue tracking vs enterprise powerhouse. Speed and UX vs customization depth.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-excellent text-xs">9.3</span>
+              <span class="score-badge score-badge-good text-xs">7.8</span>
+            </div>
+            <a href="/comparisons/linear-vs-jira" class="btn-primary btn-sm">Read Comparison →</a>
+          </div>
+        </article>
+
+        <article class="comparison-card card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" data-category="pm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge badge-category">Project Management</span>
+            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Asana vs Monday.com</h3>
+          <p class="text-neutral-600 mb-4">Team collaboration focus vs visual workflow builder. Two giants of modern PM compared.</p>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-great text-xs">8.5</span>
+              <span class="score-badge score-badge-great text-xs">8.3</span>
+            </div>
+            <a href="/comparisons/asana-vs-monday" class="btn-primary btn-sm">Read Comparison →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="text-center mt-10">
+        <button id="load-more" class="btn-secondary btn-lg" style="display: none;">Load More Comparisons</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Quick Links -->
+  <section class="section bg-neutral-50" aria-labelledby="by-category-heading">
+    <div class="container mx-auto">
+      <h2 id="by-category-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Browse by Category</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <a href="/categories/crm#comparisons" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2">CRM Comparisons</h3>
+          <p class="text-neutral-600 mb-4">3 comparisons: HubSpot vs Salesforce, Pipedrive vs Close, HubSpot vs Pipedrive</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">View CRM Comparisons →</span>
+        </a>
+        <a href="/categories/project-management#comparisons" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2">Project Management</h3>
+          <p class="text-neutral-600 mb-4">4 comparisons: Notion vs ClickUp, Linear vs Jira, Asana vs Monday, Linear vs ClickUp</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">View PM Comparisons →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
+    <div class="container mx-auto">
+      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get New Comparisons Weekly</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">We publish 2-3 new head-to-head comparisons every month.</p>
+      <form class="newsletter-form" action="/newsletter" method="POST">
+        <label for="email" class="sr-only">Email address</label>
+        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Client-side filtering for comparisons
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const comparisonCards = document.querySelectorAll('.comparison-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // Update active button
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+          b.classList.add('bg-transparent', 'text-brand-600', 'border-brand-300');
+        });
+        btn.classList.remove('bg-transparent', 'text-brand-600', 'border-brand-300');
+        btn.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
+
+        // Filter cards
+        comparisonCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+            card.classList.add('reveal', 'visible');
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>

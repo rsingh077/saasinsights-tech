@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout
+  title="Contact SaaSInsights.tech"
+  description="Get in touch with the SaaSInsights.tech team. Questions, tips, partnerships, or feedback — we'd love to hear from you."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <main class="article">
+    <header class="article__header">
+      <h1 class="article__title">Contact Us</h1>
+      <p class="article__dek">Have a question, tip, or feedback? We read every message.</p>
+    </header>
+
+    <section class="article__content">
+      <h2>General Inquiries</h2>
+      <p><strong>Email:</strong> <a href="mailto:hello@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">hello@saasinsights.tech</a></p>
+      <p>We typically respond within 1-2 business days.</p>
+
+      <h2>Editorial Tips & Corrections</h2>
+      <p><strong>Email:</strong> <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a></p>
+      <p>Found an error? Have a product update we missed? Know a tool we should review? We value accuracy and appreciate corrections.</p>
+
+      <h2>Partnerships & Business Development</h2>
+      <p><strong>Email:</strong> <a href="mailto:partnerships@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">partnerships@saasinsights.tech</a></p>
+      <p>We're open to discussions about:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Affiliate program inquiries</li>
+        <li>Sponsored content (clearly labeled, editorial approval required)</li>
+        <li>Data licensing</li>
+        <li>Co-marketing opportunities</li>
+      </ul>
+      <p><em>Note: We do not accept payment for review scores, rankings, or editorial placement.</em></p>
+
+      <h2>Press Inquiries</h2>
+      <p><strong>Email:</strong> <a href="mailto:press@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">press@saasinsights.tech</a></p>
+      <p>Media kit, logos, and founder bios available on request.</p>
+
+      <h2>Before You Email</h2>
+      <div class="callout callout-info">
+        <p class="text-sm text-neutral-700 mb-0"><strong>Vendor submissions:</strong> We do not accept unsolicited product pitches. If you want your tool considered for review, ensure it's publicly available with transparent pricing.</p>
+      </div>
+      <div class="callout callout-info">
+        <p class="text-sm text-neutral-700 mb-0"><strong>Guest posts:</strong> We do not accept guest posts or contributed content at this time.</p>
+      </div>
+      <div class="callout callout-info">
+        <p class="text-sm text-neutral-700 mb-0"><strong>Link requests:</strong> We do not add links on request. Links are earned through editorial merit.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

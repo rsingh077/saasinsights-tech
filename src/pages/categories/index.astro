@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+import { SITE_CONFIG } from '@/utils';
+---
+
+<BaseLayout
+  title="All Categories — SaaSInsights.tech"
+  description="Browse all SaaS software categories. CRM, Project Management, Email Marketing, Analytics, Dev Tools, and AI Tools — 150+ tools reviewed."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <Hero
+    tag="6 Categories · 150+ Tools Tested"
+    title="Browse All Software Categories"
+    subtitle="Find the right tool for every business need. We've tested and ranked 150+ SaaS products across 6 major categories."
+    ctaPrimary={{ text: 'View Comparisons', href: '/comparisons' }}
+    ctaSecondary={{ text: 'Read Methodology', href: '/methodology' }}
+    trustText="Trusted by 50,000+ readers monthly"
+  />
+
+  <!-- Category Grid -->
+  <section class="section bg-white" aria-labelledby="all-categories-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-12">
+        <h2 id="all-categories-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">All Categories</h2>
+        <p class="text-lg text-neutral-600">Click any category to see our top picks, full comparisons, and detailed reviews</p>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SITE_CONFIG.categories.map((cat, index) => (
+          <article class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group reveal" style={`transition-delay: ${index * 100}ms`}>
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-200 transition-colors">
+                <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
+                  {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="font-display text-xl font-semibold text-neutral-900">{cat.name}</h3>
+                  <span class="badge badge-category text-xs">{cat.count} tools</span>
+                </div>
+                <p class="text-neutral-600 mb-4">
+                  {cat.slug === 'crm' && 'Manage contacts, track deals, and automate sales workflows with the best CRM software.'}
+                  {cat.slug === 'project-management' && 'Plan, track, and collaborate on projects with tools built for modern teams.'}
+                </p>
+                <div class="flex items-center justify-between">
+                  <a href={`/categories/${cat.slug}`} class="btn-primary btn-sm">View Top Picks →</a>
+                  <a href={`/categories/${cat.slug}#comparison`} class="btn-ghost btn-sm">Compare All →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Comparisons -->
+  <section class="section bg-neutral-50" aria-labelledby="popular-comparisons-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-12">
+        <h2 id="popular-comparisons-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Popular Comparisons</h2>
+        <p class="text-lg text-neutral-600">Can't decide? Our head-to-head comparisons break down the key differences</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/comparisons/hubspot-vs-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <span class="badge badge-category mb-3">CRM</span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">HubSpot vs Salesforce</h3>
+          <p class="text-neutral-600 mb-4">The classic matchup: all-in-one growth platform vs enterprise CRM powerhouse</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">9.2 vs 8.8</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+
+        <a href="/comparisons/notion-vs-clickup" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <span class="badge badge-category mb-3">Project Management</span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Notion vs ClickUp</h3>
+          <p class="text-neutral-600 mb-4">Flexibility vs features: the battle for the all-in-one workspace crown</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">9.1 vs 8.7</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+
+        <a href="/comparisons/mailchimp-vs-convertkit" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <span class="badge badge-category mb-3">Email Marketing</span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Mailchimp vs ConvertKit</h3>
+          <p class="text-neutral-600 mb-4">For creators and businesses: ease of use vs creator-focused power</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">8.5 vs 8.9</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+
+        <a href="/comparisons/linear-vs-jira" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <span class="badge badge-category mb-3">Dev Tools</span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Linear vs Jira</h3>
+          <p class="text-neutral-600 mb-4">Modern speed vs enterprise power: which issue tracker for your engineering team?</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">9.3 vs 7.8</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+
+        <a href="/comparisons/pipedrive-vs-close" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <span class="badge badge-category mb-3">CRM</span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Pipedrive vs Close</h3>
+          <p class="text-neutral-600 mb-4">Visual pipeline vs built-in calling: the sales-focused CRM showdown</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">8.9 vs 8.5</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+
+        <a href="/comparisons/airtable-vs-notion" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+          <span class="badge badge-category mb-3">Project Management</span>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Airtable vs Notion</h3>
+          <p class="text-neutral-600 mb-4">Spreadsheet-database hybrid vs flexible workspace: which for custom workflows?</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-neutral-700">8.7 vs 9.1</span>
+            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </div>
+        </a>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/comparisons" class="btn-secondary btn-lg">View All Comparisons →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
+    <div class="container mx-auto">
+      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get Our Latest Analysis</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Weekly comparisons, reviews, and buying guides delivered to your inbox.</p>
+      <form class="newsletter-form" action="/newsletter" method="POST">
+        <label for="email" class="sr-only">Email address</label>
+        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
+      </form>
+      <p class="text-sm text-brand-400 mt-4">No spam. Unsubscribe anytime. <a href="/privacy" class="underline hover:text-white">Privacy Policy</a></p>
+    </div>
+  </section>
+</BaseLayout>

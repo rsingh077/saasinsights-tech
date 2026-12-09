@@ -1,0 +1,238 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { getCollection } from 'astro:content';
+import ToolCard from '@/components/ToolCard.astro';
+---
+
+<BaseLayout
+  title="Search Results — SaaSInsights.tech"
+  description="Search our SaaS tool reviews, comparisons, and guides."
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <main class="article">
+    <header class="article__header">
+      <h1 class="article__title">Search Results</h1>
+      <p class="article__dek" id="search-summary">Enter a search term above to find reviews, comparisons, and guides.</p>
+    </header>
+
+    <section class="article__content">
+      <div class="search-form-wrapper mb-10">
+        <form id="search-form" class="search-input-wrapper max-w-2xl mx-auto" role="search">
+          <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            name="q"
+            class="search-input"
+            placeholder="Search tools, comparisons, reviews..."
+            aria-label="Search SaaS tools"
+            autocomplete="off"
+          />
+        </form>
+      </div>
+
+      <div id="search-results" class="hidden">
+        <div id="results-summary" class="mb-6 text-neutral-600"></div>
+
+        <div id="reviews-results" class="mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            Reviews (<span id="reviews-count">0</span>)
+          </h2>
+          <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <div id="comparisons-results" class="mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            Comparisons (<span id="comparisons-count">0</span>)
+          </h2>
+          <div id="comparisons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <div id="alternatives-results" class="mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            Alternatives (<span id="alternatives-count">0</span>)
+          </h2>
+          <div id="alternatives-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <div id="guides-results" class="mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 01-2-2V7m2 13a2 2 0 01-2-2V7" /></svg>
+            Guides (<span id="guides-count">0</span>)
+          </h2>
+          <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <div id="no-results" class="hidden text-center py-20">
+        <svg class="icon-2xl text-neutral-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <h2 class="text-xl font-semibold text-neutral-900 mb-2">No results found</h2>
+        <p class="text-neutral-600 mb-6">Try a different search term or <a href="/categories" class="underline text-brand-600 hover:text-brand-700">browse categories</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    // Search index loaded at build time
+    const searchIndex = await (async () => {
+      try {
+        const response = await fetch('/search-index.json');
+        if (!response.ok) return [];
+        return await response.json();
+      } catch {
+        return [];
+      }
+    })();
+
+    const searchInput = document.getElementById('search-input');
+    const searchForm = document.getElementById('search-form');
+    const searchResults = document.getElementById('search-results');
+    const noResults = document.getElementById('no-results');
+    const summaryEl = document.getElementById('results-summary');
+
+    const reviewsGrid = document.getElementById('reviews-grid');
+    const comparisonsGrid = document.getElementById('comparisons-grid');
+    const alternativesGrid = document.getElementById('alternatives-grid');
+    const guidesGrid = document.getElementById('guides-grid');
+
+    const reviewsCount = document.getElementById('reviews-count');
+    const comparisonsCount = document.getElementById('comparisons-count');
+    const alternativesCount = document.getElementById('alternatives-count');
+    const guidesCount = document.getElementById('guides-count');
+
+    const reviewsSection = document.getElementById('reviews-results');
+    const comparisonsSection = document.getElementById('comparisons-results');
+    const alternativesSection = document.getElementById('alternatives-results');
+    const guidesSection = document.getElementById('guides-results');
+
+    function renderToolCard(item, type) {
+      const card = document.createElement('article');
+      card.className = 'tool-card';
+      card.innerHTML = `
+        <h3 class="tool-card__name">${item.title}</h3>
+        <p class="tool-card__tagline">${item.description || ''}</p>
+        ${item.score !== undefined ? `<div class="tool-card__rating"><span class="score-badge ${getScoreClass(item.score)}">${item.score.toFixed(1)}</span></div>` : ''}
+        <div class="tool-card__features flex flex-wrap gap-2">
+          ${(item.category ? [item.category] : []).map(c => `<span class="badge badge-category">${c}</span>`).join('')}
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-neutral-100">
+          <a href="${item.url}" class="${type === 'review' ? 'btn-primary' : 'btn-secondary'} btn-sm">Read ${type.charAt(0).toUpperCase() + type.slice(1)}</a>
+        </div>
+      `;
+      return card;
+    }
+
+    function getScoreClass(score) {
+      if (score >= 9.0) return 'score-badge-excellent';
+      if (score >= 8.0) return 'score-badge-great';
+      if (score >= 7.0) return 'score-badge-good';
+      if (score >= 6.0) return 'score-badge-fair';
+      return 'score-badge-poor';
+    }
+
+    function search(query) {
+      if (!query.trim()) {
+        searchResults.classList.add('hidden');
+        noResults.classList.add('hidden');
+        return;
+      }
+
+      const terms = query.toLowerCase().split(' ').filter(t => t.length > 1);
+      const results = {
+        reviews: [],
+        comparisons: [],
+        alternatives: [],
+        guides: []
+      };
+
+      searchIndex.forEach(item => {
+        const searchable = `${item.title} ${item.description || ''} ${item.category || ''} ${item.tags?.join(' ') || ''}`.toLowerCase();
+        const matches = terms.every(term => searchable.includes(term));
+        if (matches) {
+          if (item.type === 'review') results.reviews.push(item);
+          else if (item.type === 'comparison') results.comparisons.push(item);
+          else if (item.type === 'alternative') results.alternatives.push(item);
+          else if (item.type === 'guide') results.guides.push(item);
+        }
+      });
+
+      const totalResults = results.reviews.length + results.comparisons.length + results.alternatives.length + results.guides.length;
+
+      if (totalResults === 0) {
+        searchResults.classList.add('hidden');
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      searchResults.classList.remove('hidden');
+      summaryEl.textContent = `Found ${totalResults} result${totalResults !== 1 ? 's' : ''} for "${query}"`;
+
+      // Render reviews
+      reviewsCount.textContent = results.reviews.length;
+      reviewsSection.classList.toggle('hidden', results.reviews.length === 0);
+      reviewsGrid.innerHTML = '';
+      results.reviews.forEach(item => {
+        reviewsGrid.appendChild(renderToolCard(item, 'review'));
+      });
+
+      // Render comparisons
+      comparisonsCount.textContent = results.comparisons.length;
+      comparisonsSection.classList.toggle('hidden', results.comparisons.length === 0);
+      comparisonsGrid.innerHTML = '';
+      results.comparisons.forEach(item => {
+        comparisonsGrid.appendChild(renderToolCard(item, 'comparison'));
+      });
+
+      // Render alternatives
+      alternativesCount.textContent = results.alternatives.length;
+      alternativesSection.classList.toggle('hidden', results.alternatives.length === 0);
+      alternativesGrid.innerHTML = '';
+      results.alternatives.forEach(item => {
+        alternativesGrid.appendChild(renderToolCard(item, 'alternative'));
+      });
+
+      // Render guides
+      guidesCount.textContent = results.guides.length;
+      guidesSection.classList.toggle('hidden', results.guides.length === 0);
+      guidesGrid.innerHTML = '';
+      results.guides.forEach(item => {
+        const card = document.createElement('a');
+        card.href = item.url;
+        card.className = 'card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group';
+        card.innerHTML = `
+          <h3 class="font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">${item.title}</h3>
+          <p class="text-neutral-600 mb-4">${item.description || ''}</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        `;
+        guidesGrid.appendChild(card);
+      });
+    }
+
+    // Debounced search
+    let debounceTimer;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => search(e.target.value), 150);
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      search(searchInput.value);
+    });
+  </script>
+</BaseLayout>

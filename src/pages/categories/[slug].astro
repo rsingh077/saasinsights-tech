@@ -1,0 +1,376 @@
+﻿---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import ToolCard from '@/components/ToolCard.astro';
+import ComparisonTable from '@/components/ComparisonTable.astro';
+import { SITE_CONFIG } from '@/utils';
+
+interface Props {
+  params: { slug: string };
+}
+
+const { slug } = Astro.props.params;
+
+// Mock category data - in production, this would come from a CMS or content layer
+const categories: Record<string, any> = {
+  'crm': {
+    name: 'CRM',
+    description: 'Customer Relationship Management software helps you manage contacts, track deals, and automate sales workflows.',
+    count: 24,
+    icon: 'users',
+    topPicks: [
+      {
+        name: 'HubSpot CRM',
+        tagline: 'Best all-in-one CRM for growing teams',
+        rating: 9.4,
+        reviewCount: 1250,
+        verdict: 'best-overall',
+        features: ['Contact Management', 'Email Tracking', 'Pipeline Management', 'Marketing Automation', 'Free Plan'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/hubspot', affiliate: true },
+        pros: ['Generous free tier', 'Excellent automation', 'Great UX', 'Strong integrations'],
+        cons: ['Gets expensive at scale', 'Limited customization on free'],
+      },
+      {
+        name: 'Pipedrive',
+        tagline: 'Best sales-focused CRM for pipelines',
+        rating: 8.9,
+        reviewCount: 890,
+        verdict: 'best-value',
+        features: ['Visual Pipeline', 'Activity Reminders', 'Email Integration', 'Sales Reporting', 'Mobile App'],
+        pricing: { startingPrice: 14, period: 'month', freePlan: false, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/pipedrive', affiliate: true },
+        pros: ['Intuitive pipeline view', 'Great for sales teams', 'Good mobile app', 'Reasonable pricing'],
+        cons: ['Limited marketing features', 'Basic reporting', 'No free plan'],
+      },
+      {
+        name: 'Salesforce',
+        tagline: 'Best enterprise CRM platform',
+        rating: 8.8,
+        reviewCount: 2100,
+        verdict: 'best-enterprise',
+        features: ['Custom Objects', 'Advanced Automation', 'AppExchange', 'Einstein AI', 'Enterprise Security'],
+        pricing: { startingPrice: 25, period: 'month', freePlan: false, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/salesforce', affiliate: true },
+        pros: ['Unmatched customization', 'Massive ecosystem', 'Powerful automation', 'Enterprise-grade'],
+        cons: ['Steep learning curve', 'Expensive', 'Complex setup', 'Overkill for small teams'],
+      },
+    ],
+    allTools: [
+      { name: 'HubSpot CRM', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/hubspot' }, winner: true, cells: ['9.4', 'Best Overall', 'Free - $50/mo', 'Yes', '4.5/5'] },
+      { name: 'Pipedrive', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/pipedrive' }, cells: ['8.9', 'Best Value', '$14-99/mo', 'Yes', '4.3/5'] },
+      { name: 'Salesforce', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/salesforce' }, cells: ['8.8', 'Enterprise', '$25-300/mo', 'Yes', '4.2/5'] },
+      { name: 'Close', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/close' }, cells: ['8.5', 'SMB Sales', '$29-129/mo', 'Yes', '4.4/5'] },
+      { name: 'Copper', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/copper' }, cells: ['8.3', 'Google Users', '$23-119/mo', 'Yes', '4.3/5'] },
+      { name: 'Zoho CRM', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/zoho' }, cells: ['8.2', 'Budget Pick', 'Free - $52/mo', 'Yes', '4.1/5'] },
+      { name: 'Monday CRM', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/monday-crm' }, cells: ['8.1', 'Visual Teams', '$10-40/mo', 'Yes', '4.2/5'] },
+      { name: 'Freshsales', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/freshsales' }, cells: ['8.0', 'AI Features', '$15-69/mo', 'Yes', '4.3/5'] },
+    ],
+    methodology: [
+      'We tested 24 CRMs across 50+ criteria',
+      'Hands-on testing with real contact data',
+      'Scored on: Usability (25%), Features (25%), Integrations (20%), Pricing (15%), Support (15%)',
+      'Aggregated 15,000+ user reviews from G2, Capterra, TrustRadius',
+      'Pricing analyzed for teams of 1, 5, 10, 50, 100+ users',
+      'Scores updated quarterly or when major features launch',
+    ],
+    faqs: [
+      { q: 'What is the best free CRM?', a: 'HubSpot CRM offers the most generous free tier with unlimited users, contacts, and core features like email tracking and pipeline management.' },
+      { q: 'Which CRM is best for small businesses?', a: 'Pipedrive and HubSpot are top picks for small businesses. Pipedrive excels at sales pipeline management, while HubSpot adds marketing automation.' },
+      { q: 'Is Salesforce worth it for small teams?', a: 'Generally no. Salesforce\'s complexity and cost make it overkill for teams under 50. Consider HubSpot, Pipedrive, or Close instead.' },
+      { q: 'How often do you update these rankings?', a: 'We refresh scores quarterly and immediately when vendors launch major features or change pricing significantly.' },
+    ],
+  },
+  'project-management': {
+    name: 'Project Management',
+    description: 'Project management tools help teams plan, track, and collaborate on work. From simple task lists to complex portfolio management.',
+    count: 18,
+    icon: 'kanban',
+    topPicks: [
+      {
+        name: 'Notion',
+        tagline: 'Best flexible workspace for teams',
+        rating: 9.1,
+        reviewCount: 980,
+        verdict: 'best-value',
+        features: ['Docs & Wikis', 'Project Management', 'Databases', 'AI Assistant', 'Templates'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
+        cta: { text: 'Read Review', href: '/reviews/notion', affiliate: true },
+        pros: ['Incredibly flexible', 'Great free plan', 'Powerful databases', 'Active community'],
+        cons: ['Learning curve', 'Mobile app slower', 'No native time tracking'],
+      },
+      {
+        name: 'Linear',
+        tagline: 'Best issue tracking for product teams',
+        rating: 9.3,
+        reviewCount: 560,
+        verdict: 'best-startups',
+        features: ['Issue Tracking', 'Sprints', 'Roadmaps', 'Git Integration', 'Keyboard-First'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
+        cta: { text: 'Read Review', href: '/reviews/linear', affiliate: true },
+        pros: ['Exceptional UX', 'Fast performance', 'Great GitHub sync', 'Thoughtful design'],
+        cons: ['Less customizable', 'No free private teams', 'Limited reporting'],
+      },
+      {
+        name: 'ClickUp',
+        tagline: 'Best all-in-one for complex projects',
+        rating: 8.7,
+        reviewCount: 1450,
+        verdict: 'best-enterprise',
+        features: ['Tasks & Docs', 'Goals', 'Time Tracking', 'Whiteboards', 'Automation'],
+        pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
+        cta: { text: 'Read Review', href: '/reviews/clickup', affiliate: true },
+        pros: ['Feature-packed', 'Highly customizable', 'Great free plan', 'All-in-one'],
+        cons: ['Overwhelming UI', 'Performance issues', 'Steep learning curve', 'Notification overload'],
+      },
+    ],
+    allTools: [
+      { name: 'Linear', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/linear' }, winner: true, cells: ['9.3', 'Best for Startups', 'Free - $8/mo', 'Yes', '4.7/5'] },
+      { name: 'Notion', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/notion' }, cells: ['9.1', 'Best Value', 'Free - $10/mo', 'No', '4.6/5'] },
+      { name: 'ClickUp', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/clickup' }, cells: ['8.7', 'All-in-One', 'Free - $19/mo', 'Yes', '4.3/5'] },
+      { name: 'Asana', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/asana' }, cells: ['8.5', 'Team Collaboration', 'Free - $24.99/mo', 'Yes', '4.3/5'] },
+      { name: 'Monday.com', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/monday' }, cells: ['8.3', 'Visual Workflows', '$8-16/mo', 'Yes', '4.4/5'] },
+      { name: 'Jira', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/jira' }, cells: ['7.8', 'Enterprise', 'Free - $15.50/mo', 'Yes', '4.0/5'] },
+    ],
+    methodology: [
+      'We tested 18 PM tools across 45+ criteria',
+      'Real project setup with team collaboration',
+      'Scored on: Usability (25%), Features (25%), Flexibility (20%), Integrations (15%), Value (15%)',
+      'Aggregated 20,000+ user reviews from G2, Capterra, TrustRadius',
+      'Tested with teams of 5, 20, 100+ users',
+      'Scores updated quarterly',
+    ],
+    faqs: [
+      { q: 'What is the best free project management tool?', a: 'Notion and ClickUp offer the most generous free plans. Notion for flexibility, ClickUp for features.' },
+      { q: 'Which tool is best for software teams?', a: 'Linear is purpose-built for product/engineering teams with GitHub integration, sprints, and a keyboard-first workflow.' },
+      { q: 'Can these tools replace Jira?', a: 'For most modern teams, yes. Linear, ClickUp, and Monday offer better UX. Jira remains for complex enterprise requirements.' },
+    ],
+  },
+};
+
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "crm" }, props: { params: { slug: "crm" } } },
+    { params: { slug: "project-management" }, props: { params: { slug: "project-management" } } }
+  ];
+}
+
+const category = categories[slug];
+
+if (!category) {
+  throw new Error(`Category not found: ${slug}`);
+}
+
+const pageTitle = `Best ${category.name} Software of 2024 â€” Top ${category.count} Tools Compared`;
+const pageDescription = `We tested ${category.count} ${category.name.toLowerCase()} tools. Compare top picks, pricing, features, and find the best software for your team. Expert analysis, no marketing fluff.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={`/categories/${slug}`}
+  ogImage="/og-category.svg"
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <!-- Category Header -->
+  <section class="bg-white border-b border-neutral-200" aria-labelledby="category-title">
+    <div class="container mx-auto py-12 md:py-16">
+      <Breadcrumb items={[
+        { label: 'Home', href: '/' },
+        { label: 'Categories', href: '/categories' },
+        { label: category.name },
+      ]} />
+
+      <header class="max-w-4xl mx-auto text-center">
+        <span class="badge badge-category mb-4">{category.name} Â· {category.count} Tools Tested</span>
+        <h1 id="category-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight mb-6">
+          Best {category.name} Software of 2024
+        </h1>
+        <p class="text-xl md:text-2xl text-neutral-600 leading-normal max-w-3xl mx-auto mb-8">
+          {category.description}
+        </p>
+        <p class="text-sm text-neutral-500 font-medium">
+          Updated December 2024 Â· Based on 50+ criteria Â· 15,000+ user reviews analyzed
+        </p>
+      </header>
+    </div>
+  </section>
+
+
+  <!-- Top 3 Picks -->
+  <section class="section bg-white" aria-labelledby="top-picks-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="top-picks-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">Our Top 3 Picks</h2>
+        <p class="text-lg text-neutral-600">Hand-picked for different team sizes and use cases</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {category.topPicks.map((tool, index) => (
+          <ToolCard
+            {...tool}
+            category={category.name}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="section bg-neutral-50" aria-labelledby="comparison-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="comparison-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">Full Comparison</h2>
+        <p class="text-lg text-neutral-600">Side-by-side comparison of all {category.count} tools</p>
+      </header>
+
+      <ComparisonTable
+        headers={['Score', 'Best For', 'Starting Price', 'Free Option', 'G2 Rating']}
+        rows={category.allTools}
+        stickyHeader={true}
+        sortable={true}
+      />
+    </div>
+  </section>
+
+  <!-- Detailed Reviews -->
+  <section class="section bg-white" aria-labelledby="detailed-heading">
+    <div class="container mx-auto">
+      <header class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="detailed-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">Detailed Reviews</h2>
+        <p class="text-lg text-neutral-600">Click any tool for our full 3,000+ word analysis</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {category.allTools.slice(0, 6).map(tool => (
+          <ToolCard
+            name={tool.name}
+            tagline={tool.cells[1]}
+            rating={parseFloat(tool.cells[0])}
+            verdict={tool.winner ? 'best-overall' : undefined}
+            features={[]}
+            pricing={{ startingPrice: tool.cells[2], period: 'month', freePlan: tool.cells[3] === 'Yes', freeTrial: tool.cells[3] === 'Yes' }}
+            cta={tool.cta}
+            category={category.name}
+          />
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href={`/categories/${slug}#all-tools`} class="btn-secondary btn-lg">View All {category.count} Tools â†’</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Test -->
+  <section class="section bg-neutral-50" aria-labelledby="methodology-heading">
+    <div class="container mx-auto max-w-3xl">
+      <h2 id="methodology-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-8">How We Test & Rank</h2>
+      <div class="space-y-4">
+        {category.methodology.map((item, index) => (
+          <div class="flex gap-4 p-4 bg-white rounded-lg border border-neutral-200 reveal" style={`transition-delay: ${index * 100}ms`}>
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold text-sm">
+              {index + 1}
+            </div>
+            <p class="text-neutral-700 pt-1">{item}</p>
+          </div>
+        ))}
+      </div>
+      <div class="text-center mt-8">
+        <a href="/methodology" class="btn-primary">Read Full Methodology â†’</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-white" aria-labelledby="faq-heading">
+    <div class="container mx-auto max-w-3xl">
+      <h2 id="faq-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Frequently Asked Questions</h2>
+      <div class="space-y-4" itemscope itemtype="https://schema.org/FAQPage">
+        {category.faqs.map((faq, index) => (
+          <details class="group border border-neutral-200 rounded-lg bg-neutral-50" itemscope itemtype="https://schema.org/Question">
+            <summary class="p-6 cursor-pointer list-none flex items-center justify-between" itemprop="name">
+              <span class="font-medium text-neutral-900">{faq.q}</span>
+              <svg class="icon-md text-neutral-400 group-open:rotate-180 transition-transform duration-fast" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-6 pb-6 text-neutral-600" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+              <p itemprop="text">{faq.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Categories -->
+  <section class="section bg-neutral-50" aria-labelledby="related-heading">
+    <div class="container mx-auto">
+      <h2 id="related-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Related Categories</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SITE_CONFIG.categories.filter(c => c.slug !== slug).slice(0, 3).map(cat => (
+          <a href={`/categories/${cat.slug}`} class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-100 flex items-center justify-center group-hover:bg-brand-200 transition-colors">
+              <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
+                {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
+                {cat.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
+                {cat.icon === 'bar-chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
+                {cat.icon === 'code' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />}
+                {cat.icon === 'sparkles' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M5 21v-4M3 19h4M21 3v4M19 5h4M21 21v-4M19 19h4M8 12l2-2 2 2M16 12l2 2-2 2" />}
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
+            <p class="text-sm text-neutral-500 mb-3">{cat.count} tools reviewed</p>
+            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} â†’</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section bg-brand-900" aria-labelledby="newsletter-heading">
+    <div class="container mx-auto text-center">
+      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Don't Miss Our Next Analysis</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Get our latest comparisons and reviews delivered weekly.</p>
+      <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <label for="email" class="sr-only">Email address</label>
+        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
+      </form>
+
+      <script is:inline>
+        function handleNewsletterSubmit(e) {
+          e.preventDefault();
+          const form = e.target;
+          const email = form.querySelector('input[type="email"]').value;
+          const button = form.querySelector('button[type="submit"]');
+          const originalText = button.textContent;
+
+          button.textContent = 'Subscribed!';
+          button.classList.add('bg-emerald-600', 'text-white');
+          button.disabled = true;
+
+          setTimeout(() => {
+            button.textContent = originalText;
+            button.classList.remove('bg-emerald-600', 'text-white');
+            button.disabled = false;
+            form.reset();
+          }, 3000);
+        }
+      </script>
+    </div>
+  </section>
+</BaseLayout>

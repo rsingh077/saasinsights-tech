@@ -1,0 +1,254 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '@/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+  category?: { slug: string; name: string };
+  verdict?: string;
+  score?: number;
+  quickSummary?: string[];
+  toc?: Array<{ id: string; text: string; level: 2 | 3 }>;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  publishedTime,
+  modifiedTime,
+  author = 'SaaSInsights Team',
+  section,
+  tags = [],
+  category,
+  verdict,
+  score,
+  quickSummary = [],
+  toc = [],
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogType="article"
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  author={author}
+  section={section}
+  tags={tags}
+>
+  <slot name="header">
+    <Header />
+  </slot>
+
+  <slot name="footer">
+    <Footer />
+  </slot>
+
+  <article class="article" itemtype="https://schema.org/Review" itemscope>
+    <!-- JSON-LD Review Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "SoftwareApplication",
+        "name": title,
+        "applicationCategory": category?.name || "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "url": Astro.props.affiliateUrl || canonical,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": author,
+        "url": `https://saasinsights.tech/author/${author.toLowerCase().replace(' ', '-')}`
+      },
+      "datePublished": publishedTime,
+      "dateModified": modifiedTime || publishedTime,
+      "reviewRating": score !== undefined ? {
+        "@type": "Rating",
+        "ratingValue": score.toFixed(1),
+        "bestRating": "10",
+        "worstRating": "1"
+      } : undefined,
+      "reviewBody": description,
+      "publisher": {
+        "@type": "Organization",
+        "name": "SaaSInsights.tech",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://saasinsights.tech/favicon.svg"
+        }
+      }
+    }, null, 2)} />
+    <header class="article__header">
+      <Breadcrumb items={[
+        { label: 'Home', href: '/' },
+        { label: section || 'Reviews', href: `/${section || 'reviews'}` },
+        ...(category ? [{ label: category.name, href: `/categories/${category.slug}` }] : []),
+        { label: title },
+      ]} />
+
+      <div class="article__meta flex flex-wrap items-center gap-4">
+        {category && (
+          <span class="badge badge-category" itemprop="category">{category.name}</span>
+        )}
+        {verdict && (
+          <span class="badge badge-verdict" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+            {verdict}
+            <meta itemprop="ratingValue" content={score?.toString() || '9'} />
+            <meta itemprop="bestRating" content="10" />
+            <meta itemprop="worstRating" content="1" />
+          </span>
+        )}
+        {publishedTime && (
+          <time dateTime={publishedTime} class="text-sm font-medium text-neutral-500">
+            Updated {new Date(publishedTime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          </time>
+        )}
+        <span class="text-sm font-medium text-neutral-500">
+          By {author}
+        </span>
+        <span class="text-sm font-medium text-neutral-500">
+          {Astro.props.readingTime || '12'} min read
+        </span>
+      </div>
+
+      <h1 class="article__title" itemprop="name">{title}</h1>
+
+      {description && (
+        <p class="article__dek" itemprop="description">{description}</p>
+      )}
+
+      {score !== undefined && (
+        <div class="flex items-center gap-4 my-6">
+          <span class={['score-badge', score >= 9.0 ? 'score-badge-excellent' : score >= 8.0 ? 'score-badge-great' : score >= 7.0 ? 'score-badge-good' : score >= 6.0 ? 'score-badge-fair' : 'score-badge-poor'].join(' ')} itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+            {score.toFixed(1)}
+            <meta itemprop="ratingValue" content={score.toString()} />
+            <meta itemprop="bestRating" content="10" />
+            <meta itemprop="worstRating" content="1" />
+          </span>
+          <div class="flex flex-col">
+            <span class="text-sm font-medium text-neutral-900">Expert Score</span>
+            <span class="text-sm text-neutral-500">{score >= 9.0 ? 'Excellent' : score >= 8.0 ? 'Great' : score >= 7.0 ? 'Good' : score >= 6.0 ? 'Fair' : 'Poor'}</span>
+          </div>
+        </div>
+      )}
+
+      {quickSummary.length > 0 && (
+        <div class="bg-brand-50 rounded-lg p-4 my-6 border border-brand-100">
+          <h4 class="font-semibold text-neutral-900 mb-2">Quick Summary</h4>
+          <ul class="space-y-1 text-sm text-neutral-700">
+            {quickSummary.map(item => (
+              <li class="flex items-start gap-2">
+                <svg class="icon-sm text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="flex flex-wrap gap-3 my-8">
+        <a href="#pricing" class="btn-primary btn-sm">View Pricing</a>
+        <a href="#comparison" class="btn-secondary btn-sm">Compare Alternatives</a>
+        <a href={Astro.props.affiliateUrl || '#'} class="btn-affiliate btn-sm" rel="sponsored nofollow">Visit Site</a>
+      </div>
+    </header>
+
+    <div class="flex flex-col lg:flex-row gap-12">
+      <!-- Main Content -->
+      <div class="flex-1 min-w-0 article__content" itemprop="reviewBody">
+        <slot name="content" />
+      </div>
+
+      <!-- TOC Sidebar -->
+      {toc.length > 0 && (
+        <aside class="toc-sidebar" aria-label="Table of Contents">
+          <h4 class="toc-sidebar__title">In This Review</h4>
+          <nav class="toc-sidebar__list">
+            <ul class="space-y-1">
+              {toc.map(item => (
+                <li class={item.level === 3 ? 'pl-4' : ''}>
+                  <a href={`#${item.id}`} class="toc-sidebar__link">{item.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )}
+    </div>
+
+    <!-- Author Bio -->
+    <div class="article__byline flex items-start gap-4 p-6 bg-neutral-50 rounded-lg mt-12 border border-neutral-200">
+      <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
+        <span class="text-brand-700 font-bold text-lg">{author.charAt(0)}</span>
+      </div>
+      <div>
+        <p class="font-semibold text-neutral-900">{author}</p>
+        <p class="text-sm text-neutral-600 mt-1">Senior SaaS Analyst at SaaSInsights.tech. 10+ years evaluating business software.</p>
+        <div class="flex gap-3 mt-2">
+          <a href="#" class="text-sm text-brand-600 hover:text-brand-700">Twitter</a>
+          <a href="#" class="text-sm text-brand-600 hover:text-brand-700">LinkedIn</a>
+          <a href="#" class="text-sm text-brand-600 hover:text-brand-700">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclosure -->
+    <div class="callout callout-info mt-8" role="note">
+      <h4 class="font-semibold text-neutral-900 mb-2">Editorial Disclosure</h4>
+      <p class="text-sm text-neutral-700 mb-0">
+        We may earn a commission when you click links to our partners. This does not influence our evaluations or recommendations. Our opinions are our own. <a href="/disclosure" class="underline">Read our full disclosure</a>.
+      </p>
+    </div>
+
+    <!-- Methodology -->
+    <details class="mt-10">
+      <summary class="cursor-pointer font-semibold text-neutral-900 flex items-center gap-2">
+        <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        Our Testing Methodology
+      </summary>
+      <div class="mt-4 text-sm text-neutral-600 space-y-3">
+        <p>Every tool we review goes through a standardized evaluation process:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Hands-on testing:</strong> We create accounts, configure workflows, and use each tool for real tasks.</li>
+          <li><strong>Feature scoring:</strong> 50+ criteria across usability, features, integrations, support, and value.</li>
+          <li><strong>User feedback:</strong> We aggregate 1,000+ reviews from G2, Capterra, TrustRadius.</li>
+          <li><strong>Pricing analysis:</strong> Total cost of ownership for teams of 1, 10, 50, 100+ users.</li>
+          <li><strong>Regular updates:</strong> Scores refreshed quarterly or when major features launch.</li>
+        </ul>
+        <p><a href="/methodology" class="text-brand-600 hover:text-brand-700 underline">Read our full methodology →</a></p>
+      </div>
+    </details>
+
+    <!-- Related Reviews -->
+    <section class="mt-16" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="text-2xl font-bold text-neutral-900 mb-6">Related Reviews</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <slot name="related" />
+      </div>
+    </section>
+  </article>
+</BaseLayout>
