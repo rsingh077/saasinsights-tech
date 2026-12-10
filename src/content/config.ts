@@ -40,7 +40,7 @@ const comparisons = defineCollection({
     category: z.string(),
     toolA: z.object({
       name: z.string(),
-      logo: z.string().optional(),
+      logo: z.string().nullable().optional(),
       score: z.number().min(0).max(10),
       tagline: z.string(),
       pricing: z.object({
@@ -60,7 +60,7 @@ const comparisons = defineCollection({
     }),
     toolB: z.object({
       name: z.string(),
-      logo: z.string().optional(),
+      logo: z.string().nullable().optional(),
       score: z.number().min(0).max(10),
       tagline: z.string(),
       pricing: z.object({

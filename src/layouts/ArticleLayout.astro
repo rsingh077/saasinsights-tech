@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import BrandLogo from '../components/BrandLogo.astro';
 import { SITE_CONFIG } from '@/utils';
 
 interface Props {
@@ -20,6 +21,11 @@ interface Props {
   score?: number;
   quickSummary?: string[];
   toc?: Array<{ id: string; text: string; level: 2 | 3 }>;
+  productName?: string;
+  readingTime?: string;
+  affiliateUrl?: string;
+  pros?: string[];
+  cons?: string[];
 }
 
 const {
@@ -37,6 +43,8 @@ const {
   score,
   quickSummary = [],
   toc = [],
+  productName,
+  readingTime,
 } = Astro.props;
 ---
 
@@ -44,6 +52,7 @@ const {
   title={title}
   description={description}
   canonical={canonical}
+  ogImage={ogImage}
   ogType="article"
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}
@@ -51,13 +60,13 @@ const {
   section={section}
   tags={tags}
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <article class="article" itemprop="blogPost">
     <!-- Breadcrumb -->
@@ -86,6 +95,18 @@ const {
         <span class="article__meta-author">
           By {author}
         </span>
+        {readingTime && (
+          <span class="article__meta-reading-time">
+            {readingTime} min read
+          </span>
+        )}
+      </div>
+
+      <div class="flex items-start gap-4 mb-6">
+        {productName && (
+          <BrandLogo name={productName} size="xl" class="mt-1" />
+        )}
+        <h1 class="article__title mb-0" itemprop="headline">{title}</h1>
       </div>
 
       {description && (

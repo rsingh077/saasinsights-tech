@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="Editorial Policy — SaaSInsights.tech"
   description="Our editorial standards, independence guarantees, and commitment to accurate, unbiased SaaS reviews."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">Editorial Policy</h1>
       <p class="article__dek">The principles that guide every piece of content we publish.</p>
@@ -71,5 +71,5 @@ import Footer from '@/components/Footer.astro';
       <h2>Reader Trust</h2>
       <p>Our reputation is our only asset. We'd rather lose revenue than lose credibility. If you believe we've fallen short, email <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a>.</p>
     </section>
-  </main>
+  </article>
 </BaseLayout>

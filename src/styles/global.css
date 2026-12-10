@@ -159,7 +159,7 @@
 @layer components {
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-btn transition-all duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-btn no-underline transition-all duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-primary {
@@ -336,7 +336,7 @@
   }
 
   .nav-top__logo {
-    @apply font-display text-xl font-bold text-neutral-900;
+    @apply font-display text-xl font-bold text-neutral-900 no-underline;
   }
 
   .nav-top__link {
@@ -387,7 +387,7 @@
 
   /* Article/Review Layout */
   .article {
-    @apply max-w-article mx-auto px-4 md:px-8 py-12 md:py-16;
+    @apply max-w-5xl mx-auto px-4 md:px-8 py-12 md:py-16;
   }
 
   .article__header {
@@ -403,7 +403,7 @@
   }
 
   .article__dek {
-    @apply font-editorial text-lg md:text-xl text-neutral-600 leading-relaxed border-l-3 border-brand-500 pl-4 my-8;
+    @apply font-editorial text-lg md:text-xl text-neutral-600 leading-relaxed border-l-2 border-brand-500 pl-4 my-8;
   }
 
   .article__byline {
@@ -448,7 +448,7 @@
   }
 
   .footer__grid {
-    @apply max-w-2xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10;
+    @apply max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10;
   }
 
   .footer__brand {
@@ -456,7 +456,7 @@
   }
 
   .footer__logo {
-    @apply font-display text-2xl font-bold text-white;
+    @apply font-display text-2xl font-bold text-white no-underline;
   }
 
   .footer__tagline {
@@ -497,7 +497,7 @@
   }
 
   .container-2xl {
-    @apply max-w-2xl;
+    @apply max-w-[1440px];
   }
 
   .container-article {
@@ -523,7 +523,7 @@
 
   /* Reveal animations */
   .reveal {
-    @apply opacity-0 translate-y-4 transition-all duration-600 ease-out;
+    @apply opacity-0 translate-y-4 transition-all duration-500 ease-out;
   }
 
   .reveal.visible {

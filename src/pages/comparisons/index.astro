@@ -3,145 +3,111 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
 import { SITE_CONFIG } from '@/utils';
 ---
 
 <BaseLayout
   title="Tool Comparisons — SaaSInsights.tech"
-  description="Side-by-side SaaS tool comparisons. HubSpot vs Salesforce, Notion vs ClickUp, Linear vs Jira, and 20+ more. Expert analysis to help you choose."
+  description="Side-by-side SaaS tool comparisons: HubSpot vs Salesforce and Notion vs ClickUp. Independent pricing, feature, and verdict breakdowns."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <Hero
-    tag="25+ Comparisons · Updated Monthly"
+    tag="Head-to-Head Analysis"
     title="Side-by-Side Tool Comparisons"
-    subtitle="Can't decide between two tools? Our head-to-head comparisons break down pricing, features, pros/cons, and give you a clear verdict."
+    subtitle="Can't decide between two tools? Our head-to-head comparisons break down pricing, features, pros and cons, and give you a clear verdict."
     ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
     ctaSecondary={{ text: 'See All Reviews', href: '/reviews' }}
-    trustText="Trusted by 50,000+ readers monthly"
+    trustText="Hands-on evaluations backed by transparent editorial methodology"
   />
 
   <!-- Comparison Grid -->
   <section class="section bg-white" aria-labelledby="comparisons-heading">
     <div class="container mx-auto">
       <header class="text-center max-w-2xl mx-auto mb-12">
-        <h2 id="comparisons-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">All Comparisons</h2>
-        <p class="text-lg text-neutral-600">Filter by category or search for a specific matchup</p>
+        <h2 id="comparisons-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Published Comparisons</h2>
+        <p class="text-lg text-neutral-600">Side-by-side matchups and category hubs</p>
       </header>
 
-      <div class="mb-10 flex flex-wrap justify-center gap-3">
-        <button class="btn-secondary btn-sm" data-filter="all">All</button>
-        <button class="btn-secondary btn-sm" data-filter="crm">CRM</button>
-        <button class="btn-secondary btn-sm" data-filter="pm">Project Management</button>
-      </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="comparisons-grid">
-        {SITE_CONFIG.categories.map((cat, i) => (
-          <a href={`/categories/${cat.slug}`} class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group" key={i}>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="badge badge-category">{cat.name} <span class="text-xs text-neutral-500">({cat.count} tools)</span></span>
+        <article class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="badge badge-category">CRM</span>
+              <time class="text-sm text-neutral-500">Updated Dec 2024</time>
             </div>
-            <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">{cat.name} Comparisons</h3>
-            <p class="text-neutral-600 mb-4">{cat.description}</p>
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-medium text-neutral-700">View Comparison →</span>
+            <div class="flex items-center gap-2">
+              <BrandLogo name="HubSpot CRM" size="sm" />
+              <span class="text-xs font-semibold text-neutral-400">vs</span>
+              <BrandLogo name="Salesforce" size="sm" />
             </div>
-          </a>
-        ))}
-        <a href="/comparisons/hubspot-vs-salesforce" class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">CRM</span>
-            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
           </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">HubSpot vs Salesforce</h3>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">
+            <a href="/comparisons/hubspot-vs-salesforce" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
+          </h3>
           <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. We compare pricing, features, automation, and scalability.</p>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="score-badge score-badge-excellent text-xs">9.2</span>
               <span class="score-badge score-badge-great text-xs">8.8</span>
             </div>
-            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm">Read Comparison →</a>
+            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
-        </a>
+        </article>
 
-        <a href="/comparisons/notion-vs-clickup" class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Project Management</span>
-            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+        <article class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="badge badge-category">Project Management</span>
+              <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+            </div>
+            <div class="flex items-center gap-2">
+              <BrandLogo name="Notion" size="sm" />
+              <span class="text-xs font-semibold text-neutral-400">vs</span>
+              <BrandLogo name="ClickUp" size="sm" />
+            </div>
           </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">Notion vs ClickUp</h3>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">
+            <a href="/comparisons/notion-vs-clickup" class="no-underline text-neutral-900 hover:text-brand-600">Notion vs ClickUp</a>
+          </h3>
           <p class="text-neutral-600 mb-4">Flexibility vs feature completeness. Docs-first workspace vs all-in-one project management.</p>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="score-badge score-badge-excellent text-xs">9.1</span>
               <span class="score-badge score-badge-great text-xs">8.7</span>
             </div>
-            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm">Read Comparison →</a>
+            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
-        </a>
-      </div>
-    </div>
-  </section>
+        </article>
 
-  <!-- Category Quick Links -->
-  <section class="section bg-neutral-50" aria-labelledby="by-category-heading">
-    <div class="container mx-auto">
-      <h2 id="by-category-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Browse by Category</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {SITE_CONFIG.categories.slice(0, 3).map(cat => (
-          <a href={`/categories/${cat.slug}`} class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-100 flex items-center justify-center group-hover:bg-brand-200 transition-colors">
-              <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
-                {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
-                {cat.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
-                {cat.icon === 'bar-chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
-                {cat.icon === 'code' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />}
-                {cat.icon === 'sparkles' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M5 21v-4M3 19h4M21 3v4M19 5h4M21 21v-4M19 19h4M8 12l2-2 2 2M16 12l2 2-2 2" />}
-              </svg>
+        {SITE_CONFIG.categories.map((cat) => (
+          <a href={`/categories/${cat.slug}`} class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group no-underline">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="badge badge-category">{cat.name} Hub</span>
             </div>
-            <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
-            <p class="text-sm text-neutral-500 mb-3">{cat.count} tools reviewed</p>
-            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} →</span>
-          </a>
-        ))}
-        {SITE_CONFIG.categories.slice(3).map(cat => (
-          <a href={`/categories/${cat.slug}`} class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-100 flex items-center justify-center group-hover:bg-brand-200 transition-colors">
-              <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
-                {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
-                {cat.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
-                {cat.icon === 'bar-chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
-                {cat.icon === 'code' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />}
-                {cat.icon === 'sparkles' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M5 21v-4M3 19h4M21 3v4M19 5h4M21 21v-4M19 19h4M8 12l2-2 2 2M16 12l2 2-2 2" />}
-              </svg>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">{cat.name} Tool Matrix</h3>
+            <p class="text-neutral-600 mb-4">
+              {cat.slug === 'crm'
+                ? 'Compare top CRM platforms side-by-side in our full category comparison table.'
+                : 'Compare leading project management and workspace platforms side-by-side.'}
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-brand-600 group-hover:underline">View Category Comparison →</span>
             </div>
-            <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
-            <p class="text-sm text-neutral-500 mb-3">{cat.count} tools reviewed</p>
-            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} →</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
-    <div class="container mx-auto">
-      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get New Comparisons Weekly</h2>
-      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">We publish 2-3 new head-to-head comparisons every month.</p>
-      <form class="newsletter-form" action="/newsletter" method="POST">
-        <label for="email" class="sr-only">Email address</label>
-        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
-        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
-      </form>
-    </div>
-  </section>
+  <!-- Newsletter / RSS -->
+  <NewsletterSection />
 </BaseLayout>

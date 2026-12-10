@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="Review Methodology — SaaSInsights.tech"
   description="How we test, score, and rank SaaS tools. Our transparent evaluation process for CRM, Project Management, and other software categories."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">Our Review Methodology</h1>
       <p class="article__dek">Transparent, repeatable, and designed to match how real teams buy software.</p>
@@ -139,5 +139,5 @@ import Footer from '@/components/Footer.astro';
       </ul>
       <p>If you spot an error or have questions about our process, email <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a>.</p>
     </section>
-  </main>
+  </article>
 </BaseLayout>

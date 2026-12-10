@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="Terms of Use — SaaSInsights.tech"
   description="Terms and conditions for using SaaSInsights.tech. Please read carefully before using this website."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">Terms of Use</h1>
       <p class="article__dek">Last updated: December 2024</p>
@@ -90,5 +90,5 @@ import Footer from '@/components/Footer.astro';
       <h2>12. Contact</h2>
       <p>Questions about these Terms? Email <a href="mailto:legal@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">legal@saasinsights.tech</a>.</p>
     </section>
-  </main>
+  </article>
 </BaseLayout>

@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="About SaaSInsights.tech"
   description="Learn about SaaSInsights.tech — expert SaaS tool comparisons, reviews, and buying guides. Our mission, methodology, and team."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">About SaaSInsights.tech</h1>
       <p class="article__dek">We test software so you don't have to. Independent analysis, no marketing fluff.</p>
@@ -49,5 +49,5 @@ import Footer from '@/components/Footer.astro';
       <h2>Contact</h2>
       <p>Questions, tips, or feedback? <a href="/contact" class="underline text-brand-600 hover:text-brand-700">Get in touch →</a></p>
     </section>
-  </main>
+  </article>
 </BaseLayout>

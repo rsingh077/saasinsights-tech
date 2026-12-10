@@ -1,4 +1,6 @@
 ---
+import BrandLogo from './BrandLogo.astro';
+
 interface Props {
   name: string;
   tagline: string;
@@ -7,20 +9,20 @@ interface Props {
   verdict?: 'best-overall' | 'best-value' | 'best-enterprise' | 'best-startups' | 'best-free' | string;
   features: string[];
   pricing: {
-    startingPrice: number | 'free';
+    startingPrice: number | string;
     period: 'month' | 'year';
     freeTrial?: boolean;
     freePlan?: boolean;
   };
-  cta: {
+  cta?: {
     text: string;
-    href: string;
+    href?: string;
     affiliate?: boolean;
   };
   badge?: string;
   pros?: string[];
   cons?: string[];
-  logo?: string;
+  logo?: string | null;
   category?: string;
 }
 
@@ -68,11 +70,7 @@ const verdictLabels: Record<string, string> = {
   )}
 
   <div class="flex items-start gap-4">
-    {logo && (
-      <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-neutral-100 flex items-center justify-center overflow-hidden">
-        <img src={logo} alt="" class="w-full h-full object-contain p-2" loading="lazy" />
-      </div>
-    )}
+    <BrandLogo name={name} logo={logo ?? undefined} size="lg" />
 
     <div class="flex-1 min-w-0">
       <h3 class="tool-card__name" itemprop="name">{name}</h3>
@@ -102,24 +100,34 @@ const verdictLabels: Record<string, string> = {
   <div class="flex items-center justify-between pt-2 border-t border-neutral-100">
     <div class="text-sm">
       <span class="font-semibold text-neutral-900">
-        {pricing.startingPrice === 'free' ? 'Free' : `$${pricing.startingPrice}`}
+        {pricing.startingPrice === 'free' || pricing.startingPrice === 0
+          ? 'Free'
+          : typeof pricing.startingPrice === 'number'
+            ? `$${pricing.startingPrice}`
+            : pricing.startingPrice}
       </span>
-      <span class="text-neutral-500">/{pricing.period}</span>
+      {typeof pricing.startingPrice === 'number' && pricing.startingPrice >= 0 && (
+        <span class="text-neutral-500">/{pricing.period}</span>
+      )}
       {pricing.freePlan && <span class="badge badge-beta ml-2">Free plan</span>}
       {pricing.freeTrial && <span class="badge badge-category ml-2">Free trial</span>}
     </div>
 
-    <a
-      href={cta.href}
-      class={cta.affiliate ? 'btn-affiliate btn-sm' : 'btn-primary btn-sm'}
-      rel={cta.affiliate ? 'sponsored nofollow' : 'nofollow'}
-      itemprop="offers"
-      itemscope
-      itemtype="https://schema.org/Offer"
-    >
-      {cta.text}
-      {cta.affiliate && <meta itemprop="availability" content="https://schema.org/InStock" />}
-    </a>
+    {cta?.href ? (
+      <a
+        href={cta.href}
+        class={cta.affiliate ? 'btn-affiliate btn-sm no-underline' : 'btn-primary btn-sm no-underline'}
+        rel={cta.affiliate ? 'sponsored nofollow' : undefined}
+        itemprop="offers"
+        itemscope
+        itemtype="https://schema.org/Offer"
+      >
+        {cta.text}
+        {cta.affiliate && <meta itemprop="availability" content="https://schema.org/InStock" />}
+      </a>
+    ) : (
+      <span class="badge bg-neutral-100 text-neutral-600">{cta?.text || 'In research queue'}</span>
+    )}
   </div>
 
   {(pros.length > 0 || cons.length > 0) && (

@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="Affiliate Disclosure — SaaSInsights.tech"
   description="Our affiliate relationship transparency. How we earn revenue, what it means for our reviews, and your rights as a reader."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">Affiliate Disclosure</h1>
       <p class="article__dek">Full transparency about how we make money and what it means for our editorial independence.</p>
@@ -61,5 +61,5 @@ import Footer from '@/components/Footer.astro';
       <h2>Last Updated</h2>
       <p>December 2024</p>
     </section>
-  </main>
+  </article>
 </BaseLayout>

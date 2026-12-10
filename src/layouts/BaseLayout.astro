@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
@@ -18,7 +20,7 @@ const {
   title,
   description = 'Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don\'t have to.',
   canonical,
-  ogImage = '/og-default.jpg',
+  ogImage = '/og-default.svg',
   ogType = 'website',
   publishedTime,
   modifiedTime,
@@ -33,16 +35,16 @@ const siteUrl = 'https://saasinsights.tech';
 const pageUrl = canonical || Astro.url.pathname;
 const fullUrl = new URL(pageUrl, siteUrl).toString();
 const fullOgImage = new URL(ogImage, siteUrl).toString();
+const fullTitle = title.includes('SaaSInsights.tech') ? title : `${title} | SaaSInsights.tech`;
 ---
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title} | SaaSInsights.tech</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
 
     <link rel="canonical" href={fullUrl} />
@@ -90,7 +92,9 @@ const fullOgImage = new URL(ogImage, siteUrl).toString();
     <link rel="alternate" type="application/rss+xml" title="SaaSInsights.tech" href="/rss.xml" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Organization Schema for brand/entity recognition -->

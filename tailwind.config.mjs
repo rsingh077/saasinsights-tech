@@ -110,11 +110,6 @@ export default {
         '32': '8rem',
       },
       maxWidth: {
-        'sm': '640px',
-        'md': '768px',
-        'lg': '1024px',
-        'xl': '1280px',
-        '2xl': '1440px',
         'article': '42rem', // 672px for article content
         'comparison': '48rem', // 768px for comparison tables
         'prose': '65ch',

@@ -3,27 +3,29 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
 ---
 
 <BaseLayout
   title="Software Alternatives — SaaSInsights.tech"
-  description="Find the best alternatives to popular SaaS tools. HubSpot alternatives, Salesforce alternatives, Notion alternatives, and 20+ more. Compare pricing, features, and migration paths."
+  description="Find the best alternatives to HubSpot and Salesforce. Compare pricing, features, migration effort, and choose the right replacement for your team."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <Hero
-    tag="20+ Alternative Guides · Updated Monthly"
+    tag="Alternative Guides"
     title="Best Software Alternatives"
-    subtitle="Looking to switch? We've analyzed the top alternatives to every major SaaS tool. Compare pricing, features, migration effort, and find your perfect replacement."
+    subtitle="Looking to switch? We've analyzed the top alternatives to major CRM platforms—comparing pricing, features, and migration effort."
     ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
     ctaSecondary={{ text: 'See Comparisons', href: '/comparisons' }}
-    trustText="Trusted by 50,000+ readers monthly"
+    trustText="Independent evaluations backed by transparent editorial methodology"
   />
 
   <!-- Popular Alternatives -->
@@ -35,10 +37,13 @@ import Hero from '@/components/Hero.astro';
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">CRM</span>
-            <span class="badge badge-new">Updated Dec 2024</span>
+        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group no-underline">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="badge badge-category">CRM</span>
+              <span class="badge badge-new">Updated Dec 2024</span>
+            </div>
+            <BrandLogo name="HubSpot CRM" size="sm" />
           </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Alternatives to HubSpot</h3>
           <p class="text-neutral-600 mb-4">10 options: Pipedrive, Close, Zoho, Freshsales, Attio, and more. Cheaper, simpler, or more powerful.</p>
@@ -48,10 +53,13 @@ import Hero from '@/components/Hero.astro';
           </div>
         </a>
 
-        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">CRM</span>
-            <span class="badge badge-new">Updated Dec 2024</span>
+        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group no-underline">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="badge badge-category">CRM</span>
+              <span class="badge badge-new">Updated Dec 2024</span>
+            </div>
+            <BrandLogo name="Salesforce" size="sm" />
           </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Alternatives to Salesforce</h3>
           <p class="text-neutral-600 mb-4">10 options: HubSpot, Pipedrive, Attio, Close, Zoho, Copper. Less complex, more affordable.</p>
@@ -113,42 +121,32 @@ import Hero from '@/components/Hero.astro';
   <!-- Migration Resources -->
   <section class="section bg-brand-50" aria-labelledby="migration-heading">
     <div class="container mx-auto max-w-4xl">
-      <h2 id="migration-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Switching Tools? We've Got Guides</h2>
+      <h2 id="migration-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Switching Tools? Explore Category Resources</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <a href="/guides/crm-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">CRM Migration Guide</h3>
-          <p class="text-neutral-600 mb-4">Step-by-step: data export, field mapping, pipeline recreation, team training, and go-live checklist.</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        <a href="/alternatives/to-hubspot#migration-heading" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500 no-underline">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">CRM Migration Checklist (HubSpot)</h3>
+          <p class="text-neutral-600 mb-4">What moves easily, what requires planning, and how to evaluate top HubSpot replacements.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">View Guide →</span>
         </a>
-        <a href="/guides/pm-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Project Management Migration</h3>
-          <p class="text-neutral-600 mb-4">Moving projects, tasks, docs, and workflows. Preserving history and team adoption strategies.</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        <a href="/alternatives/to-salesforce#migration-heading" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500 no-underline">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">CRM Migration Checklist (Salesforce)</h3>
+          <p class="text-neutral-600 mb-4">Expectations for custom objects, Apex dependencies, and data portability when leaving Salesforce.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">View Guide →</span>
         </a>
-        <a href="/guides/email-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Email Platform Migration</h3>
-          <p class="text-neutral-600 mb-4">List import, template recreation, automation rebuild, deliverability warm-up, and compliance.</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        <a href="/comparisons/notion-vs-clickup" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500 no-underline">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Project Management Selection</h3>
+          <p class="text-neutral-600 mb-4">Compare Notion vs ClickUp before migrating tasks, wikis, and team workflows.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Comparison →</span>
         </a>
-        <a href="/guides/analytics-migration" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500">
-          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Analytics Migration</h3>
-          <p class="text-neutral-600 mb-4">Event schema mapping, historical data, user identity resolution, and parallel tracking periods.</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+        <a href="/guides" class="card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group border-l-4 border-brand-500 no-underline">
+          <h3 class="text-lg font-bold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">All Buying Frameworks</h3>
+          <p class="text-neutral-600 mb-4">Browse selection checklists and decision frameworks across software categories.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore Guides →</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
-    <div class="container mx-auto">
-      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get New Alternative Guides</h2>
-      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">We publish new "Alternatives to X" guides every month.</p>
-      <form class="newsletter-form" action="/newsletter" method="POST">
-        <label for="email" class="sr-only">Email address</label>
-        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
-        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
-      </form>
-    </div>
-  </section>
+  <!-- Newsletter / RSS -->
+  <NewsletterSection />
 </BaseLayout>

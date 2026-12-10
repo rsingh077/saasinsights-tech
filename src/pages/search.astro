@@ -10,15 +10,15 @@ import ToolCard from '@/components/ToolCard.astro';
   title="Search Results — SaaSInsights.tech"
   description="Search our SaaS tool reviews, comparisons, and guides."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <div class="article">
     <header class="article__header">
       <h1 class="article__title">Search Results</h1>
       <p class="article__dek" id="search-summary">Enter a search term above to find reviews, comparisons, and guides.</p>
@@ -76,6 +76,14 @@ import ToolCard from '@/components/ToolCard.astro';
           </h2>
           <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
+
+        <div id="categories-results" class="mb-12">
+          <h2 class="text-2xl font-bold text-neutral-900 mb-4 flex items-center gap-2">
+            <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+            Categories (<span id="categories-count">0</span>)
+          </h2>
+          <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
       </div>
 
       <div id="no-results" class="hidden text-center py-20">
@@ -84,155 +92,238 @@ import ToolCard from '@/components/ToolCard.astro';
         <p class="text-neutral-600 mb-6">Try a different search term or <a href="/categories" class="underline text-brand-600 hover:text-brand-700">browse categories</a></p>
       </div>
     </section>
-  </main>
+  </div>
 
   <script is:inline>
-    // Search index loaded at build time
-    const searchIndex = await (async () => {
+    (async function initSearch() {
+      const searchInput = document.getElementById('search-input');
+      const searchForm = document.getElementById('search-form');
+      const searchResults = document.getElementById('search-results');
+      const noResults = document.getElementById('no-results');
+      const searchDek = document.getElementById('search-summary');
+      const summaryEl = document.getElementById('results-summary');
+
+      const reviewsGrid = document.getElementById('reviews-grid');
+      const comparisonsGrid = document.getElementById('comparisons-grid');
+      const alternativesGrid = document.getElementById('alternatives-grid');
+      const guidesGrid = document.getElementById('guides-grid');
+      const categoriesGrid = document.getElementById('categories-grid');
+
+      const reviewsCount = document.getElementById('reviews-count');
+      const comparisonsCount = document.getElementById('comparisons-count');
+      const alternativesCount = document.getElementById('alternatives-count');
+      const guidesCount = document.getElementById('guides-count');
+      const categoriesCount = document.getElementById('categories-count');
+
+      const reviewsSection = document.getElementById('reviews-results');
+      const comparisonsSection = document.getElementById('comparisons-results');
+      const alternativesSection = document.getElementById('alternatives-results');
+      const guidesSection = document.getElementById('guides-results');
+      const categoriesSection = document.getElementById('categories-results');
+
+      let searchIndex = [];
       try {
         const response = await fetch('/search-index.json');
-        if (!response.ok) return [];
-        return await response.json();
+        if (response.ok) {
+          searchIndex = await response.json();
+        }
       } catch {
-        return [];
+        searchIndex = [];
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getScoreClass(score) {
+        if (score >= 9.0) return 'score-badge-excellent';
+        if (score >= 8.0) return 'score-badge-great';
+        if (score >= 7.0) return 'score-badge-good';
+        if (score >= 6.0) return 'score-badge-fair';
+        return 'score-badge-poor';
+      }
+
+      function getLogoForItem(item) {
+        const u = (item.url || '').toLowerCase();
+        if (u.includes('hubspot')) return '/images/brands/hubspot.svg';
+        if (u.includes('salesforce')) return '/images/brands/salesforce.svg';
+        if (u.includes('notion')) return '/images/brands/notion.svg';
+        if (u.includes('clickup')) return '/images/brands/clickup.svg';
+        return null;
+      }
+
+      function renderToolCard(item, type) {
+        const card = document.createElement('article');
+        card.className = 'tool-card';
+        const label = type.charAt(0).toUpperCase() + type.slice(1);
+        const logoUrl = getLogoForItem(item);
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            ${logoUrl ? `<div class="w-10 h-10 rounded-lg bg-white border border-neutral-200 p-1.5 flex items-center justify-center flex-shrink-0"><img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(item.title)} logo" class="w-full h-full object-contain" loading="lazy" /></div>` : ''}
+            <div class="min-w-0">
+              <h3 class="tool-card__name">${escapeHtml(item.title)}</h3>
+            </div>
+          </div>
+          <p class="tool-card__tagline">${escapeHtml(item.description || '')}</p>
+          ${typeof item.score === 'number' ? `<div class="tool-card__rating"><span class="score-badge ${getScoreClass(item.score)}">${item.score.toFixed(1)}</span></div>` : ''}
+          <div class="tool-card__features flex flex-wrap gap-2">
+            ${item.category ? `<span class="badge badge-category">${escapeHtml(item.category)}</span>` : ''}
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-neutral-100">
+            <a href="${escapeHtml(item.url)}" class="${type === 'review' ? 'btn-primary' : 'btn-secondary'} btn-sm no-underline">Read ${escapeHtml(label)}</a>
+          </div>
+        `;
+        return card;
+      }
+
+      function syncQueryParam(query) {
+        const url = new URL(window.location.href);
+        if (query.trim()) {
+          url.searchParams.set('q', query.trim());
+        } else {
+          url.searchParams.delete('q');
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+
+      function search(query) {
+        const trimmed = query.trim();
+        if (!trimmed) {
+          searchResults.classList.add('hidden');
+          noResults.classList.add('hidden');
+          if (searchDek) {
+            searchDek.textContent = 'Enter a search term above to find reviews, comparisons, and guides.';
+          }
+          if (summaryEl) {
+            summaryEl.textContent = '';
+          }
+          return;
+        }
+
+        const terms = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
+        const results = {
+          reviews: [],
+          comparisons: [],
+          alternatives: [],
+          guides: [],
+          categories: [],
+        };
+
+        searchIndex.forEach((item) => {
+          const searchable = `${item.title} ${item.description || ''} ${item.category || ''} ${Array.isArray(item.tags) ? item.tags.join(' ') : ''}`.toLowerCase();
+          const matches = terms.every((term) => searchable.includes(term));
+          if (matches) {
+            if (item.type === 'review') results.reviews.push(item);
+            else if (item.type === 'comparison') results.comparisons.push(item);
+            else if (item.type === 'alternative') results.alternatives.push(item);
+            else if (item.type === 'guide') results.guides.push(item);
+            else if (item.type === 'category') results.categories.push(item);
+          }
+        });
+
+        const totalResults =
+          results.reviews.length +
+          results.comparisons.length +
+          results.alternatives.length +
+          results.guides.length +
+          results.categories.length;
+
+        if (totalResults === 0) {
+          searchResults.classList.add('hidden');
+          noResults.classList.remove('hidden');
+          if (searchDek) {
+            searchDek.textContent = `No matches found for "${trimmed}".`;
+          }
+          return;
+        }
+
+        noResults.classList.add('hidden');
+        searchResults.classList.remove('hidden');
+        const summaryText = `Found ${totalResults} result${totalResults !== 1 ? 's' : ''} for "${trimmed}"`;
+        summaryEl.textContent = summaryText;
+        if (searchDek) {
+          searchDek.textContent = summaryText;
+        }
+
+        reviewsCount.textContent = String(results.reviews.length);
+        reviewsSection.classList.toggle('hidden', results.reviews.length === 0);
+        reviewsGrid.innerHTML = '';
+        results.reviews.forEach((item) => {
+          reviewsGrid.appendChild(renderToolCard(item, 'review'));
+        });
+
+        comparisonsCount.textContent = String(results.comparisons.length);
+        comparisonsSection.classList.toggle('hidden', results.comparisons.length === 0);
+        comparisonsGrid.innerHTML = '';
+        results.comparisons.forEach((item) => {
+          comparisonsGrid.appendChild(renderToolCard(item, 'comparison'));
+        });
+
+        alternativesCount.textContent = String(results.alternatives.length);
+        alternativesSection.classList.toggle('hidden', results.alternatives.length === 0);
+        alternativesGrid.innerHTML = '';
+        results.alternatives.forEach((item) => {
+          alternativesGrid.appendChild(renderToolCard(item, 'alternative'));
+        });
+
+        guidesCount.textContent = String(results.guides.length);
+        guidesSection.classList.toggle('hidden', results.guides.length === 0);
+        guidesGrid.innerHTML = '';
+        results.guides.forEach((item) => {
+          const card = document.createElement('a');
+          card.href = item.url;
+          card.className = 'card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline';
+          card.innerHTML = `
+            <h3 class="font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">${escapeHtml(item.title)}</h3>
+            <p class="text-neutral-600 mb-4">${escapeHtml(item.description || '')}</p>
+            <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
+          `;
+          guidesGrid.appendChild(card);
+        });
+
+        categoriesCount.textContent = String(results.categories.length);
+        categoriesSection.classList.toggle('hidden', results.categories.length === 0);
+        categoriesGrid.innerHTML = '';
+        results.categories.forEach((item) => {
+          const card = document.createElement('a');
+          card.href = item.url;
+          card.className = 'card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline';
+          card.innerHTML = `
+            <h3 class="font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">${escapeHtml(item.title)}</h3>
+            <p class="text-neutral-600 mb-4">${escapeHtml(item.description || '')}</p>
+            <span class="text-sm font-medium text-brand-600 group-hover:underline">Browse Category →</span>
+          `;
+          categoriesGrid.appendChild(card);
+        });
+      }
+
+      let debounceTimer;
+      searchInput?.addEventListener('input', (e) => {
+        const value = e.target.value;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          syncQueryParam(value);
+          search(value);
+        }, 150);
+      });
+
+      searchForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = searchInput?.value || '';
+        syncQueryParam(value);
+        search(value);
+      });
+
+      const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
+      if (initialQuery && searchInput) {
+        searchInput.value = initialQuery;
+        search(initialQuery);
       }
     })();
-
-    const searchInput = document.getElementById('search-input');
-    const searchForm = document.getElementById('search-form');
-    const searchResults = document.getElementById('search-results');
-    const noResults = document.getElementById('no-results');
-    const summaryEl = document.getElementById('results-summary');
-
-    const reviewsGrid = document.getElementById('reviews-grid');
-    const comparisonsGrid = document.getElementById('comparisons-grid');
-    const alternativesGrid = document.getElementById('alternatives-grid');
-    const guidesGrid = document.getElementById('guides-grid');
-
-    const reviewsCount = document.getElementById('reviews-count');
-    const comparisonsCount = document.getElementById('comparisons-count');
-    const alternativesCount = document.getElementById('alternatives-count');
-    const guidesCount = document.getElementById('guides-count');
-
-    const reviewsSection = document.getElementById('reviews-results');
-    const comparisonsSection = document.getElementById('comparisons-results');
-    const alternativesSection = document.getElementById('alternatives-results');
-    const guidesSection = document.getElementById('guides-results');
-
-    function renderToolCard(item, type) {
-      const card = document.createElement('article');
-      card.className = 'tool-card';
-      card.innerHTML = `
-        <h3 class="tool-card__name">${item.title}</h3>
-        <p class="tool-card__tagline">${item.description || ''}</p>
-        ${item.score !== undefined ? `<div class="tool-card__rating"><span class="score-badge ${getScoreClass(item.score)}">${item.score.toFixed(1)}</span></div>` : ''}
-        <div class="tool-card__features flex flex-wrap gap-2">
-          ${(item.category ? [item.category] : []).map(c => `<span class="badge badge-category">${c}</span>`).join('')}
-        </div>
-        <div class="flex items-center justify-between pt-2 border-t border-neutral-100">
-          <a href="${item.url}" class="${type === 'review' ? 'btn-primary' : 'btn-secondary'} btn-sm">Read ${type.charAt(0).toUpperCase() + type.slice(1)}</a>
-        </div>
-      `;
-      return card;
-    }
-
-    function getScoreClass(score) {
-      if (score >= 9.0) return 'score-badge-excellent';
-      if (score >= 8.0) return 'score-badge-great';
-      if (score >= 7.0) return 'score-badge-good';
-      if (score >= 6.0) return 'score-badge-fair';
-      return 'score-badge-poor';
-    }
-
-    function search(query) {
-      if (!query.trim()) {
-        searchResults.classList.add('hidden');
-        noResults.classList.add('hidden');
-        return;
-      }
-
-      const terms = query.toLowerCase().split(' ').filter(t => t.length > 1);
-      const results = {
-        reviews: [],
-        comparisons: [],
-        alternatives: [],
-        guides: []
-      };
-
-      searchIndex.forEach(item => {
-        const searchable = `${item.title} ${item.description || ''} ${item.category || ''} ${item.tags?.join(' ') || ''}`.toLowerCase();
-        const matches = terms.every(term => searchable.includes(term));
-        if (matches) {
-          if (item.type === 'review') results.reviews.push(item);
-          else if (item.type === 'comparison') results.comparisons.push(item);
-          else if (item.type === 'alternative') results.alternatives.push(item);
-          else if (item.type === 'guide') results.guides.push(item);
-        }
-      });
-
-      const totalResults = results.reviews.length + results.comparisons.length + results.alternatives.length + results.guides.length;
-
-      if (totalResults === 0) {
-        searchResults.classList.add('hidden');
-        noResults.classList.remove('hidden');
-        return;
-      }
-
-      noResults.classList.add('hidden');
-      searchResults.classList.remove('hidden');
-      summaryEl.textContent = `Found ${totalResults} result${totalResults !== 1 ? 's' : ''} for "${query}"`;
-
-      // Render reviews
-      reviewsCount.textContent = results.reviews.length;
-      reviewsSection.classList.toggle('hidden', results.reviews.length === 0);
-      reviewsGrid.innerHTML = '';
-      results.reviews.forEach(item => {
-        reviewsGrid.appendChild(renderToolCard(item, 'review'));
-      });
-
-      // Render comparisons
-      comparisonsCount.textContent = results.comparisons.length;
-      comparisonsSection.classList.toggle('hidden', results.comparisons.length === 0);
-      comparisonsGrid.innerHTML = '';
-      results.comparisons.forEach(item => {
-        comparisonsGrid.appendChild(renderToolCard(item, 'comparison'));
-      });
-
-      // Render alternatives
-      alternativesCount.textContent = results.alternatives.length;
-      alternativesSection.classList.toggle('hidden', results.alternatives.length === 0);
-      alternativesGrid.innerHTML = '';
-      results.alternatives.forEach(item => {
-        alternativesGrid.appendChild(renderToolCard(item, 'alternative'));
-      });
-
-      // Render guides
-      guidesCount.textContent = results.guides.length;
-      guidesSection.classList.toggle('hidden', results.guides.length === 0);
-      guidesGrid.innerHTML = '';
-      results.guides.forEach(item => {
-        const card = document.createElement('a');
-        card.href = item.url;
-        card.className = 'card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group';
-        card.innerHTML = `
-          <h3 class="font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">${item.title}</h3>
-          <p class="text-neutral-600 mb-4">${item.description || ''}</p>
-          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Guide →</span>
-        `;
-        guidesGrid.appendChild(card);
-      });
-    }
-
-    // Debounced search
-    let debounceTimer;
-    searchInput.addEventListener('input', (e) => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => search(e.target.value), 150);
-    });
-
-    searchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      search(searchInput.value);
-    });
   </script>
 </BaseLayout>

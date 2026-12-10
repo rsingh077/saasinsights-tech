@@ -1,9 +1,11 @@
 ---
+import BrandLogo from './BrandLogo.astro';
+
 interface Props {
   headers: string[];
   rows: Array<{
     name: string;
-    logo?: string;
+    logo?: string | null;
     affiliate?: boolean;
     cta?: { text: string; href: string };
     winner?: boolean;
@@ -38,11 +40,7 @@ const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
         <tr class={row.winner ? 'comparison-card--winner' : ''}>
           <td class="font-medium text-neutral-900 whitespace-nowrap">
             <div class="flex items-center gap-3">
-              {row.logo && (
-                <div class="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center overflow-hidden flex-shrink-0">
-                  <img src={row.logo} alt="" class="w-full h-full object-contain p-1" loading="lazy" />
-                </div>
-              )}
+              <BrandLogo name={row.name} logo={row.logo ?? undefined} size="sm" />
               <span>{row.name}</span>
               {row.winner && (
                 <span class="badge badge-verdict text-xs">Our Pick</span>
@@ -74,7 +72,7 @@ const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
 
 <script is:inline>
   // Simple client-side sorting for comparison tables
-  document.querySelectorAll('.comparison-table th[cursor-pointer]').forEach((th, index) => {
+  document.querySelectorAll('.comparison-table th.cursor-pointer').forEach((th, index) => {
     th.addEventListener('click', () => {
       const table = th.closest('table');
       const tbody = table.querySelector('tbody');
@@ -102,7 +100,7 @@ const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
       th.dataset.sort = isAsc ? 'desc' : 'asc';
 
       // Update sort indicators
-      table.querySelectorAll('th[cursor-pointer]').forEach(h => {
+      table.querySelectorAll('th.cursor-pointer').forEach(h => {
         h.classList.remove('sort-asc', 'sort-desc');
       });
       th.classList.add(isAsc ? 'sort-desc' : 'sort-asc');
