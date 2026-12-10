@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="Privacy Policy — SaaSInsights.tech"
   description="How we collect, use, and protect your data. GDPR, CCPA compliance, and your rights."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">Privacy Policy</h1>
       <p class="article__dek">Last updated: December 2024</p>
@@ -88,5 +88,5 @@ import Footer from '@/components/Footer.astro';
       <h2>9. Contact</h2>
       <p>Questions? Email <a href="mailto:privacy@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">privacy@saasinsights.tech</a>.</p>
     </section>
-  </main>
+  </article>
 </BaseLayout>

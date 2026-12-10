@@ -1,10 +1,11 @@
-﻿---
+---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import ComparisonTable from '@/components/ComparisonTable.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
 import { SITE_CONFIG } from '@/utils';
 
 interface Props {
@@ -29,7 +30,7 @@ const categories: Record<string, any> = {
         verdict: 'best-overall',
         features: ['Contact Management', 'Email Tracking', 'Pipeline Management', 'Marketing Automation', 'Free Plan'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/hubspot', affiliate: true },
+        cta: { text: 'Read Review', href: '/reviews/hubspot' },
         pros: ['Generous free tier', 'Excellent automation', 'Great UX', 'Strong integrations'],
         cons: ['Gets expensive at scale', 'Limited customization on free'],
       },
@@ -41,7 +42,7 @@ const categories: Record<string, any> = {
         verdict: 'best-value',
         features: ['Visual Pipeline', 'Activity Reminders', 'Email Integration', 'Sales Reporting', 'Mobile App'],
         pricing: { startingPrice: 14, period: 'month', freePlan: false, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/pipedrive', affiliate: true },
+        cta: { text: 'See HubSpot Alternatives', href: '/alternatives/to-hubspot' },
         pros: ['Intuitive pipeline view', 'Great for sales teams', 'Good mobile app', 'Reasonable pricing'],
         cons: ['Limited marketing features', 'Basic reporting', 'No free plan'],
       },
@@ -53,20 +54,20 @@ const categories: Record<string, any> = {
         verdict: 'best-enterprise',
         features: ['Custom Objects', 'Advanced Automation', 'AppExchange', 'Einstein AI', 'Enterprise Security'],
         pricing: { startingPrice: 25, period: 'month', freePlan: false, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/salesforce', affiliate: true },
+        cta: { text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce' },
         pros: ['Unmatched customization', 'Massive ecosystem', 'Powerful automation', 'Enterprise-grade'],
         cons: ['Steep learning curve', 'Expensive', 'Complex setup', 'Overkill for small teams'],
       },
     ],
     allTools: [
-      { name: 'HubSpot CRM', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/hubspot' }, winner: true, cells: ['9.4', 'Best Overall', 'Free - $50/mo', 'Yes', '4.5/5'] },
-      { name: 'Pipedrive', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/pipedrive' }, cells: ['8.9', 'Best Value', '$14-99/mo', 'Yes', '4.3/5'] },
-      { name: 'Salesforce', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/salesforce' }, cells: ['8.8', 'Enterprise', '$25-300/mo', 'Yes', '4.2/5'] },
-      { name: 'Close', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/close' }, cells: ['8.5', 'SMB Sales', '$29-129/mo', 'Yes', '4.4/5'] },
-      { name: 'Copper', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/copper' }, cells: ['8.3', 'Google Users', '$23-119/mo', 'Yes', '4.3/5'] },
-      { name: 'Zoho CRM', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/zoho' }, cells: ['8.2', 'Budget Pick', 'Free - $52/mo', 'Yes', '4.1/5'] },
-      { name: 'Monday CRM', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/monday-crm' }, cells: ['8.1', 'Visual Teams', '$10-40/mo', 'Yes', '4.2/5'] },
-      { name: 'Freshsales', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/freshsales' }, cells: ['8.0', 'AI Features', '$15-69/mo', 'Yes', '4.3/5'] },
+      { name: 'HubSpot CRM', logo: null, affiliate: true, cta: { text: 'Read Review', href: '/reviews/hubspot' }, winner: true, cells: ['9.4', 'Best Overall', 'Free - $50/mo', 'Yes', '4.5/5'] },
+      { name: 'Pipedrive', logo: null, cta: { text: 'See Alternatives', href: '/alternatives/to-hubspot' }, cells: ['8.9', 'Best Value', '$14-99/mo', 'Yes', '4.3/5'] },
+      { name: 'Salesforce', logo: null, cta: { text: 'Compare', href: '/comparisons/hubspot-vs-salesforce' }, cells: ['8.8', 'Enterprise', '$25-300/mo', 'Yes', '4.2/5'] },
+      { name: 'Close', logo: null, cta: { text: 'Review planned' }, cells: ['8.5', 'SMB Sales', '$29-129/mo', 'Yes', '4.4/5'] },
+      { name: 'Copper', logo: null, cta: { text: 'Review planned' }, cells: ['8.3', 'Google Users', '$23-119/mo', 'Yes', '4.3/5'] },
+      { name: 'Zoho CRM', logo: null, cta: { text: 'Review planned' }, cells: ['8.2', 'Budget Pick', 'Free - $52/mo', 'Yes', '4.1/5'] },
+      { name: 'Monday CRM', logo: null, cta: { text: 'Review planned' }, cells: ['8.1', 'Visual Teams', '$10-40/mo', 'Yes', '4.2/5'] },
+      { name: 'Freshsales', logo: null, cta: { text: 'Review planned' }, cells: ['8.0', 'AI Features', '$15-69/mo', 'Yes', '4.3/5'] },
     ],
     methodology: [
       'We tested 24 CRMs across 50+ criteria',
@@ -97,7 +98,7 @@ const categories: Record<string, any> = {
         verdict: 'best-value',
         features: ['Docs & Wikis', 'Project Management', 'Databases', 'AI Assistant', 'Templates'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
-        cta: { text: 'Read Review', href: '/reviews/notion', affiliate: true },
+        cta: { text: 'Read Review', href: '/reviews/notion' },
         pros: ['Incredibly flexible', 'Great free plan', 'Powerful databases', 'Active community'],
         cons: ['Learning curve', 'Mobile app slower', 'No native time tracking'],
       },
@@ -109,7 +110,7 @@ const categories: Record<string, any> = {
         verdict: 'best-startups',
         features: ['Issue Tracking', 'Sprints', 'Roadmaps', 'Git Integration', 'Keyboard-First'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
-        cta: { text: 'Read Review', href: '/reviews/linear', affiliate: true },
+        cta: { text: 'Review planned' },
         pros: ['Exceptional UX', 'Fast performance', 'Great GitHub sync', 'Thoughtful design'],
         cons: ['Less customizable', 'No free private teams', 'Limited reporting'],
       },
@@ -121,18 +122,18 @@ const categories: Record<string, any> = {
         verdict: 'best-enterprise',
         features: ['Tasks & Docs', 'Goals', 'Time Tracking', 'Whiteboards', 'Automation'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/clickup', affiliate: true },
+        cta: { text: 'Compare vs Notion', href: '/comparisons/notion-vs-clickup' },
         pros: ['Feature-packed', 'Highly customizable', 'Great free plan', 'All-in-one'],
         cons: ['Overwhelming UI', 'Performance issues', 'Steep learning curve', 'Notification overload'],
       },
     ],
     allTools: [
-      { name: 'Linear', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/linear' }, winner: true, cells: ['9.3', 'Best for Startups', 'Free - $8/mo', 'Yes', '4.7/5'] },
-      { name: 'Notion', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/notion' }, cells: ['9.1', 'Best Value', 'Free - $10/mo', 'No', '4.6/5'] },
-      { name: 'ClickUp', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/clickup' }, cells: ['8.7', 'All-in-One', 'Free - $19/mo', 'Yes', '4.3/5'] },
-      { name: 'Asana', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/asana' }, cells: ['8.5', 'Team Collaboration', 'Free - $24.99/mo', 'Yes', '4.3/5'] },
-      { name: 'Monday.com', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/monday' }, cells: ['8.3', 'Visual Workflows', '$8-16/mo', 'Yes', '4.4/5'] },
-      { name: 'Jira', logo: null, affiliate: true, cta: { text: 'Visit Site', href: '/reviews/jira' }, cells: ['7.8', 'Enterprise', 'Free - $15.50/mo', 'Yes', '4.0/5'] },
+      { name: 'Linear', logo: null, cta: { text: 'Review planned' }, winner: true, cells: ['9.3', 'Best for Startups', 'Free - $8/mo', 'Yes', '4.7/5'] },
+      { name: 'Notion', logo: null, cta: { text: 'Read Review', href: '/reviews/notion' }, cells: ['9.1', 'Best Value', 'Free - $10/mo', 'No', '4.6/5'] },
+      { name: 'ClickUp', logo: null, cta: { text: 'Compare', href: '/comparisons/notion-vs-clickup' }, cells: ['8.7', 'All-in-One', 'Free - $19/mo', 'Yes', '4.3/5'] },
+      { name: 'Asana', logo: null, cta: { text: 'Review planned' }, cells: ['8.5', 'Team Collaboration', 'Free - $24.99/mo', 'Yes', '4.3/5'] },
+      { name: 'Monday.com', logo: null, cta: { text: 'Review planned' }, cells: ['8.3', 'Visual Workflows', '$8-16/mo', 'Yes', '4.4/5'] },
+      { name: 'Jira', logo: null, cta: { text: 'Review planned' }, cells: ['7.8', 'Enterprise', 'Free - $15.50/mo', 'Yes', '4.0/5'] },
     ],
     methodology: [
       'We tested 18 PM tools across 45+ criteria',
@@ -164,8 +165,8 @@ if (!category) {
   throw new Error(`Category not found: ${slug}`);
 }
 
-const pageTitle = `Best ${category.name} Software of 2024 â€” Top ${category.count} Tools Compared`;
-const pageDescription = `We tested ${category.count} ${category.name.toLowerCase()} tools. Compare top picks, pricing, features, and find the best software for your team. Expert analysis, no marketing fluff.`;
+const pageTitle = `Best ${category.name} Software — Tools Compared`;
+const pageDescription = `Compare ${category.name.toLowerCase()} software side-by-side: top picks, pricing, features, and independent evaluation methodology.`;
 ---
 
 <BaseLayout
@@ -174,13 +175,13 @@ const pageDescription = `We tested ${category.count} ${category.name.toLowerCase
   canonical={`/categories/${slug}`}
   ogImage="/og-category.svg"
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <!-- Category Header -->
   <section class="bg-white border-b border-neutral-200" aria-labelledby="category-title">
@@ -192,15 +193,15 @@ const pageDescription = `We tested ${category.count} ${category.name.toLowerCase
       ]} />
 
       <header class="max-w-4xl mx-auto text-center">
-        <span class="badge badge-category mb-4">{category.name} Â· {category.count} Tools Tested</span>
+        <span class="badge badge-category mb-4">{category.name} · Category Hub</span>
         <h1 id="category-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight mb-6">
-          Best {category.name} Software of 2024
+          Best {category.name} Software
         </h1>
         <p class="text-xl md:text-2xl text-neutral-600 leading-normal max-w-3xl mx-auto mb-8">
           {category.description}
         </p>
         <p class="text-sm text-neutral-500 font-medium">
-          Updated December 2024 Â· Based on 50+ criteria Â· 15,000+ user reviews analyzed
+          Updated December 2024 · {category.allTools.length} tools compared side-by-side
         </p>
       </header>
     </div>
@@ -227,11 +228,11 @@ const pageDescription = `We tested ${category.count} ${category.name.toLowerCase
   </section>
 
   <!-- Comparison Table -->
-  <section class="section bg-neutral-50" aria-labelledby="comparison-heading">
+  <section id="comparison" class="section bg-neutral-50" aria-labelledby="comparison-heading">
     <div class="container mx-auto">
       <header class="text-center max-w-2xl mx-auto mb-10">
         <h2 id="comparison-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">Full Comparison</h2>
-        <p class="text-lg text-neutral-600">Side-by-side comparison of all {category.count} tools</p>
+        <p class="text-lg text-neutral-600">Side-by-side comparison of {category.allTools.length} evaluated tools</p>
       </header>
 
       <ComparisonTable
@@ -267,7 +268,7 @@ const pageDescription = `We tested ${category.count} ${category.name.toLowerCase
       </div>
 
       <div class="text-center mt-10">
-        <a href={`/categories/${slug}#all-tools`} class="btn-secondary btn-lg">View All {category.count} Tools â†’</a>
+        <a href="/comparisons" class="btn-secondary btn-lg no-underline">View Head-to-Head Comparisons →</a>
       </div>
     </div>
   </section>
@@ -287,7 +288,7 @@ const pageDescription = `We tested ${category.count} ${category.name.toLowerCase
         ))}
       </div>
       <div class="text-center mt-8">
-        <a href="/methodology" class="btn-primary">Read Full Methodology â†’</a>
+        <a href="/methodology" class="btn-primary">Read Full Methodology →</a>
       </div>
     </div>
   </section>
@@ -332,45 +333,14 @@ const pageDescription = `We tested ${category.count} ${category.name.toLowerCase
               </svg>
             </div>
             <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
-            <p class="text-sm text-neutral-500 mb-3">{cat.count} tools reviewed</p>
-            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} â†’</span>
+            <p class="text-sm text-neutral-500 mb-3">{cat.name} reviews &amp; comparisons</p>
+            <span class="text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} →</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="section bg-brand-900" aria-labelledby="newsletter-heading">
-    <div class="container mx-auto text-center">
-      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Don't Miss Our Next Analysis</h2>
-      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Get our latest comparisons and reviews delivered weekly.</p>
-      <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
-        <label for="email" class="sr-only">Email address</label>
-        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
-        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
-      </form>
-
-      <script is:inline>
-        function handleNewsletterSubmit(e) {
-          e.preventDefault();
-          const form = e.target;
-          const email = form.querySelector('input[type="email"]').value;
-          const button = form.querySelector('button[type="submit"]');
-          const originalText = button.textContent;
-
-          button.textContent = 'Subscribed!';
-          button.classList.add('bg-emerald-600', 'text-white');
-          button.disabled = true;
-
-          setTimeout(() => {
-            button.textContent = originalText;
-            button.classList.remove('bg-emerald-600', 'text-white');
-            button.disabled = false;
-            form.reset();
-          }, 3000);
-        }
-      </script>
-    </div>
-  </section>
+  <!-- Newsletter / RSS -->
+  <NewsletterSection />
 </BaseLayout>

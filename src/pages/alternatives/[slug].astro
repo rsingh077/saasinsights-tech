@@ -1,9 +1,10 @@
-﻿---
+---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import ToolCard from '@/components/ToolCard.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
 import { SITE_CONFIG } from '@/utils';
 
 interface Props {
@@ -27,7 +28,7 @@ const alternatives: Record<string, any> = {
         verdict: 'best-value',
         features: ['Visual Pipeline', 'Activity Reminders', 'Email Integration', 'Sales Reporting', 'Mobile App'],
         pricing: { startingPrice: 14, period: 'month', freePlan: false, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/pipedrive', affiliate: true },
+        cta: { text: 'Compare in CRM Hub', href: '/categories/crm' },
         pros: ['Intuitive pipeline view', 'Great for sales teams', 'Good mobile app', 'Reasonable pricing'],
         cons: ['Limited marketing features', 'Basic reporting', 'No free plan'],
       },
@@ -39,7 +40,7 @@ const alternatives: Record<string, any> = {
         verdict: 'best-startups',
         features: ['Built-in Calling', 'Email Sequences', 'Pipeline Management', 'SMS', 'Reporting'],
         pricing: { startingPrice: 29, period: 'month', freePlan: false, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/close', affiliate: true },
+        cta: { text: 'Review planned' },
         pros: ['Built-in calling/SMS', 'Excellent email sequences', 'Fast for outbound sales', 'Great reporting'],
         cons: ['No marketing features', 'No free plan', 'Learning curve for sequences'],
       },
@@ -51,22 +52,22 @@ const alternatives: Record<string, any> = {
         verdict: 'best-free',
         features: ['Multichannel', 'AI Assistant (Zia)', 'Workflow Automation', 'Canvas Design', 'Free Plan'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/zoho', affiliate: true },
+        cta: { text: 'Review planned' },
         pros: ['Generous free tier (3 users)', 'Very affordable paid plans', 'AI assistant included', 'Highly customizable'],
         cons: ['UI feels dated', 'Complex setup', 'Support can be slow', 'Mobile app needs work'],
       },
     ],
     allAlternatives: [
-      { name: 'Pipedrive', rating: 8.9, bestFor: 'Sales Teams', price: '$14-99/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/pipedrive', affiliate: true } },
-      { name: 'Close', rating: 8.5, bestFor: 'Inside Sales', price: '$29-129/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'View', href: '/reviews/close', affiliate: true } },
-      { name: 'Zoho CRM', rating: 8.2, bestFor: 'Budget', price: 'Free - $52/mo', freeTrial: 'Yes', g2: '4.1/5', cta: { text: 'View', href: '/reviews/zoho', affiliate: true } },
-      { name: 'Freshsales', rating: 8.0, bestFor: 'AI Features', price: '$15-69/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/freshsales', affiliate: true } },
-      { name: 'Copper', rating: 8.3, bestFor: 'Google Users', price: '$23-119/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/copper', affiliate: true } },
-      { name: 'Monday CRM', rating: 8.1, bestFor: 'Visual Teams', price: '$10-40/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/monday-crm', affiliate: true } },
-      { name: 'Salesforce', rating: 8.8, bestFor: 'Enterprise', price: '$25-300/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/salesforce', affiliate: true } },
-      { name: 'Attio', rating: 8.4, bestFor: 'Modern Teams', price: 'Free - $45/mo', freeTrial: 'Yes', g2: '4.6/5', cta: { text: 'View', href: '/reviews/attio', affiliate: true } },
-      { name: 'Folk', rating: 8.1, bestFor: 'Relationship-Focused', price: 'Free - $39/mo', freeTrial: 'Yes', g2: '4.5/5', cta: { text: 'View', href: '/reviews/folk', affiliate: true } },
-      { name: 'Less Annoying CRM', rating: 7.9, bestFor: 'Simplicity', price: '$15/mo', freeTrial: 'Yes', g2: '4.7/5', cta: { text: 'View', href: '/reviews/less-annoying', affiliate: true } },
+      { name: 'Pipedrive', rating: 8.9, bestFor: 'Sales Teams', price: '$14-99/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'CRM Hub', href: '/categories/crm' } },
+      { name: 'Close', rating: 8.5, bestFor: 'Inside Sales', price: '$29-129/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'Planned' } },
+      { name: 'Zoho CRM', rating: 8.2, bestFor: 'Budget', price: 'Free - $52/mo', freeTrial: 'Yes', g2: '4.1/5', cta: { text: 'Planned' } },
+      { name: 'Freshsales', rating: 8.0, bestFor: 'AI Features', price: '$15-69/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'Planned' } },
+      { name: 'Copper', rating: 8.3, bestFor: 'Google Users', price: '$23-119/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'Planned' } },
+      { name: 'Monday CRM', rating: 8.1, bestFor: 'Visual Teams', price: '$10-40/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'Planned' } },
+      { name: 'Salesforce', rating: 8.8, bestFor: 'Enterprise', price: '$25-300/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'Compare', href: '/comparisons/hubspot-vs-salesforce' } },
+      { name: 'Attio', rating: 8.4, bestFor: 'Modern Teams', price: 'Free - $45/mo', freeTrial: 'Yes', g2: '4.6/5', cta: { text: 'Planned' } },
+      { name: 'Folk', rating: 8.1, bestFor: 'Relationship-Focused', price: 'Free - $39/mo', freeTrial: 'Yes', g2: '4.5/5', cta: { text: 'Planned' } },
+      { name: 'Less Annoying CRM', rating: 7.9, bestFor: 'Simplicity', price: '$15/mo', freeTrial: 'Yes', g2: '4.7/5', cta: { text: 'Planned' } },
     ],
     howToChoose: [
       { factor: 'Team Size', guidance: 'Under 10: Pipedrive, Close, or Zoho. 10-100: HubSpot, Copper, Freshsales. 100+: Salesforce, HubSpot Enterprise.' },
@@ -88,7 +89,7 @@ const alternatives: Record<string, any> = {
         verdict: 'best-overall',
         features: ['Contact Management', 'Email Tracking', 'Pipeline Management', 'Marketing Automation', 'Free Plan'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/hubspot', affiliate: true },
+        cta: { text: 'Read Review', href: '/reviews/hubspot' },
         pros: ['Generous free tier', 'Excellent automation', 'Great UX', 'Strong integrations'],
         cons: ['Gets expensive at scale', 'Limited customization on free'],
       },
@@ -100,7 +101,7 @@ const alternatives: Record<string, any> = {
         verdict: 'best-value',
         features: ['Visual Pipeline', 'Activity Reminders', 'Email Integration', 'Sales Reporting', 'Mobile App'],
         pricing: { startingPrice: 14, period: 'month', freePlan: false, freeTrial: true },
-        cta: { text: 'Read Review', href: '/reviews/pipedrive', affiliate: true },
+        cta: { text: 'Compare in CRM Hub', href: '/categories/crm' },
         pros: ['Intuitive pipeline view', 'Great for sales teams', 'Good mobile app', 'Reasonable pricing'],
         cons: ['Limited marketing features', 'Basic reporting', 'No free plan'],
       },
@@ -112,22 +113,22 @@ const alternatives: Record<string, any> = {
         verdict: 'best-startups',
         features: ['Custom Objects', 'Real-time Collaboration', 'Powerful API', 'Notion-like UX', 'Free Plan'],
         pricing: { startingPrice: 0, period: 'month', freePlan: true, freeTrial: false },
-        cta: { text: 'Read Review', href: '/reviews/attio', affiliate: true },
+        cta: { text: 'Review planned' },
         pros: ['Beautiful, modern UI', 'Highly customizable', 'Great for product-led teams', 'Strong API'],
         cons: ['Newer, smaller ecosystem', 'Limited native integrations', 'No marketing automation'],
       },
     ],
     allAlternatives: [
-      { name: 'HubSpot CRM', rating: 9.4, bestFor: 'All-in-One', price: 'Free - $150/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'View', href: '/reviews/hubspot', affiliate: true } },
-      { name: 'Pipedrive', rating: 8.9, bestFor: 'Sales Focus', price: '$14-99/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/pipedrive', affiliate: true } },
-      { name: 'Attio', rating: 8.4, bestFor: 'Modern Teams', price: 'Free - $45/mo', freeTrial: 'No', g2: '4.6/5', cta: { text: 'View', href: '/reviews/attio', affiliate: true } },
-      { name: 'Close', rating: 8.5, bestFor: 'Inside Sales', price: '$29-129/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'View', href: '/reviews/close', affiliate: true } },
-      { name: 'Zoho CRM', rating: 8.2, bestFor: 'Budget', price: 'Free - $52/mo', freeTrial: 'Yes', g2: '4.1/5', cta: { text: 'View', href: '/reviews/zoho', affiliate: true } },
-      { name: 'Copper', rating: 8.3, bestFor: 'Google Users', price: '$23-119/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/copper', affiliate: true } },
-      { name: 'Monday CRM', rating: 8.1, bestFor: 'Visual Teams', price: '$10-40/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/monday-crm', affiliate: true } },
-      { name: 'Freshsales', rating: 8.0, bestFor: 'AI Features', price: '$15-69/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'View', href: '/reviews/freshsales', affiliate: true } },
-      { name: 'Folk', rating: 8.1, bestFor: 'Relationships', price: 'Free - $39/mo', freeTrial: 'Yes', g2: '4.5/5', cta: { text: 'View', href: '/reviews/folk', affiliate: true } },
-      { name: 'Nutshell', rating: 7.8, bestFor: 'SMB Simplicity', price: '$16-42/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'View', href: '/reviews/nutshell', affiliate: true } },
+      { name: 'HubSpot CRM', rating: 9.4, bestFor: 'All-in-One', price: 'Free - $150/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'Read Review', href: '/reviews/hubspot' } },
+      { name: 'Pipedrive', rating: 8.9, bestFor: 'Sales Focus', price: '$14-99/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'CRM Hub', href: '/categories/crm' } },
+      { name: 'Attio', rating: 8.4, bestFor: 'Modern Teams', price: 'Free - $45/mo', freeTrial: 'No', g2: '4.6/5', cta: { text: 'Planned' } },
+      { name: 'Close', rating: 8.5, bestFor: 'Inside Sales', price: '$29-129/mo', freeTrial: 'Yes', g2: '4.4/5', cta: { text: 'Planned' } },
+      { name: 'Zoho CRM', rating: 8.2, bestFor: 'Budget', price: 'Free - $52/mo', freeTrial: 'Yes', g2: '4.1/5', cta: { text: 'Planned' } },
+      { name: 'Copper', rating: 8.3, bestFor: 'Google Users', price: '$23-119/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'Planned' } },
+      { name: 'Monday CRM', rating: 8.1, bestFor: 'Visual Teams', price: '$10-40/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'Planned' } },
+      { name: 'Freshsales', rating: 8.0, bestFor: 'AI Features', price: '$15-69/mo', freeTrial: 'Yes', g2: '4.3/5', cta: { text: 'Planned' } },
+      { name: 'Folk', rating: 8.1, bestFor: 'Relationships', price: 'Free - $39/mo', freeTrial: 'Yes', g2: '4.5/5', cta: { text: 'Planned' } },
+      { name: 'Nutshell', rating: 7.8, bestFor: 'SMB Simplicity', price: '$16-42/mo', freeTrial: 'Yes', g2: '4.2/5', cta: { text: 'Planned' } },
     ],
     howToChoose: [
       { factor: 'Why Leaving Salesforce', guidance: 'Too expensive: HubSpot, Pipedrive. Too complex: HubSpot, Attio. Need simpler UI: Pipedrive, Copper, Attio.' },
@@ -151,7 +152,7 @@ if (!alt) {
   throw new Error(`Alternatives page not found: ${slug}`);
 }
 
-const pageTitle = `Best Alternatives to ${alt.targetTool} in 2024 â€” Top ${alt.allAlternatives.length} Options Compared`;
+const pageTitle = `Best Alternatives to ${alt.targetTool} in 2024 — Top ${alt.allAlternatives.length} Options Compared`;
 const pageDescription = alt.description;
 ---
 
@@ -161,13 +162,13 @@ const pageDescription = alt.description;
   canonical={`/alternatives/${slug}`}
   ogImage="/og-alternatives.svg"
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <!-- Alternatives Header -->
   <section class="bg-white border-b border-neutral-200" aria-labelledby="alt-title">
@@ -180,7 +181,7 @@ const pageDescription = alt.description;
       ]} />
 
       <header class="max-w-4xl mx-auto text-center">
-        <span class="badge badge-category mb-4">Alternatives Â· {alt.targetCategory}</span>
+        <span class="badge badge-category mb-4">Alternatives · {alt.targetCategory}</span>
         <h1 id="alt-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight mb-6">
           Best Alternatives to {alt.targetTool}
         </h1>
@@ -188,7 +189,7 @@ const pageDescription = alt.description;
           {alt.description}
         </p>
         <p class="text-sm text-neutral-500 font-medium">
-          Updated December 2024 Â· {alt.allAlternatives.length} tools analyzed Â· Hands-on testing
+          Updated December 2024 · {alt.allAlternatives.length} tools analyzed · Hands-on testing
         </p>
       </header>
     </div>
@@ -240,6 +241,7 @@ const pageDescription = alt.description;
               <tr class={index === 0 ? 'comparison-card--winner' : ''}>
                 <td class="font-medium text-neutral-900">
                   <div class="flex items-center gap-3">
+                    <BrandLogo name={tool.name} size="sm" />
                     <span>{tool.name}</span>
                     {index === 0 && <span class="badge badge-verdict text-xs">Top Pick</span>}
                   </div>
@@ -264,7 +266,11 @@ const pageDescription = alt.description;
                 </td>
                 <td class="text-neutral-700">{tool.g2}</td>
                 <td>
-                  <a href={tool.cta.href} class="btn-primary btn-sm" rel={tool.cta.affiliate ? 'sponsored nofollow' : 'nofollow'}>{tool.cta.text}</a>
+                  {tool.cta.href ? (
+                    <a href={tool.cta.href} class="btn-primary btn-sm no-underline">{tool.cta.text}</a>
+                  ) : (
+                    <span class="badge bg-neutral-100 text-neutral-600">{tool.cta.text}</span>
+                  )}
                 </td>
               </tr>
             ))}
@@ -288,7 +294,7 @@ const pageDescription = alt.description;
       </div>
 
       <div class="callout callout-info mt-10">
-        <h4 class="font-semibold text-neutral-900 mb-2">ðŸ’¡ Pro Tip: Test Before You Commit</h4>
+        <h4 class="font-semibold text-neutral-900 mb-2">💡 Pro Tip: Test Before You Commit</h4>
         <p class="text-sm text-neutral-700 mb-0">Most tools offer 14-day free trials. We recommend: 1) Sign up for your top 3 picks, 2) Import a sample of your real data, 3) Run your actual workflow for a week, 4) Get team feedback. The tool that feels right in a demo often differs from the one your team actually adopts.</p>
       </div>
     </div>
@@ -338,7 +344,7 @@ const pageDescription = alt.description;
       </div>
 
       <div class="text-center mt-8">
-        <a href="/guides/crm-migration" class="btn-primary">Read Our Full CRM Migration Guide â†’</a>
+        <a href="/guides" class="btn-primary no-underline">Explore Our Buying &amp; Migration Guides →</a>
       </div>
     </div>
   </section>
@@ -346,12 +352,11 @@ const pageDescription = alt.description;
   <!-- CTA -->
   <section class="section bg-brand-900 text-center" aria-labelledby="alt-cta-heading">
     <div class="container mx-auto">
-      <h2 id="alt-cta-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Switch?</h2>
-      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Start free trials with our top 3 picks and compare them side-by-side.</p>
+      <h2 id="alt-cta-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Compare CRM Options?</h2>
+      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Review our full CRM category matrix or compare HubSpot and Salesforce side-by-side.</p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        {alt.topPicks.slice(0, 3).map(tool => (
-          <a href={tool.cta.href} class="btn-affiliate btn-lg whitespace-nowrap" rel="sponsored nofollow">Try {tool.name}</a>
-        ))}
+        <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-lg whitespace-nowrap no-underline">Compare HubSpot vs Salesforce</a>
+        <a href="/categories/crm" class="btn-secondary btn-lg bg-white text-brand-700 border-white hover:bg-brand-50 whitespace-nowrap no-underline">Explore CRM Hub</a>
       </div>
     </div>
   </section>

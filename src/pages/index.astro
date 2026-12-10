@@ -4,55 +4,59 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
 import ToolCard from '@/components/ToolCard.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
 import { SITE_CONFIG } from '@/utils';
 ---
 
 <BaseLayout
-  title="SaaSInsights.tech â€” Expert SaaS Tool Comparisons & Reviews"
-  description="Find the right SaaS tools for your business. Expert comparisons, in-depth reviews, and buying guides for CRM, Project Management, Email Marketing, Analytics, Dev Tools, and AI Tools."
+  title="SaaSInsights.tech — Independent SaaS Research, Comparisons & Reviews"
+  description="Independent SaaS research, practical software comparisons, and carefully evaluated tools across CRM and Project Management to help you choose the right technology."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <!-- Hero Section -->
   <Hero
-    tag="2024 Analysis Â· 150+ Tools Tested"
-    title="Find the Right SaaS Tools for Your Business"
-    subtitle="We test, compare, and review 150+ software tools across 6 categories so you can make confident buying decisions. No marketing fluff â€” just data-driven analysis."
-    ctaPrimary={{ text: 'Browse All Categories', href: '/categories' }}
-    ctaSecondary={{ text: 'See Our Methodology', href: '/methodology' }}
-    trustText="Trusted by 50,000+ readers monthly"
+    tag="Independent SaaS Research · Reviews & Comparisons"
+    title="Find the Right Software. Make Smarter Decisions."
+    subtitle="Independent SaaS research, practical software comparisons, and carefully evaluated tools to help you choose the right technology."
+    ctaPrimary={{ text: 'Explore SaaS Categories', href: '/categories' }}
+    ctaSecondary={{ text: 'Read Latest Comparisons', href: '/comparisons' }}
+    trustText="Hands-on evaluations backed by transparent editorial methodology"
   />
 
-  <!-- Quick Categories -->
+  <!-- Categories -->
   <section class="section bg-white" aria-labelledby="categories-heading">
     <div class="container mx-auto">
       <header class="text-center max-w-2xl mx-auto mb-12">
         <h2 id="categories-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Browse by Category</h2>
-        <p class="text-lg text-neutral-600">Explore our top picks in each software category</p>
+        <p class="text-lg text-neutral-600">Explore our active software research hubs, comparisons, and category guides</p>
       </header>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
-        {SITE_CONFIG.categories.map((cat, index) => (
-          <a href={`/categories/${cat.slug}`} class="card p-6 text-center group hover:border-brand-300 hover:shadow-card transition-all duration-base reveal" style={`transition-delay: ${index * 100}ms`}>
-            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-100 flex items-center justify-center group-hover:bg-brand-200 transition-colors">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        {SITE_CONFIG.categories.map((cat) => (
+          <a href={`/categories/${cat.slug}`} class="card p-6 text-left group hover:border-brand-300 hover:shadow-card transition-all duration-base no-underline flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-200 transition-colors">
               <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
                 {cat.icon === 'kanban' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
-                {cat.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
-                {cat.icon === 'bar-chart' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
-                {cat.icon === 'code' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />}
-                {cat.icon === 'sparkles' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M5 21v-4M3 19h4M21 3v4M19 5h4M21 21v-4M19 19h4M8 12l2-2 2 2M16 12l2 2-2 2" />}
               </svg>
             </div>
-            <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1">{cat.name}</h3>
-            <p class="text-sm text-neutral-500">{cat.count} tools reviewed</p>
-            <span class="inline-block mt-3 text-sm font-medium text-brand-600 group-hover:underline">View top picks â†’</span>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-neutral-900 mb-1 group-hover:text-brand-600 transition-colors">{cat.name}</h3>
+              <p class="text-sm text-neutral-600 mb-2">
+                {cat.slug === 'crm'
+                  ? 'Pipeline management, marketing automation, and enterprise CRM comparisons.'
+                  : 'Docs, wikis, issue tracking, and team collaboration platform evaluations.'}
+              </p>
+              <span class="inline-block text-sm font-medium text-brand-600 group-hover:underline">Explore {cat.name} →</span>
+            </div>
           </a>
         ))}
       </div>
@@ -64,7 +68,7 @@ import { SITE_CONFIG } from '@/utils';
     <div class="container mx-auto">
       <header class="text-center max-w-2xl mx-auto mb-12">
         <h2 id="editors-picks-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">Editor's Picks</h2>
-        <p class="text-lg text-neutral-600">Our top recommendations across all categories</p>
+        <p class="text-lg text-neutral-600">In-depth software evaluations across our published research</p>
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -76,7 +80,7 @@ import { SITE_CONFIG } from '@/utils';
           verdict="best-overall"
           features={["Contact Management", "Email Tracking", "Pipeline Management", "Marketing Automation", "Free Plan"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Read Review', href: '/reviews/hubspot', affiliate: true }}
+          cta={{ text: 'Read Review', href: '/reviews/hubspot' }}
           pros={["Generous free tier", "Excellent automation", "Great UX", "Strong integrations"]}
           cons={["Gets expensive at scale", "Limited customization on free"]}
           category="CRM"
@@ -90,29 +94,29 @@ import { SITE_CONFIG } from '@/utils';
           verdict="best-value"
           features={["Docs & Wikis", "Project Management", "Databases", "AI Assistant", "Templates"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Read Review', href: '/reviews/notion', affiliate: true }}
+          cta={{ text: 'Read Review', href: '/reviews/notion' }}
           pros={["Incredibly flexible", "Great free plan", "Powerful databases", "Active community"]}
           cons={["Learning curve", "Mobile app slower", "No native time tracking"]}
           category="Project Management"
         />
 
         <ToolCard
-          name="Linear"
-          tagline="Best issue tracking for product teams"
-          rating={9.3}
-          reviewCount={560}
-          verdict="best-startups"
-          features={["Issue Tracking", "Sprints", "Roadmaps", "Git Integration", "Keyboard-First"]}
-          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Read Review', href: '/reviews/linear', affiliate: true }}
-          pros={["Exceptional UX", "Fast performance", "Great GitHub sync", "Thoughtful design"]}
-          cons={["Less customizable", "No free private teams", "Limited reporting"]}
-          category="Project Management"
+          name="Salesforce"
+          tagline="Enterprise CRM standard with deep customization"
+          rating={8.8}
+          reviewCount={2100}
+          verdict="best-enterprise"
+          features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Enterprise Security"]}
+          pricing={{ startingPrice: 25, period: 'month', freePlan: false, freeTrial: true }}
+          cta={{ text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce' }}
+          pros={["Unmatched customization", "Massive ecosystem", "Powerful automation", "Enterprise-grade"]}
+          cons={["Steep learning curve", "Expensive", "Complex setup", "Overkill for small teams"]}
+          category="CRM"
         />
       </div>
 
       <div class="text-center mt-10">
-        <a href="/categories" class="btn-secondary btn-lg">View All Categories â†’</a>
+        <a href="/reviews" class="btn-secondary btn-lg no-underline">View All Reviews →</a>
       </div>
     </div>
   </section>
@@ -125,157 +129,103 @@ import { SITE_CONFIG } from '@/utils';
           <h2 id="comparisons-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-2">Latest Comparisons</h2>
           <p class="text-lg text-neutral-600">Side-by-side analysis to help you choose</p>
         </div>
-        <a href="/comparisons" class="btn-ghost mt-4 md:mt-0">View All â†’</a>
+        <a href="/comparisons" class="btn-ghost mt-4 md:mt-0 no-underline">View All →</a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Comparison</span>
-            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="badge badge-category">CRM Comparison</span>
+              <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+            </div>
+            <div class="flex items-center gap-2">
+              <BrandLogo name="HubSpot CRM" size="sm" />
+              <span class="text-xs font-semibold text-neutral-400">vs</span>
+              <BrandLogo name="Salesforce" size="sm" />
+            </div>
           </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3">HubSpot vs Salesforce: Which CRM Wins in 2024?</h3>
-          <p class="text-neutral-600 mb-4">We compare pricing, features, ease of use, and scalability to help you choose the right CRM for your team size and budget.</p>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">
+            <a href="/comparisons/hubspot-vs-salesforce" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
+          </h3>
+          <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. We compare pricing, features, automation, and scalability.</p>
           <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">9.2 vs 8.8</span>
-            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm">Read Comparison â†’</a>
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-excellent text-xs">9.2</span>
+              <span class="score-badge score-badge-great text-xs">8.8</span>
+            </div>
+            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
         </article>
 
         <article class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Comparison</span>
-            <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="badge badge-category">Project Management</span>
+              <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+            </div>
+            <div class="flex items-center gap-2">
+              <BrandLogo name="Notion" size="sm" />
+              <span class="text-xs font-semibold text-neutral-400">vs</span>
+              <BrandLogo name="ClickUp" size="sm" />
+            </div>
           </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Notion vs ClickUp: Best All-in-One Workspace?</h3>
-          <p class="text-neutral-600 mb-4">Flexibility vs structure. We break down databases, project views, automation, and pricing to find your perfect match.</p>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-3">
+            <a href="/comparisons/notion-vs-clickup" class="no-underline text-neutral-900 hover:text-brand-600">Notion vs ClickUp</a>
+          </h3>
+          <p class="text-neutral-600 mb-4">Flexibility vs feature completeness. Docs-first workspace vs all-in-one project management.</p>
           <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">9.1 vs 8.7</span>
-            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm">Read Comparison â†’</a>
-          </div>
-        </article>
-
-        <article class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Comparison</span>
-            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
-          </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Mailchimp vs ConvertKit: Email Marketing Showdown</h3>
-          <p class="text-neutral-600 mb-4">For creators and businesses. Automation, deliverability, pricing, and ease of use compared head-to-head.</p>
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">8.5 vs 8.9</span>
-            <a href="/comparisons/mailchimp-vs-convertkit" class="btn-primary btn-sm">Read Comparison â†’</a>
-          </div>
-        </article>
-
-        <article class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="badge badge-category">Comparison</span>
-            <time class="text-sm text-neutral-500">Updated Nov 2024</time>
-          </div>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-3">Linear vs Jira: Modern vs Traditional Issue Tracking</h3>
-          <p class="text-neutral-600 mb-4">Speed and UX vs power and customization. Which issue tracker fits your engineering team's workflow?</p>
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">9.3 vs 7.8</span>
-            <a href="/comparisons/linear-vs-jira" class="btn-primary btn-sm">Read Comparison â†’</a>
+            <div class="flex items-center gap-2">
+              <span class="score-badge score-badge-excellent text-xs">9.1</span>
+              <span class="score-badge score-badge-great text-xs">8.7</span>
+            </div>
+            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Latest Reviews -->
-  <section class="section bg-neutral-50" aria-labelledby="reviews-heading">
-    <div class="container mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
-        <div>
-          <h2 id="reviews-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-2">Latest In-Depth Reviews</h2>
-          <p class="text-lg text-neutral-600">3,000+ word analyses with hands-on testing</p>
-        </div>
-        <a href="/reviews" class="btn-ghost mt-4 md:mt-0">View All â†’</a>
+  <!-- Research & Alternatives Quick Links -->
+  <section class="section bg-neutral-50" aria-labelledby="resources-heading">
+    <div class="container mx-auto max-w-4xl">
+      <div class="text-center mb-10">
+        <h2 id="resources-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-3">Research &amp; Alternatives</h2>
+        <p class="text-lg text-neutral-600">Explore switching guides, testing standards, and software directories</p>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <ToolCard
-          name="Airtable"
-          tagline="Spreadsheet-database hybrid for custom workflows"
-          rating={8.7}
-          reviewCount={720}
-          features={["Custom Apps", "Automation", "Interfaces", "Sync", "API"]}
-          pricing={{ startingPrice: 20, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Read Review', href: '/reviews/airtable', affiliate: true }}
-          category="Project Management"
-        />
+        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center gap-3 mb-3">
+            <BrandLogo name="HubSpot CRM" size="sm" />
+            <span class="badge badge-category">Alternatives</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2 group-hover:text-brand-600">Alternatives to HubSpot</h3>
+          <p class="text-sm text-neutral-600 mb-3">10 CRM options compared by pricing, simplicity, and outbound features.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">View Alternatives →</span>
+        </a>
 
-        <ToolCard
-          name="PostHog"
-          tagline="Open-source product analytics platform"
-          rating={9.0}
-          reviewCount={340}
-          features={["Event Analytics", "Session Replay", "Feature Flags", "A/B Testing", "Self-Hosted"]}
-          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Read Review', href: '/reviews/posthog', affiliate: true }}
-          category="Analytics"
-        />
+        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center gap-3 mb-3">
+            <BrandLogo name="Salesforce" size="sm" />
+            <span class="badge badge-category">Alternatives</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2 group-hover:text-brand-600">Alternatives to Salesforce</h3>
+          <p class="text-sm text-neutral-600 mb-3">Simpler, faster CRMs for teams that do not need enterprise complexity.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">View Alternatives →</span>
+        </a>
 
-        <ToolCard
-          name="Vercel"
-          tagline="Best platform for frontend deployment"
-          rating={9.5}
-          reviewCount={1100}
-          features={["Edge Network", "Serverless Functions", "Preview Deployments", "Analytics", "Git Integration"]}
-          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Read Review', href: '/reviews/vercel', affiliate: true }}
-          category="Dev Tools"
-        />
+        <a href="/methodology" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="badge badge-verdict">Standards</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2 group-hover:text-brand-600">Our Testing Methodology</h3>
+          <p class="text-sm text-neutral-600 mb-3">How we evaluate software hands-on and verify product claims independently.</p>
+          <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Methodology →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Newsletter Signup -->
-  <section class="section bg-brand-900" aria-labelledby="newsletter-heading">
-    <div class="container mx-auto text-center">
-      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get Weekly SaaS Insights</h2>
-      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Join 15,000+ subscribers getting our latest comparisons, reviews, and buying guides delivered every Tuesday.</p>
-
-      <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
-        <label for="email" class="sr-only">Email address</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          class="form-input bg-white text-neutral-900 placeholder:text-neutral-400"
-          placeholder="Enter your email"
-          required
-          aria-label="Email address for newsletter"
-        />
-        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
-      </form>
-
-      <p class="text-sm text-brand-400 mt-4">No spam. Unsubscribe anytime. <a href="/privacy" class="underline hover:text-white">Privacy Policy</a></p>
-
-      <script is:inline>
-        function handleNewsletterSubmit(e) {
-          e.preventDefault();
-          const form = e.target;
-          const email = form.querySelector('input[type="email"]').value;
-          const button = form.querySelector('button[type="submit"]');
-          const originalText = button.textContent;
-
-          // In production, integrate with your email service (ConvertKit, Beehiiv, etc.)
-          // For now, show a success state
-          button.textContent = 'Subscribed!';
-          button.classList.add('bg-emerald-600', 'text-white');
-          button.disabled = true;
-
-          setTimeout(() => {
-            button.textContent = originalText;
-            button.classList.remove('bg-emerald-600', 'text-white');
-            button.disabled = false;
-            form.reset();
-          }, 3000);
-        }
-      </script>
-    </div>
-  </section>
+  <!-- Newsletter / RSS Integration Placeholder -->
+  <NewsletterSection />
 </BaseLayout>

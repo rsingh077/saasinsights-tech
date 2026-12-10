@@ -8,15 +8,15 @@ import Footer from '@/components/Footer.astro';
   title="Contact SaaSInsights.tech"
   description="Get in touch with the SaaSInsights.tech team. Questions, tips, partnerships, or feedback — we'd love to hear from you."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
-  <main class="article">
+  <article class="article">
     <header class="article__header">
       <h1 class="article__title">Contact Us</h1>
       <p class="article__dek">Have a question, tip, or feedback? We read every message.</p>
@@ -57,5 +57,5 @@ import Footer from '@/components/Footer.astro';
         <p class="text-sm text-neutral-700 mb-0"><strong>Link requests:</strong> We do not add links on request. Links are earned through editorial merit.</p>
       </div>
     </section>
-  </main>
+  </article>
 </BaseLayout>

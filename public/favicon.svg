@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="6" fill="#2563eb"/>
-  <path d="M16 4L6 9l10 5 10-5-10-5zM6 23l10 5 10-5M6 18l10 5 10-5" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="32" height="32" rx="7" fill="#0F172A"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" stroke="#1E3A8A"/>
+  <!-- Upper geometric S arm -->
+  <path d="M24 6H10.5C8.567 6 7 7.567 7 9.5V14.5C7 16.433 8.567 18 10.5 18H14.6L17.6 14H11V10H24V6Z" fill="#FFFFFF"/>
+  <!-- Lower geometric S arm -->
+  <path d="M8 26H21.5C23.433 26 25 24.433 25 22.5V17.5C25 15.567 23.433 14 21.5 14H19L16 18H21V22H8V26Z" fill="#3B82F6"/>
 </svg>

@@ -3,6 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
 import { SITE_CONFIG } from '@/utils';
 ---
 
@@ -10,21 +12,21 @@ import { SITE_CONFIG } from '@/utils';
   title="All Categories — SaaSInsights.tech"
   description="Browse all SaaS software categories. CRM, Project Management, Email Marketing, Analytics, Dev Tools, and AI Tools — 150+ tools reviewed."
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <Hero
-    tag="6 Categories · 150+ Tools Tested"
+    tag="Software Categories"
     title="Browse All Software Categories"
-    subtitle="Find the right tool for every business need. We've tested and ranked 150+ SaaS products across 6 major categories."
+    subtitle="Explore our software category hubs, side-by-side comparisons, and buying frameworks across CRM and Project Management."
     ctaPrimary={{ text: 'View Comparisons', href: '/comparisons' }}
     ctaSecondary={{ text: 'Read Methodology', href: '/methodology' }}
-    trustText="Trusted by 50,000+ readers monthly"
+    trustText="Independent analysis backed by transparent testing methodology"
   />
 
   <!-- Category Grid -->
@@ -48,15 +50,14 @@ import { SITE_CONFIG } from '@/utils';
               <div class="flex-1">
                 <div class="flex items-center gap-2 mb-2">
                   <h3 class="font-display text-xl font-semibold text-neutral-900">{cat.name}</h3>
-                  <span class="badge badge-category text-xs">{cat.count} tools</span>
                 </div>
                 <p class="text-neutral-600 mb-4">
                   {cat.slug === 'crm' && 'Manage contacts, track deals, and automate sales workflows with the best CRM software.'}
                   {cat.slug === 'project-management' && 'Plan, track, and collaborate on projects with tools built for modern teams.'}
                 </p>
                 <div class="flex items-center justify-between">
-                  <a href={`/categories/${cat.slug}`} class="btn-primary btn-sm">View Top Picks →</a>
-                  <a href={`/categories/${cat.slug}#comparison`} class="btn-ghost btn-sm">Compare All →</a>
+                  <a href={`/categories/${cat.slug}`} class="btn-primary btn-sm no-underline">View Top Picks →</a>
+                  <a href={`/categories/${cat.slug}#comparison`} class="btn-ghost btn-sm no-underline">Compare All →</a>
                 </div>
               </div>
             </div>
@@ -74,9 +75,15 @@ import { SITE_CONFIG } from '@/utils';
         <p class="text-lg text-neutral-600">Can't decide? Our head-to-head comparisons break down the key differences</p>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="/comparisons/hubspot-vs-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <span class="badge badge-category mb-3">CRM</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <a href="/comparisons/hubspot-vs-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge badge-category">CRM</span>
+            <div class="flex items-center gap-2">
+              <BrandLogo name="HubSpot CRM" size="sm" />
+              <BrandLogo name="Salesforce" size="sm" />
+            </div>
+          </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">HubSpot vs Salesforce</h3>
           <p class="text-neutral-600 mb-4">The classic matchup: all-in-one growth platform vs enterprise CRM powerhouse</p>
           <div class="flex items-center justify-between">
@@ -85,8 +92,14 @@ import { SITE_CONFIG } from '@/utils';
           </div>
         </a>
 
-        <a href="/comparisons/notion-vs-clickup" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <span class="badge badge-category mb-3">Project Management</span>
+        <a href="/comparisons/notion-vs-clickup" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge badge-category">Project Management</span>
+            <div class="flex items-center gap-2">
+              <BrandLogo name="Notion" size="sm" />
+              <BrandLogo name="ClickUp" size="sm" />
+            </div>
+          </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Notion vs ClickUp</h3>
           <p class="text-neutral-600 mb-4">Flexibility vs features: the battle for the all-in-one workspace crown</p>
           <div class="flex items-center justify-between">
@@ -95,64 +108,39 @@ import { SITE_CONFIG } from '@/utils';
           </div>
         </a>
 
-        <a href="/comparisons/mailchimp-vs-convertkit" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <span class="badge badge-category mb-3">Email Marketing</span>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Mailchimp vs ConvertKit</h3>
-          <p class="text-neutral-600 mb-4">For creators and businesses: ease of use vs creator-focused power</p>
+        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge badge-category">CRM Alternatives</span>
+            <BrandLogo name="HubSpot CRM" size="sm" />
+          </div>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Alternatives to HubSpot</h3>
+          <p class="text-neutral-600 mb-4">Compare Pipedrive, Close, Zoho CRM, Attio, and 6 more CRM options</p>
           <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">8.5 vs 8.9</span>
+            <span class="text-sm font-medium text-neutral-700">10 options compared</span>
             <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
           </div>
         </a>
 
-        <a href="/comparisons/linear-vs-jira" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <span class="badge badge-category mb-3">Dev Tools</span>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Linear vs Jira</h3>
-          <p class="text-neutral-600 mb-4">Modern speed vs enterprise power: which issue tracker for your engineering team?</p>
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">9.3 vs 7.8</span>
-            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge badge-category">CRM Alternatives</span>
+            <BrandLogo name="Salesforce" size="sm" />
           </div>
-        </a>
-
-        <a href="/comparisons/pipedrive-vs-close" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <span class="badge badge-category mb-3">CRM</span>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Pipedrive vs Close</h3>
-          <p class="text-neutral-600 mb-4">Visual pipeline vs built-in calling: the sales-focused CRM showdown</p>
+          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Alternatives to Salesforce</h3>
+          <p class="text-neutral-600 mb-4">Simpler, faster CRMs for growing teams that want less setup overhead</p>
           <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">8.9 vs 8.5</span>
-            <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-          </div>
-        </a>
-
-        <a href="/comparisons/airtable-vs-notion" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group">
-          <span class="badge badge-category mb-3">Project Management</span>
-          <h3 class="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">Airtable vs Notion</h3>
-          <p class="text-neutral-600 mb-4">Spreadsheet-database hybrid vs flexible workspace: which for custom workflows?</p>
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-neutral-700">8.7 vs 9.1</span>
+            <span class="text-sm font-medium text-neutral-700">10 options compared</span>
             <svg class="icon-md text-neutral-400 group-hover:text-brand-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
           </div>
         </a>
       </div>
 
       <div class="text-center mt-10">
-        <a href="/comparisons" class="btn-secondary btn-lg">View All Comparisons →</a>
+        <a href="/comparisons" class="btn-secondary btn-lg no-underline">View All Comparisons →</a>
       </div>
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="section bg-brand-900 text-center" aria-labelledby="newsletter-heading">
-    <div class="container mx-auto">
-      <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">Get Our Latest Analysis</h2>
-      <p class="text-lg text-brand-200 mb-8 max-w-2xl mx-auto">Weekly comparisons, reviews, and buying guides delivered to your inbox.</p>
-      <form class="newsletter-form" action="/newsletter" method="POST">
-        <label for="email" class="sr-only">Email address</label>
-        <input type="email" id="email" name="email" class="form-input bg-white text-neutral-900 placeholder:text-neutral-400" placeholder="Enter your email" required aria-label="Email address" />
-        <button type="submit" class="btn-affiliate btn-lg whitespace-nowrap">Subscribe Free</button>
-      </form>
-      <p class="text-sm text-brand-400 mt-4">No spam. Unsubscribe anytime. <a href="/privacy" class="underline hover:text-white">Privacy Policy</a></p>
-    </div>
-  </section>
+  <!-- Newsletter / RSS -->
+  <NewsletterSection />
 </BaseLayout>

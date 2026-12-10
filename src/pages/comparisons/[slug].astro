@@ -1,10 +1,11 @@
-﻿---
+---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import ComparisonTable from '@/components/ComparisonTable.astro';
 import ToolCard from '@/components/ToolCard.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
 
 interface Props {
   params: { slug: string };
@@ -152,13 +153,13 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
   canonical={`/comparisons/${slug}`}
   ogImage="/og-comparison.svg"
 >
-  <slot name="header">
+  <Fragment slot="header">
     <Header />
-  </slot>
+  </Fragment>
 
-  <slot name="footer">
+  <Fragment slot="footer">
     <Footer />
-  </slot>
+  </Fragment>
 
   <!-- Comparison Header -->
   <section class="bg-white border-b border-neutral-200" aria-labelledby="comparison-title">
@@ -171,7 +172,7 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
       ]} />
 
       <header class="max-w-4xl mx-auto text-center">
-        <span class="badge badge-category mb-4">Comparison Â· {comparison.category}</span>
+        <span class="badge badge-category mb-4">Comparison · {comparison.category}</span>
         <h1 id="comparison-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 leading-tight mb-6">
           {comparison.toolA.name} vs {comparison.toolB.name}
         </h1>
@@ -179,7 +180,7 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
           {comparison.quickVerdict}
         </p>
         <p class="text-sm text-neutral-500 font-medium">
-          Updated December 2024 Â· Hands-on testing Â· 50+ criteria evaluated
+          Updated December 2024 · Hands-on testing · 50+ criteria evaluated
         </p>
       </header>
     </div>
@@ -189,7 +190,8 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
   <section class="bg-brand-50 border-b border-brand-100 py-8" aria-labelledby="quick-verdict">
     <div class="container mx-auto max-w-4xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="text-center p-4 bg-white rounded-lg border border-brand-200">
+        <div class="text-center p-4 bg-white rounded-lg border border-brand-200 flex flex-col items-center">
+          <BrandLogo name={comparison.toolA.name} size="md" class="mb-2" />
           <div class="text-4xl md:text-5xl font-extrabold text-brand-600">{comparison.toolA.score.toFixed(1)}</div>
           <div class="text-sm font-medium text-brand-700 mt-1">{comparison.toolA.name}</div>
           <div class="text-xs text-brand-600 mt-2">{comparison.toolA.tagline}</div>
@@ -197,7 +199,8 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
         <div class="text-center p-4 bg-white rounded-lg border border-brand-200 flex items-center justify-center">
           <div class="text-2xl font-bold text-neutral-400">VS</div>
         </div>
-        <div class="text-center p-4 bg-white rounded-lg border border-brand-200">
+        <div class="text-center p-4 bg-white rounded-lg border border-brand-200 flex flex-col items-center">
+          <BrandLogo name={comparison.toolB.name} size="md" class="mb-2" />
           <div class="text-4xl md:text-5xl font-extrabold text-brand-600">{comparison.toolB.score.toFixed(1)}</div>
           <div class="text-sm font-medium text-brand-700 mt-1">{comparison.toolB.name}</div>
           <div class="text-xs text-brand-600 mt-2">{comparison.toolB.tagline}</div>
@@ -228,12 +231,15 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
     <div class="container mx-auto max-w-4xl">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <article class:list={['card p-8 border-2 border-brand-200', comparison.toolA.score > comparison.toolB.score && 'border-brand-500']}>
-          <div class="flex items-start justify-between mb-6">
-            <div>
-              <h2 class="text-2xl font-bold text-neutral-900">{comparison.toolA.name}</h2>
-              <p class="text-neutral-600 mt-1">{comparison.toolA.tagline}</p>
+          <div class="flex items-start justify-between mb-6 gap-4">
+            <div class="flex items-start gap-3">
+              <BrandLogo name={comparison.toolA.name} size="md" />
+              <div>
+                <h2 class="text-2xl font-bold text-neutral-900">{comparison.toolA.name}</h2>
+                <p class="text-neutral-600 mt-1">{comparison.toolA.tagline}</p>
+              </div>
             </div>
-            <span class={['score-badge', comparison.toolA.score >= 9.0 ? 'score-badge-excellent' : comparison.toolA.score >= 8.0 ? 'score-badge-great' : 'score-badge-good'].join(' ')}>{comparison.toolA.score.toFixed(1)}/10</span>
+            <span class={['score-badge flex-shrink-0', comparison.toolA.score >= 9.0 ? 'score-badge-excellent' : comparison.toolA.score >= 8.0 ? 'score-badge-great' : 'score-badge-good'].join(' ')}>{comparison.toolA.score.toFixed(1)}/10</span>
           </div>
           <div class="prose prose-sm max-w-none text-neutral-600 mb-6">
             <p>Our top pick for most growing teams. HubSpot combines CRM, marketing automation, and sales tools in one platform with a generous free tier.</p>
@@ -256,12 +262,15 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
         </article>
 
         <article class:list={['card p-8 border-2 border-brand-200', comparison.toolB.score > comparison.toolA.score && 'border-brand-500']}>
-          <div class="flex items-start justify-between mb-6">
-            <div>
-              <h2 class="text-2xl font-bold text-neutral-900">{comparison.toolB.name}</h2>
-              <p class="text-neutral-600 mt-1">{comparison.toolB.tagline}</p>
+          <div class="flex items-start justify-between mb-6 gap-4">
+            <div class="flex items-start gap-3">
+              <BrandLogo name={comparison.toolB.name} size="md" />
+              <div>
+                <h2 class="text-2xl font-bold text-neutral-900">{comparison.toolB.name}</h2>
+                <p class="text-neutral-600 mt-1">{comparison.toolB.tagline}</p>
+              </div>
             </div>
-            <span class={['score-badge', comparison.toolB.score >= 9.0 ? 'score-badge-excellent' : comparison.toolB.score >= 8.0 ? 'score-badge-great' : 'score-badge-good'].join(' ')}>{comparison.toolB.score.toFixed(1)}/10</span>
+            <span class={['score-badge flex-shrink-0', comparison.toolB.score >= 9.0 ? 'score-badge-excellent' : comparison.toolB.score >= 8.0 ? 'score-badge-great' : 'score-badge-good'].join(' ')}>{comparison.toolB.score.toFixed(1)}/10</span>
           </div>
           <div class="prose prose-sm max-w-none text-neutral-600 mb-6">
             <p>The enterprise standard for CRM. Unmatched customization and ecosystem, but requires significant investment in setup and training.</p>
@@ -420,7 +429,7 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
       <div class="article__verdict prose prose-lg max-w-none">
         <p class="text-lg text-neutral-700 leading-relaxed">{comparison.verdict}</p>
         <p class="text-lg text-neutral-700 leading-relaxed mt-4">
-          Both tools are excellent at what they do â€” they just serve different audiences. HubSpot built a platform that grows with you from startup to scale-up, with marketing automation that actually works out of the box. Salesforce built the enterprise operating system that can handle any complexity, provided you have the resources to implement it.
+          Both tools are excellent at what they do — they just serve different audiences. HubSpot built a platform that grows with you from startup to scale-up, with marketing automation that actually works out of the box. Salesforce built the enterprise operating system that can handle any complexity, provided you have the resources to implement it.
         </p>
         <p class="text-lg text-neutral-700 leading-relaxed mt-4">
           <strong>Bottom line:</strong> If you're a team of 10-100 people who needs CRM + marketing in one tool, start with HubSpot. You can always migrate to Salesforce later if you outgrow it. If you're already an enterprise with dedicated Salesforce admins and complex requirements, you probably already know the answer.
@@ -434,34 +443,69 @@ const pageDescription = `Compare ${comparison.toolA.name} vs ${comparison.toolB.
     <div class="container mx-auto max-w-5xl">
       <h2 id="alternatives-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Alternatives to Consider</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <ToolCard
-          name="Pipedrive"
-          tagline="Best for sales-focused pipelines"
-          rating={8.9}
-          verdict="best-value"
-          features={["Visual Pipeline", "Activity Reminders", "Email Integration", "Sales Reporting"]}
-          pricing={{ startingPrice: 14, period: 'month', freePlan: false, freeTrial: true }}
-          cta={{ text: 'View Details', href: '/reviews/pipedrive', affiliate: true }}
-          category={comparison.category}
-        />
-        <ToolCard
-          name="Close"
-          tagline="Best for SMB sales teams"
-          rating={8.5}
-          features={["Built-in Calling", "Email Sequences", "Pipeline Management", "Reporting"]}
-          pricing={{ startingPrice: 29, period: 'month', freePlan: false, freeTrial: true }}
-          cta={{ text: 'View Details', href: '/reviews/close', affiliate: true }}
-          category={comparison.category}
-        />
-        <ToolCard
-          name="Zoho CRM"
-          tagline="Best budget option"
-          rating={8.2}
-          features={["Multichannel", "AI Assistant", "Workflow Automation", "Canvas Design"]}
-          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'View Details', href: '/reviews/zoho', affiliate: true }}
-          category={comparison.category}
-        />
+        {slug === 'hubspot-vs-salesforce' ? (
+          <>
+            <ToolCard
+              name="Pipedrive"
+              tagline="Best for sales-focused pipelines"
+              rating={8.9}
+              verdict="best-value"
+              features={["Visual Pipeline", "Activity Reminders", "Email Integration", "Sales Reporting"]}
+              pricing={{ startingPrice: 14, period: 'month', freePlan: false, freeTrial: true }}
+              cta={{ text: 'See HubSpot Alternatives', href: '/alternatives/to-hubspot' }}
+              category={comparison.category}
+            />
+            <ToolCard
+              name="Close"
+              tagline="Best for SMB inside sales teams"
+              rating={8.5}
+              features={["Built-in Calling", "Email Sequences", "Pipeline Management", "Reporting"]}
+              pricing={{ startingPrice: 29, period: 'month', freePlan: false, freeTrial: true }}
+              cta={{ text: 'Compare in Alternatives', href: '/alternatives/to-salesforce' }}
+              category={comparison.category}
+            />
+            <ToolCard
+              name="Zoho CRM"
+              tagline="Best budget-friendly CRM option"
+              rating={8.2}
+              features={["Multichannel", "AI Assistant", "Workflow Automation", "Canvas Design"]}
+              pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
+              cta={{ text: 'Explore CRM Hub', href: '/categories/crm' }}
+              category={comparison.category}
+            />
+          </>
+        ) : (
+          <>
+            <ToolCard
+              name="Linear"
+              tagline="Best issue tracking for product teams"
+              rating={9.3}
+              verdict="best-startups"
+              features={["Issue Tracking", "Sprints", "Roadmaps", "Git Integration"]}
+              pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
+              cta={{ text: 'Explore PM Hub', href: '/categories/project-management' }}
+              category={comparison.category}
+            />
+            <ToolCard
+              name="Asana"
+              tagline="Structured team collaboration"
+              rating={8.5}
+              features={["Timelines", "Workflows", "Portfolios", "Approvals"]}
+              pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
+              cta={{ text: 'Compare in PM Hub', href: '/categories/project-management' }}
+              category={comparison.category}
+            />
+            <ToolCard
+              name="Monday.com"
+              tagline="Visual work OS for cross-functional teams"
+              rating={8.3}
+              features={["Boards", "Dashboards", "Automations", "Time Tracking"]}
+              pricing={{ startingPrice: 8, period: 'month', freePlan: false, freeTrial: true }}
+              cta={{ text: 'Read Notion Review', href: '/reviews/notion' }}
+              category={comparison.category}
+            />
+          </>
+        )}
       </div>
     </div>
   </section>

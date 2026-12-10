@@ -3,9 +3,9 @@ import { SITE_CONFIG } from '@/utils';
 ---
 
 <header class="nav-top" role="banner">
-  <div class="container mx-auto px-4 md:px-6 lg:px-8 h-full flex items-center justify-between">
+  <div class="container mx-auto h-full flex items-center justify-between">
     <!-- Logo -->
-    <a href="/" class="nav-top__logo flex items-center gap-2" aria-label="SaaSInsights.tech Home">
+    <a href="/" class="nav-top__logo flex items-center gap-2 no-underline" aria-label="SaaSInsights.tech Home">
       <svg class="icon-lg text-brand-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none"/>
       </svg>
@@ -21,8 +21,13 @@ import { SITE_CONFIG } from '@/utils';
 
     <!-- Desktop CTA -->
     <div class="hidden lg:flex items-center gap-3">
-      <a href="/newsletter" class="btn-primary btn-sm">Subscribe</a>
-      <a href="/categories" class="btn-affiliate btn-sm">Browse Tools</a>
+      <a href="/search" class="btn-ghost btn-sm no-underline" aria-label="Search SaaSInsights.tech">
+        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span>Search</span>
+      </a>
+      <a href="/categories" class="btn-primary btn-sm no-underline">Browse Categories</a>
     </div>
 
     <!-- Mobile Menu Button -->
@@ -41,13 +46,13 @@ import { SITE_CONFIG } from '@/utils';
 
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="lg:hidden hidden border-t border-neutral-200 bg-white py-4">
-    <nav class="container mx-auto px-4 flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
+    <nav class="container mx-auto flex flex-col gap-2" role="navigation" aria-label="Mobile navigation">
       {SITE_CONFIG.navItems.map(item => (
         <a href={item.href} class="nav-top__link px-2 py-2">{item.label}</a>
       ))}
       <div class="flex flex-col gap-2 pt-4 border-t border-neutral-200">
-        <a href="/newsletter" class="btn-primary btn-sm w-full text-center">Subscribe</a>
-        <a href="/categories" class="btn-affiliate btn-sm w-full text-center">Browse Tools</a>
+        <a href="/search" class="btn-secondary btn-sm w-full text-center no-underline">Search</a>
+        <a href="/categories" class="btn-primary btn-sm w-full text-center no-underline">Browse Categories</a>
       </div>
     </nav>
   </div>

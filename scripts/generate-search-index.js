@@ -4,6 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import yaml from 'yaml';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,61 +12,18 @@ const __dirname = path.dirname(__filename);
 const CONTENT_DIR = path.join(__dirname, '..', 'src', 'content');
 const OUTPUT_FILE = path.join(__dirname, '..', 'public', 'search-index.json');
 
-function slugify(text) {
-  return text.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
-}
-
 function extractFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---/);
+  // Handle potential BOM at start of file
+  const cleanContent = content.replace(/^﻿/, '');
+  const match = cleanContent.match(/^---\n([\s\S]*?)\n---/);
   if (!match) return null;
-  const yaml = match[1];
-  const data = {};
-  const lines = yaml.split('\n');
-  let currentKey = null;
-  let currentArray = null;
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-
-    if (trimmed.startsWith('- ')) {
-      if (currentArray) {
-        currentArray.push(trimmed.substring(2).trim().replace(/^['"]|['"]$/g, ''));
-      }
-      continue;
-    }
-
-    const colonIndex = trimmed.indexOf(':');
-    if (colonIndex > 0) {
-      const key = trimmed.substring(0, colonIndex).trim();
-      let value = trimmed.substring(colonIndex + 1).trim();
-
-      // Handle arrays
-      if (value.startsWith('[')) {
-        try {
-          value = JSON.parse(value);
-        } catch {
-          value = value.replace(/[\[\]'"]/g, '').split(',').map(v => v.trim());
-        }
-      } else if (value.startsWith('{')) {
-        try {
-          value = JSON.parse(value);
-        } catch {}
-      } else {
-        value = value.replace(/^['"]|['"]$/g, '');
-      }
-
-      if (Array.isArray(value)) {
-        currentKey = key;
-        currentArray = value;
-      } else {
-        currentArray = null;
-        data[key] = value;
-      }
-    }
+  const yamlContent = match[1];
+  try {
+    return yaml.parse(yamlContent);
+  } catch (e) {
+    console.error('Failed to parse YAML frontmatter:', e);
+    return null;
   }
-
-  return data;
 }
 
 async function generateSearchIndex() {
@@ -146,6 +104,26 @@ async function generateSearchIndex() {
           description: fm.description,
           category: fm.category,
           url: `/guides/${file.replace(/\.mdx?$/, '')}`,
+          tags: fm.tags || [],
+        });
+      }
+    }
+  }
+
+  // Process categories
+  const categoriesDir = path.join(CONTENT_DIR, 'categories');
+  if (fs.existsSync(categoriesDir)) {
+    const files = fs.readdirSync(categoriesDir).filter(f => f.endsWith('.md') || f.endsWith('.mdx'));
+    for (const file of files) {
+      const content = fs.readFileSync(path.join(categoriesDir, file), 'utf-8');
+      const fm = extractFrontmatter(content);
+      if (fm && !fm.draft) {
+        index.push({
+          type: 'category',
+          title: fm.title,
+          description: fm.description,
+          category: fm.title,
+          url: `/categories/${file.replace(/\.mdx?$/, '')}`,
           tags: fm.tags || [],
         });
       }
