@@ -35,7 +35,7 @@ const {
   ogImage,
   publishedTime,
   modifiedTime,
-  author = 'SaaSInsights Team',
+  author = 'SaaSInsights Editorial Team',
   section,
   tags = [],
   category,
@@ -46,12 +46,40 @@ const {
   productName,
   readingTime,
 } = Astro.props;
+
+const siteUrl = 'https://www.saasinsights.tech';
+const rawCanonical = canonical || Astro.url.pathname;
+const normalizedCanonical = rawCanonical === '/' || /\.[a-z0-9]+$/i.test(rawCanonical) || rawCanonical.endsWith('/')
+  ? rawCanonical
+  : `${rawCanonical}/`;
+const canonicalUrl = new URL(normalizedCanonical, siteUrl).toString();
+const fullOgImage = new URL(ogImage || '/og-default.svg', siteUrl).toString();
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "url": canonicalUrl,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+  ...(publishedTime ? { "datePublished": publishedTime } : {}),
+  ...(modifiedTime ? { "dateModified": modifiedTime } : {}),
+  "image": fullOgImage,
+  ...(category ? { "articleSection": category.name } : {}),
+  "author": {
+    "@type": "Organization",
+    "name": author,
+    "@id": "https://www.saasinsights.tech/#organization"
+  },
+  "publisher": { "@id": "https://www.saasinsights.tech/#organization" }
+};
+const sectionLabel = section ? section.charAt(0).toUpperCase() + section.slice(1) : 'Reviews';
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  canonical={canonical}
+  canonical={normalizedCanonical}
   ogImage={ogImage}
   ogType="article"
   publishedTime={publishedTime}
@@ -60,6 +88,10 @@ const {
   section={section}
   tags={tags}
 >
+  <Fragment slot="head-schema">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema, null, 2)} />
+  </Fragment>
+
   <Fragment slot="header">
     <Header />
   </Fragment>
@@ -68,28 +100,33 @@ const {
     <Footer />
   </Fragment>
 
-  <article class="article" itemprop="blogPost">
+  <article class="article">
     <!-- Breadcrumb -->
     <header class="article__header mb-8 md:mb-12">
       <Breadcrumb items={[
         { label: 'Home', href: '/' },
-        { label: section || 'Articles', href: `/${section || 'articles'}` },
-        ...(category ? [{ label: category.name, href: `/categories/${category.slug}` }] : []),
+        { label: sectionLabel, href: `/${section || 'reviews'}/` },
+        ...(category ? [{ label: category.name, href: `/categories/${category.slug}/` }] : []),
         { label: title },
       ]} />
 
       <div class="article__meta flex flex-wrap items-center gap-4 text-sm text-neutral-500 mb-6">
         {category && (
-          <span class="badge badge-category" itemprop="articleSection">{category.name}</span>
+          <span class="badge badge-category">{category.name}</span>
         )}
         {verdict && (
-          <span class="badge badge-verdict" itemprop="author" itemscope itemtype="https://schema.org/Person">
+          <span class="badge badge-verdict">
             {verdict}
           </span>
         )}
         {publishedTime && (
           <time dateTime={publishedTime} class="article__meta-date">
-            {new Date(publishedTime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            Published {new Date(publishedTime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          </time>
+        )}
+        {modifiedTime && (
+          <time dateTime={modifiedTime} class="article__meta-date">
+            · Notes updated {new Date(modifiedTime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
           </time>
         )}
         <span class="article__meta-author">
@@ -106,26 +143,26 @@ const {
         {productName && (
           <BrandLogo name={productName} size="xl" class="mt-1" />
         )}
-        <h1 class="article__title mb-0" itemprop="headline">{title}</h1>
+        <h1 class="article__title mb-0">{title}</h1>
       </div>
 
       {description && (
-        <p class="article__dek" itemprop="description">{description}</p>
+        <p class="article__dek">{description}</p>
       )}
 
       {score !== undefined && (
         <div class="flex items-center gap-4 my-6">
-          <span class={['score-badge', score >= 9.0 ? 'score-badge-excellent' : score >= 8.0 ? 'score-badge-great' : score >= 7.0 ? 'score-badge-good' : score >= 6.0 ? 'score-badge-fair' : 'score-badge-poor'].join(' ')} itemprop="ratingValue">{score.toFixed(1)}</span>
+          <span class={['score-badge', score >= 9.0 ? 'score-badge-excellent' : score >= 8.0 ? 'score-badge-great' : score >= 7.0 ? 'score-badge-good' : score >= 6.0 ? 'score-badge-fair' : 'score-badge-poor'].join(' ')}>{score.toFixed(1)}</span>
           <div class="flex flex-col">
-            <span class="text-sm font-medium text-neutral-900">Expert Score</span>
-            <span class="text-sm text-neutral-500">{score >= 9.0 ? 'Excellent' : score >= 8.0 ? 'Great' : score >= 7.0 ? 'Good' : score >= 6.0 ? 'Fair' : 'Poor'}</span>
+            <span class="text-sm font-medium text-neutral-900">Editorial Score</span>
+            <span class="text-sm text-neutral-500">{score >= 9.0 ? 'Excellent' : score >= 8.0 ? 'Great' : score >= 7.0 ? 'Good' : score >= 6.0 ? 'Fair' : 'Poor'} (<a href="/methodology/" class="underline hover:text-brand-600">How we score</a>)</span>
           </div>
         </div>
       )}
 
       {quickSummary.length > 0 && (
         <div class="bg-brand-50 rounded-lg p-4 my-6 border border-brand-100">
-          <h4 class="font-semibold text-neutral-900 mb-2">Quick Summary</h4>
+          <h2 class="text-base font-semibold text-neutral-900 mb-2">Quick Summary</h2>
           <ul class="space-y-1 text-sm text-neutral-700">
             {quickSummary.map(item => (
               <li class="flex items-start gap-2">
@@ -147,7 +184,7 @@ const {
       <!-- TOC Sidebar -->
       {toc.length > 0 && (
         <aside class="toc-sidebar" aria-label="Table of Contents">
-          <h4 class="toc-sidebar__title">In This Article</h4>
+          <h2 class="toc-sidebar__title">In This Article</h2>
           <nav class="toc-sidebar__list">
             <ul class="space-y-1">
               {toc.map(item => (

@@ -1,52 +1,52 @@
 [
   {
     "type": "review",
-    "title": "HubSpot CRM Review: The Complete 2024 Analysis",
-    "description": "Powerful free tier, excellent automation, but gets pricey at scale. Our 40-hour hands-on test.",
+    "title": "HubSpot CRM Review: Features, Pricing & Fit",
+    "description": "Independent HubSpot CRM review covering free tools, workflow automation, contact-tier cost escalations, and Marketing vs Sales Hub fit.",
     "category": "CRM",
     "score": 9.4,
-    "url": "/reviews/hubspot",
+    "url": "/reviews/hubspot/",
     "tags": []
   },
   {
     "type": "review",
-    "title": "Notion Review: The Ultimate Workspace for 2024",
-    "description": "Incredible flexibility, generous free plan, but a learning curve. Our deep dive after 100+ hours of daily use.",
+    "title": "Notion Review: Workspace, Databases & Fit",
+    "description": "In-depth Notion review covering flexible databases, docs and wikis, free-plan limits, paid tiers, and team trade-offs.",
     "category": "Project Management",
     "score": 9.1,
-    "url": "/reviews/notion",
+    "url": "/reviews/notion/",
     "tags": []
   },
   {
     "type": "comparison",
-    "title": "HubSpot vs Salesforce: Which CRM Wins in 2024?",
-    "description": "Compare HubSpot vs Salesforce side-by-side. Pricing, features, pros/cons, and our expert verdict. Updated for 2024.",
+    "title": "HubSpot vs Salesforce: CRM Comparison",
+    "description": "Compare HubSpot CRM vs Salesforce Sales Cloud side-by-side across Hub pricing, automation features, setup effort, and team fit.",
     "category": "CRM",
-    "url": "/comparisons/hubspot-vs-salesforce",
+    "url": "/comparisons/hubspot-vs-salesforce/",
     "tags": []
   },
   {
     "type": "comparison",
-    "title": "Notion vs ClickUp: Best All-in-One Workspace?",
-    "description": "Notion vs ClickUp compared: flexibility vs features, pricing, databases, project views, automation. Updated 2024.",
+    "title": "Notion vs ClickUp: Workspace & PM Comparison",
+    "description": "Compare Notion vs ClickUp side-by-side: flexible docs and databases vs structured project views, pricing tiers, and workflow fit.",
     "category": "Project Management",
-    "url": "/comparisons/notion-vs-clickup",
+    "url": "/comparisons/notion-vs-clickup/",
     "tags": []
   },
   {
     "type": "alternative",
-    "title": "Best Alternatives to HubSpot in 2024 — Top 10 Options Compared",
-    "description": "Looking for cheaper, simpler, or more powerful alternatives to HubSpot? We tested 15 CRM tools to find the best options for every use case and budget.",
+    "title": "Best Alternatives to HubSpot — Top 10 CRM Options",
+    "description": "Looking for simpler, sales-focused, or differently priced alternatives to HubSpot? Compare 10 CRM options across pipeline fit, budgets, and team size.",
     "category": "CRM",
-    "url": "/alternatives/to-hubspot",
+    "url": "/alternatives/to-hubspot/",
     "tags": []
   },
   {
     "type": "alternative",
-    "title": "Best Alternatives to Salesforce in 2024 — Top 10 Options Compared",
+    "title": "Best Alternatives to Salesforce — Top 10 CRM Options",
     "description": "Salesforce is powerful but complex and expensive. Here are the best alternatives for teams that don't need enterprise-grade customization.",
     "category": "CRM",
-    "url": "/alternatives/to-salesforce",
+    "url": "/alternatives/to-salesforce/",
     "tags": []
   },
   {
@@ -54,7 +54,7 @@
     "title": "CRM",
     "description": "Customer Relationship Management software helps you manage contacts, track deals, and automate sales workflows.",
     "category": "CRM",
-    "url": "/categories/crm",
+    "url": "/categories/crm/",
     "tags": []
   },
   {
@@ -62,7 +62,7 @@
     "title": "Project Management",
     "description": "Project management tools help teams plan, track, and collaborate on work. From simple task lists to complex portfolio management.",
     "category": "Project Management",
-    "url": "/categories/project-management",
+    "url": "/categories/project-management/",
     "tags": []
   }
 ]

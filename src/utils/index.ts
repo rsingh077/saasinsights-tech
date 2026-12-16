@@ -81,14 +81,14 @@ export function classNames(...classes: (string | boolean | undefined | null)[]):
 
 export const SITE_CONFIG = {
   name: 'SaaSInsights.tech',
-  description: 'Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don\'t have to.',
-  url: 'https://saasinsights.tech',
+  description: 'Independent SaaS tool comparisons, software reviews, and buying guides.',
+  url: 'https://www.saasinsights.tech',
   ogImage: '/og-default.svg',
   twitterHandle: '@saasinsights',
-  author: 'SaaSInsights Team',
+  author: 'SaaSInsights Editorial Team',
   categories: [
-    { slug: 'crm', name: 'CRM', count: 24, icon: 'users' },
-    { slug: 'project-management', name: 'Project Management', count: 18, icon: 'kanban' },
+    { slug: 'crm', name: 'CRM', icon: 'users' },
+    { slug: 'project-management', name: 'Project Management', icon: 'kanban' },
   ],
   navItems: [
     { href: '/', label: 'Home' },

@@ -43,7 +43,7 @@ async function generateSearchIndex() {
           description: fm.description,
           category: fm.category?.name || fm.category,
           score: fm.score,
-          url: `/reviews/${file.replace(/\.mdx?$/, '')}`,
+          url: `/reviews/${file.replace(/\.mdx?$/, '')}/`,
           tags: fm.tags || [],
         });
       }
@@ -63,7 +63,7 @@ async function generateSearchIndex() {
           title: fm.title,
           description: fm.description,
           category: fm.category,
-          url: `/comparisons/${file.replace(/\.mdx?$/, '')}`,
+          url: `/comparisons/${file.replace(/\.mdx?$/, '')}/`,
           tags: fm.tags || [],
         });
       }
@@ -83,7 +83,7 @@ async function generateSearchIndex() {
           title: fm.title,
           description: fm.description,
           category: fm.targetCategory,
-          url: `/alternatives/${file.replace(/\.mdx?$/, '')}`,
+          url: `/alternatives/${file.replace(/\.mdx?$/, '')}/`,
           tags: fm.tags || [],
         });
       }
@@ -103,7 +103,7 @@ async function generateSearchIndex() {
           title: fm.title,
           description: fm.description,
           category: fm.category,
-          url: `/guides/${file.replace(/\.mdx?$/, '')}`,
+          url: `/guides/${file.replace(/\.mdx?$/, '')}/`,
           tags: fm.tags || [],
         });
       }
@@ -123,7 +123,7 @@ async function generateSearchIndex() {
           title: fm.title,
           description: fm.description,
           category: fm.title,
-          url: `/categories/${file.replace(/\.mdx?$/, '')}`,
+          url: `/categories/${file.replace(/\.mdx?$/, '')}/`,
           tags: fm.tags || [],
         });
       }

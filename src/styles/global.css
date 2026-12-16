@@ -246,7 +246,7 @@
     @apply border-brand-500;
   }
 
-  .comparison-card--winner::before {
+  .comparison-card.comparison-card--winner::before {
     content: 'Our Pick';
     @apply absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full;
   }
@@ -303,7 +303,7 @@
 
   /* Comparison Table */
   .comparison-table {
-    @apply w-full border-collapse text-sm overflow-x-auto;
+    @apply w-full border-collapse text-sm;
   }
 
   .comparison-table th {
@@ -311,11 +311,23 @@
   }
 
   .comparison-table td {
-    @apply p-3 border-b border-neutral-100 text-neutral-700;
+    @apply p-3 border-b border-neutral-100 text-neutral-700 align-middle;
+  }
+
+  .comparison-table__row--winner td {
+    @apply bg-brand-50/60;
+  }
+
+  .comparison-table__row--winner td:first-child {
+    @apply border-l-4 border-l-brand-600;
   }
 
   .comparison-table tr:hover td {
     @apply bg-neutral-50;
+  }
+
+  .comparison-table tr.comparison-table__row--winner:hover td {
+    @apply bg-brand-50;
   }
 
   .comparison-table .check {

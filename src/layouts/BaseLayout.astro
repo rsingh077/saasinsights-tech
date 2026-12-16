@@ -18,22 +18,27 @@ interface Props {
 
 const {
   title,
-  description = 'Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don\'t have to.',
+  description = 'Independent SaaS tool comparisons, software reviews, and buying guides.',
   canonical,
   ogImage = '/og-default.svg',
   ogType = 'website',
   publishedTime,
   modifiedTime,
-  author = 'SaaSInsights Team',
+  author = 'SaaSInsights Editorial Team',
   section,
   tags = [],
   noIndex = false,
   noFollow = false,
 } = Astro.props;
 
-const siteUrl = 'https://saasinsights.tech';
+const siteUrl = 'https://www.saasinsights.tech';
 const pageUrl = canonical || Astro.url.pathname;
-const fullUrl = new URL(pageUrl, siteUrl).toString();
+const normalizedPageUrl = /^https?:\/\//i.test(pageUrl)
+  ? pageUrl
+  : pageUrl === '/' || /\.[a-z0-9]+$/i.test(pageUrl) || pageUrl.endsWith('/')
+    ? pageUrl
+    : `${pageUrl}/`;
+const fullUrl = new URL(normalizedPageUrl, siteUrl).toString();
 const fullOgImage = new URL(ogImage, siteUrl).toString();
 const fullTitle = title.includes('SaaSInsights.tech') ? title : `${title} | SaaSInsights.tech`;
 ---
@@ -79,8 +84,9 @@ const fullTitle = title.includes('SaaSInsights.tech') ? title : `${title} | SaaS
     <meta name="twitter:image" content={fullOgImage} />
     <meta name="twitter:site" content="@saasinsights" />
 
-    {noIndex && <meta name="robots" content="noindex" />}
-    {noFollow && <meta name="robots" content="nofollow" />}
+    {noIndex && noFollow && <meta name="robots" content="noindex, nofollow" />}
+    {noIndex && !noFollow && <meta name="robots" content="noindex, follow" />}
+    {!noIndex && noFollow && <meta name="robots" content="index, nofollow" />}
     {!noIndex && !noFollow && <meta name="robots" content="index, follow" />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -97,21 +103,40 @@ const fullTitle = title.includes('SaaSInsights.tech') ? title : `${title} | SaaS
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Organization Schema for brand/entity recognition -->
+    <!-- Organization & WebSite Schema for brand/entity recognition -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "SaaSInsights.tech",
-      "url": "https://saasinsights.tech",
-      "logo": "https://saasinsights.tech/favicon.svg",
-      "sameAs": [
-        "https://twitter.com/saasinsights",
-        "https://github.com/saasinsights"
-      ],
-      "description": "Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don't have to.",
-      "foundingDate": "2024",
-      "knowsAbout": ["SaaS", "Software Reviews", "CRM", "Project Management", "Email Marketing"]
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.saasinsights.tech/#organization",
+          "name": "SaaSInsights.tech",
+          "url": "https://www.saasinsights.tech/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.saasinsights.tech/apple-touch-icon.png",
+            "width": 180,
+            "height": 180
+          },
+          "sameAs": [
+            "https://github.com/rsingh077/saasinsights-tech"
+          ],
+          "description": "Independent SaaS research, software comparisons, and buying guides.",
+          "foundingDate": "2024",
+          "knowsAbout": ["SaaS", "Software Reviews", "CRM", "Project Management"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.saasinsights.tech/#website",
+          "url": "https://www.saasinsights.tech/",
+          "name": "SaaSInsights.tech",
+          "publisher": {
+            "@id": "https://www.saasinsights.tech/#organization"
+          }
+        }
+      ]
     }, null, 2)} />
+    <slot name="head-schema" />
 
     <!-- Microsoft Clarity -->
     <script type="text/javascript">

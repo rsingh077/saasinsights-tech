@@ -56,7 +56,7 @@ const verdictLabels: Record<string, string> = {
 };
 ---
 
-<article class="tool-card reveal" itemscope itemtype="https://schema.org/SoftwareApplication">
+<article class="tool-card reveal">
   {badge && (
     <div class="tool-card__badge">
       <span class="badge badge-new">{badge}</span>
@@ -73,16 +73,16 @@ const verdictLabels: Record<string, string> = {
     <BrandLogo name={name} logo={logo ?? undefined} size="lg" />
 
     <div class="flex-1 min-w-0">
-      <h3 class="tool-card__name" itemprop="name">{name}</h3>
+      <h3 class="tool-card__name">{name}</h3>
       {category && (
         <span class="badge badge-category mb-2">{category}</span>
       )}
-      <p class="tool-card__tagline" itemprop="description">{tagline}</p>
+      <p class="tool-card__tagline">{tagline}</p>
 
       <div class="tool-card__rating flex items-center gap-3">
         <span class={scoreClass} aria-label={`${rating} out of 10`}>{rating.toFixed(1)}</span>
         <span class="text-sm text-neutral-500">
-          {reviewCount ? `(${reviewCount.toLocaleString()} reviews)` : 'Expert score'}
+          {reviewCount ? `(${reviewCount.toLocaleString()} reviews)` : 'Editorial score'}
         </span>
       </div>
     </div>
@@ -116,14 +116,10 @@ const verdictLabels: Record<string, string> = {
     {cta?.href ? (
       <a
         href={cta.href}
-        class={cta.affiliate ? 'btn-affiliate btn-sm no-underline' : 'btn-primary btn-sm no-underline'}
+        class={cta.affiliate ? 'btn-affiliate btn-sm no-underline whitespace-nowrap' : 'btn-primary btn-sm no-underline whitespace-nowrap'}
         rel={cta.affiliate ? 'sponsored nofollow' : undefined}
-        itemprop="offers"
-        itemscope
-        itemtype="https://schema.org/Offer"
       >
-        {cta.text}
-        {cta.affiliate && <meta itemprop="availability" content="https://schema.org/InStock" />}
+        {cta.text}{cta.affiliate ? ' ↗' : ''}
       </a>
     ) : (
       <span class="badge bg-neutral-100 text-neutral-600">{cta?.text || 'In research queue'}</span>

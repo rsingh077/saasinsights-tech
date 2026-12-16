@@ -28,7 +28,7 @@ import { SITE_CONFIG } from '@/utils';
     subtitle="Independent SaaS research, practical software comparisons, and carefully evaluated tools to help you choose the right technology."
     ctaPrimary={{ text: 'Explore SaaS Categories', href: '/categories' }}
     ctaSecondary={{ text: 'Read Latest Comparisons', href: '/comparisons' }}
-    trustText="Hands-on evaluations backed by transparent editorial methodology"
+    trustText="Structured software evaluations backed by transparent methodology"
   />
 
   <!-- Categories -->
@@ -76,12 +76,11 @@ import { SITE_CONFIG } from '@/utils';
           name="HubSpot CRM"
           tagline="Best all-in-one CRM for growing teams"
           rating={9.4}
-          reviewCount={1250}
           verdict="best-overall"
           features={["Contact Management", "Email Tracking", "Pipeline Management", "Marketing Automation", "Free Plan"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
           cta={{ text: 'Read Review', href: '/reviews/hubspot' }}
-          pros={["Generous free tier", "Excellent automation", "Great UX", "Strong integrations"]}
+          pros={["Free tier (up to 2 users)", "Excellent automation", "Great UX", "Strong integrations"]}
           cons={["Gets expensive at scale", "Limited customization on free"]}
           category="CRM"
         />
@@ -90,12 +89,11 @@ import { SITE_CONFIG } from '@/utils';
           name="Notion"
           tagline="Best flexible workspace for teams"
           rating={9.1}
-          reviewCount={980}
           verdict="best-value"
-          features={["Docs & Wikis", "Project Management", "Databases", "AI Assistant", "Templates"]}
+          features={["Docs & Wikis", "Project Management", "Databases", "AI Option", "Templates"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
           cta={{ text: 'Read Review', href: '/reviews/notion' }}
-          pros={["Incredibly flexible", "Great free plan", "Powerful databases", "Active community"]}
+          pros={["Incredibly flexible", "Strong solo free tier", "Powerful databases", "Active community"]}
           cons={["Learning curve", "Mobile app slower", "No native time tracking"]}
           category="Project Management"
         />
@@ -104,12 +102,11 @@ import { SITE_CONFIG } from '@/utils';
           name="Salesforce"
           tagline="Enterprise CRM standard with deep customization"
           rating={8.8}
-          reviewCount={2100}
           verdict="best-enterprise"
-          features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Enterprise Security"]}
-          pricing={{ startingPrice: 25, period: 'month', freePlan: false, freeTrial: true }}
+          features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Free Suite (2 users)"]}
+          pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
           cta={{ text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce' }}
-          pros={["Unmatched customization", "Massive ecosystem", "Powerful automation", "Enterprise-grade"]}
+          pros={["Unmatched customization", "Massive ecosystem", "Free Suite (up to 2 users)", "Enterprise-grade"]}
           cons={["Steep learning curve", "Expensive", "Complex setup", "Overkill for small teams"]}
           category="CRM"
         />
@@ -137,7 +134,7 @@ import { SITE_CONFIG } from '@/utils';
           <div class="flex items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-3">
               <span class="badge badge-category">CRM Comparison</span>
-              <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+              <time class="text-sm text-neutral-500">Published Dec 2024 · Updated Dec 2026</time>
             </div>
             <div class="flex items-center gap-2">
               <BrandLogo name="HubSpot CRM" size="sm" />
@@ -148,10 +145,10 @@ import { SITE_CONFIG } from '@/utils';
           <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">
             <a href="/comparisons/hubspot-vs-salesforce" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
           </h3>
-          <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. We compare pricing, features, automation, and scalability.</p>
+          <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. Compare Hub pricing, features, automation, and scalability.</p>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="score-badge score-badge-excellent text-xs">9.2</span>
+              <span class="score-badge score-badge-excellent text-xs">9.4</span>
               <span class="score-badge score-badge-great text-xs">8.8</span>
             </div>
             <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm no-underline">Read Comparison →</a>
@@ -162,7 +159,7 @@ import { SITE_CONFIG } from '@/utils';
           <div class="flex items-center justify-between gap-3 mb-4">
             <div class="flex items-center gap-3">
               <span class="badge badge-category">Project Management</span>
-              <time class="text-sm text-neutral-500">Updated Dec 2024</time>
+              <time class="text-sm text-neutral-500">Published Dec 2024 · Updated Dec 2026</time>
             </div>
             <div class="flex items-center gap-2">
               <BrandLogo name="Notion" size="sm" />
@@ -219,9 +216,12 @@ import { SITE_CONFIG } from '@/utils';
             <span class="badge badge-verdict">Standards</span>
           </div>
           <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2 group-hover:text-brand-600">Our Testing Methodology</h3>
-          <p class="text-sm text-neutral-600 mb-3">How we evaluate software hands-on and verify product claims independently.</p>
+          <p class="text-sm text-neutral-600 mb-3">How we evaluate software workflows, pricing tiers, and product claims independently. <span class="sr-only">Learn about SaaSInsights.tech.</span></p>
           <span class="text-sm font-medium text-brand-600 group-hover:underline">Read Methodology →</span>
         </a>
+      </div>
+      <div class="text-center mt-8 text-sm text-neutral-500">
+        Learn more <a href="/about" class="text-brand-600 hover:underline font-medium">about SaaSInsights.tech</a> or review our <a href="/editorial-policy" class="text-brand-600 hover:underline font-medium">editorial standards</a>.
       </div>
     </div>
   </section>
