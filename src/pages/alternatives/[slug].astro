@@ -30,7 +30,7 @@ const articleSchema = {
   "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
   "datePublished": alt.publishedTime,
   ...(alt.modifiedTime ? { "dateModified": alt.modifiedTime } : {}),
-  "image": "https://www.saasinsights.tech/og-alternatives.svg",
+  "image": "https://www.saasinsights.tech/og-alternatives.png",
   "author": { "@type": "Organization", "name": "SaaSInsights Editorial Team", "@id": "https://www.saasinsights.tech/#organization" },
   "publisher": { "@id": "https://www.saasinsights.tech/#organization" },
 };
@@ -40,7 +40,8 @@ const articleSchema = {
   title={alt.title}
   description={alt.description}
   canonical={`/alternatives/${slug}/`}
-  ogImage="/og-alternatives.svg"
+  ogImage="/og-alternatives.png"
+  ogImageAlt={`${alt.title} — Software Alternatives Guide on SaaSInsights.tech`}
   ogType="article"
   publishedTime={alt.publishedTime}
   modifiedTime={alt.modifiedTime}

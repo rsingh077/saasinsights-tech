@@ -124,7 +124,8 @@ for (const otherReview of allReviews) {
   title={review.title}
   description={review.description}
   canonical={`/reviews/${entry.slug}`}
-  ogImage="/og-review.svg"
+  ogImage="/og-review.png"
+  ogImageAlt={`${review.title} — Independent Software Review on SaaSInsights.tech`}
   publishedTime={review.publishedTime}
   modifiedTime={review.modifiedTime}
   author={review.author}

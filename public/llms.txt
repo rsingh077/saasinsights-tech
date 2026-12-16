@@ -1,0 +1,56 @@
+# SaaSInsights.tech
+
+> Independent SaaS research, software reviews, side-by-side comparisons, and buying frameworks across CRM and Project Management software.
+
+Canonical website: https://www.saasinsights.tech/
+
+## Editorial Independence & Methodology
+
+- **Independent analysis:** Vendors cannot pay for review scores, rankings, placement, or pre-publication draft approval.
+- **Weighted 10-point scoring rubric:** Software is evaluated across five weighted dimensions — Usability, Core Features, Integrations, Pricing & Value, and Support & Reliability (CRM: 25% / 25% / 20% / 15% / 15%; Project Management: 25% / 25% / 15% / 15% / 20%; General SaaS: 20% / 30% / 20% / 15% / 15%).
+- **Public feedback synthesis:** Evaluations cross-reference recurring customer themes from G2, Capterra, and TrustRadius where documented.
+- **Affiliate transparency:** Active commercial affiliate links are labeled with `↗` and `rel="sponsored"`. Affiliate relationships do not influence editorial scores or verdicts.
+- **Dated transparency:** Reviews, comparisons, and guides display publication and revision dates. Primary featured vendor pricing was verified in December 2026; secondary comparison table rows retain December 2024 baselines, so buyers should confirm live vendor pricing before purchasing.
+
+## Categories
+
+- [All Software Categories](https://www.saasinsights.tech/categories/): Directory of active SaaS category hubs, comparisons, and buying frameworks.
+- [Best CRM Software](https://www.saasinsights.tech/categories/crm/): CRM category hub covering contact management, sales pipelines, marketing automation, top picks (HubSpot CRM, Pipedrive, Salesforce), comparison matrix, and FAQs.
+- [Best Project Management Software](https://www.saasinsights.tech/categories/project-management/): Project Management category hub covering docs, wikis, task tracking, top picks (Notion, Linear, ClickUp), comparison matrix, and FAQs.
+
+## Published Reviews
+
+- [In-Depth SaaS Reviews](https://www.saasinsights.tech/reviews/): Overview of published software reviews and evaluation methodology.
+- [HubSpot CRM Review: Features, Pricing & Fit](https://www.saasinsights.tech/reviews/hubspot/): Score 9.4/10 (Best Overall) — covers free tools, workflow automation, contact-tier cost escalations, and Marketing vs. Sales Hub fit.
+- [Notion Review: Workspace, Databases & Fit](https://www.saasinsights.tech/reviews/notion/): Score 9.1/10 (Best Value) — covers flexible databases, docs and wikis, free-plan limits, paid tiers, and team trade-offs.
+
+## Published Comparisons
+
+- [Tool Comparisons](https://www.saasinsights.tech/comparisons/): Index of side-by-side SaaS matchups and category matrices.
+- [HubSpot vs Salesforce: CRM Comparison](https://www.saasinsights.tech/comparisons/hubspot-vs-salesforce/): HubSpot (9.4) vs. Salesforce (8.8) across Hub pricing, automation features, setup effort, and SMB vs. enterprise fit.
+- [Notion vs ClickUp: Workspace & PM Comparison](https://www.saasinsights.tech/comparisons/notion-vs-clickup/): Notion (9.1) vs. ClickUp (8.7) across docs-first flexibility vs. structured project views, pricing tiers, and workflow fit.
+
+## Published Alternatives Guides
+
+- [Software Alternatives](https://www.saasinsights.tech/alternatives/): Index of CRM replacement guides, TCO criteria, and migration considerations.
+- [Best Alternatives to HubSpot — Top 10 CRM Options](https://www.saasinsights.tech/alternatives/to-hubspot/): Compares 10 CRM options across pipeline fit, budgets, team size, and migration effort.
+- [Best Alternatives to Salesforce — Top 10 CRM Options](https://www.saasinsights.tech/alternatives/to-salesforce/): Compares 10 simpler, faster CRM options for teams that do not need enterprise-grade customization.
+
+## Buying Guides
+
+- [SaaS Buying Guides](https://www.saasinsights.tech/guides/): Evaluation frameworks and decision checklists linking to CRM, Project Management, and CRM migration resources.
+
+## Informational & Policy Pages
+
+- [Review Methodology](https://www.saasinsights.tech/methodology/): Full selection criteria, structured evaluation steps, weighted scoring rubric, and revision cadence.
+- [Editorial Policy](https://www.saasinsights.tech/editorial-policy/): Editorial independence standards, conflict-of-interest policy, corrections process, and AI usage policy.
+- [Affiliate Disclosure](https://www.saasinsights.tech/disclosure/): How commercial referral links are disclosed and separated from editorial verdicts.
+- [About SaaSInsights.tech](https://www.saasinsights.tech/about/): Mission, evaluation approach, and current category focus.
+- [Contact Us](https://www.saasinsights.tech/contact/): Editorial, general, partnership, and press contact channels.
+- [Privacy Policy](https://www.saasinsights.tech/privacy/): Data collection, Vercel Analytics, cookie usage, and GDPR/CCPA rights.
+- [Terms of Use](https://www.saasinsights.tech/terms/): Website terms, content usage permissions, and disclaimers.
+
+## Sitemap & Feeds
+
+- [XML Sitemap Index](https://www.saasinsights.tech/sitemap-index.xml): Machine-readable index of all indexable site URLs.
+- [RSS Feed](https://www.saasinsights.tech/rss.xml): Feed of published reviews, comparisons, alternatives guides, and category guides.

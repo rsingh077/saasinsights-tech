@@ -11,6 +11,7 @@ interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   publishedTime?: string;
   modifiedTime?: string;
   author?: string;
@@ -33,6 +34,7 @@ const {
   description,
   canonical,
   ogImage,
+  ogImageAlt,
   publishedTime,
   modifiedTime,
   author = 'SaaSInsights Editorial Team',
@@ -53,7 +55,7 @@ const normalizedCanonical = rawCanonical === '/' || /\.[a-z0-9]+$/i.test(rawCano
   ? rawCanonical
   : `${rawCanonical}/`;
 const canonicalUrl = new URL(normalizedCanonical, siteUrl).toString();
-const fullOgImage = new URL(ogImage || '/og-default.svg', siteUrl).toString();
+const fullOgImage = new URL(ogImage || '/og-default.png', siteUrl).toString();
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -81,6 +83,7 @@ const sectionLabel = section ? section.charAt(0).toUpperCase() + section.slice(1
   description={description}
   canonical={normalizedCanonical}
   ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   ogType="article"
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}

@@ -83,7 +83,7 @@ export const SITE_CONFIG = {
   name: 'SaaSInsights.tech',
   description: 'Independent SaaS tool comparisons, software reviews, and buying guides.',
   url: 'https://www.saasinsights.tech',
-  ogImage: '/og-default.svg',
+  ogImage: '/og-default.png',
   twitterHandle: '@saasinsights',
   author: 'SaaSInsights Editorial Team',
   categories: [

@@ -34,7 +34,7 @@ const articleSchema = {
   "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
   "datePublished": comparison.publishedTime,
   ...(comparison.modifiedTime ? { "dateModified": comparison.modifiedTime } : {}),
-  "image": "https://www.saasinsights.tech/og-comparison.svg",
+  "image": "https://www.saasinsights.tech/og-comparison.png",
   "author": { "@type": "Organization", "name": "SaaSInsights Editorial Team", "@id": "https://www.saasinsights.tech/#organization" },
   "publisher": { "@id": "https://www.saasinsights.tech/#organization" },
 };
@@ -44,7 +44,8 @@ const articleSchema = {
   title={comparison.title}
   description={comparison.description}
   canonical={`/comparisons/${slug}/`}
-  ogImage="/og-comparison.svg"
+  ogImage="/og-comparison.png"
+  ogImageAlt={`${comparison.title} — Side-by-Side Comparison on SaaSInsights.tech`}
   ogType="article"
   publishedTime={comparison.publishedTime}
   modifiedTime={comparison.modifiedTime}
