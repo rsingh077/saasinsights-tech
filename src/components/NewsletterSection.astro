@@ -1,4 +1,6 @@
 ---
+import { SITE_CONFIG } from '@/utils';
+
 interface Props {
   heading?: string;
   description?: string;
@@ -6,7 +8,7 @@ interface Props {
 
 const {
   heading = 'Follow Our Independent Research',
-  description = 'Subscribe via RSS for new software reviews, side-by-side comparisons, and buying guides. Email newsletter delivery integration is currently in preparation.',
+  description = 'Get new SaaS reviews, side-by-side comparisons, and buying guides delivered straight to your inbox from newsletter@saasinsights.tech — unsubscribe anytime with one click.',
 } = Astro.props;
 ---
 
@@ -18,17 +20,178 @@ const {
     <h2 id="newsletter-heading" class="text-3xl md:text-4xl font-bold text-white mb-4">{heading}</h2>
     <p class="text-lg text-neutral-300 mb-8">{description}</p>
 
+    <form
+      id="newsletter-signup-form"
+      action="/api/newsletter/subscribe"
+      method="post"
+      class="max-w-lg mx-auto text-left bg-neutral-950/60 border border-neutral-800 rounded-xl p-5 mb-6"
+      novalidate
+    >
+      <div class="flex flex-col sm:flex-row gap-3">
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@company.com"
+          class="flex-1 px-4 py-3 text-base bg-white text-neutral-900 border border-neutral-300 rounded-lg placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-400"
+        />
+        <button
+          id="newsletter-submit-btn"
+          type="submit"
+          class="btn-primary btn-lg whitespace-nowrap"
+        >
+          Subscribe
+        </button>
+      </div>
+
+      <!-- Honeypot field for bot filtering -->
+      <div class="sr-only" aria-hidden="true">
+        <label for="newsletter-website">Leave this field empty</label>
+        <input
+          id="newsletter-website"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      <input id="newsletter-rendered-at" name="formRenderedAt" type="hidden" value="" />
+
+      <div class="mt-4 flex items-start gap-2.5 text-xs text-neutral-300">
+        <input
+          id="newsletter-consent"
+          name="consent"
+          type="checkbox"
+          required
+          class="mt-0.5 h-4 w-4 rounded border-neutral-600 text-brand-500 focus:ring-brand-400"
+        />
+        <label for="newsletter-consent" class="leading-relaxed">
+          I agree to receive SaaSInsights research briefings from{' '}
+          <a href={SITE_CONFIG.contactEmails.newsletter.mailto} class="text-brand-300 hover:text-brand-200 underline">
+            {SITE_CONFIG.contactEmails.newsletter.address}
+          </a>{' '}
+          (unsubscribe anytime with one click) and accept the{' '}
+          <a href="/privacy/" class="text-brand-300 hover:text-brand-200 underline">Privacy Policy</a>.
+        </label>
+      </div>
+
+      <div
+        id="newsletter-status"
+        role="status"
+        aria-live="polite"
+        class="hidden mt-4 rounded-lg px-4 py-3 text-sm"
+      ></div>
+    </form>
+
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-      <a href="/rss.xml" class="btn-primary btn-lg no-underline">
+      <a href="/rss.xml" class="btn-secondary btn-lg bg-transparent text-white border-neutral-600 hover:bg-neutral-800 hover:border-neutral-500 no-underline">
         Subscribe via RSS
       </a>
-      <a href="/search" class="btn-secondary btn-lg bg-transparent text-white border-neutral-600 hover:bg-neutral-800 hover:border-neutral-500 no-underline">
+      <a href="/search/" class="btn-secondary btn-lg bg-transparent text-white border-neutral-600 hover:bg-neutral-800 hover:border-neutral-500 no-underline">
         Search All Research
       </a>
     </div>
 
     <p class="text-xs text-neutral-400 mt-5">
-      Email newsletter backend integration placeholder — live updates are published immediately to our <a href="/rss.xml" class="text-brand-300 hover:text-brand-200 underline">RSS feed</a>.
+      Questions about delivery? Email{' '}
+      <a href={SITE_CONFIG.contactEmails.newsletter.mailto} class="text-brand-300 hover:text-brand-200 underline">
+        {SITE_CONFIG.contactEmails.newsletter.address}
+      </a>{' '}
+      or follow updates via our <a href="/rss.xml" class="text-brand-300 hover:text-brand-200 underline">RSS feed</a>.
     </p>
   </div>
+
+  <script is:inline>
+    (function initNewsletterForm() {
+      const form = document.getElementById('newsletter-signup-form');
+      const emailInput = document.getElementById('newsletter-email');
+      const consentInput = document.getElementById('newsletter-consent');
+      const websiteInput = document.getElementById('newsletter-website');
+      const renderedAtInput = document.getElementById('newsletter-rendered-at');
+      const submitBtn = document.getElementById('newsletter-submit-btn');
+      const statusEl = document.getElementById('newsletter-status');
+
+      if (!form || !emailInput || !consentInput || !submitBtn || !statusEl) return;
+
+      const renderedAt = String(Date.now());
+      if (renderedAtInput) renderedAtInput.value = renderedAt;
+
+      function showStatus(kind, message) {
+        statusEl.textContent = message;
+        statusEl.classList.remove(
+          'hidden',
+          'bg-emerald-950/80',
+          'border',
+          'border-emerald-700',
+          'text-emerald-200',
+          'bg-red-950/80',
+          'border-red-700',
+          'text-red-200'
+        );
+        if (kind === 'success') {
+          statusEl.classList.add('bg-emerald-950/80', 'border', 'border-emerald-700', 'text-emerald-200');
+        } else {
+          statusEl.classList.add('bg-red-950/80', 'border', 'border-red-700', 'text-red-200');
+        }
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+        if (!email) {
+          showStatus('error', 'Please enter your email address.');
+          emailInput.focus();
+          return;
+        }
+        if (!consentInput.checked) {
+          showStatus('error', 'Please check the consent box to subscribe and accept the Privacy Policy.');
+          consentInput.focus();
+          return;
+        }
+
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        try {
+          const response = await fetch('/api/newsletter/subscribe', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              email,
+              consent: consentInput.checked,
+              website: websiteInput ? websiteInput.value : '',
+              formRenderedAt: Number(renderedAtInput ? renderedAtInput.value : renderedAt),
+              sourcePath: window.location.pathname,
+            }),
+          });
+
+          const data = await response.json().catch(() => null);
+          if (response.ok && data && data.ok === true) {
+            showStatus('success', data.message || 'Thank you for subscribing!');
+            form.reset();
+            if (renderedAtInput) renderedAtInput.value = String(Date.now());
+          } else {
+            showStatus(
+              'error',
+              (data && data.message) || 'Subscription could not be completed. Please try again later.'
+            );
+          }
+        } catch {
+          showStatus('error', 'Network error while contacting the subscription service. Please try again.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel || 'Subscribe';
+        }
+      });
+    })();
+  </script>
 </section>
