@@ -10,8 +10,8 @@ import { SITE_CONFIG } from '@/utils';
 ---
 
 <BaseLayout
-  title="SaaSInsights.tech — Independent SaaS Research, Comparisons & Reviews"
-  description="Independent SaaS research, practical software comparisons, and carefully evaluated tools across CRM and Project Management to help you choose the right technology."
+  title="SaaSInsights.tech — Independent SaaS Reviews & Comparisons"
+  description="Independent SaaS research and practical software comparisons across CRM and Project Management to help you choose the right tool."
 >
   <Fragment slot="header">
     <Header />
@@ -26,8 +26,8 @@ import { SITE_CONFIG } from '@/utils';
     tag="Independent SaaS Research · Reviews & Comparisons"
     title="Find the Right Software. Make Smarter Decisions."
     subtitle="Independent SaaS research, practical software comparisons, and carefully evaluated tools to help you choose the right technology."
-    ctaPrimary={{ text: 'Explore SaaS Categories', href: '/categories' }}
-    ctaSecondary={{ text: 'Read Latest Comparisons', href: '/comparisons' }}
+    ctaPrimary={{ text: 'Explore SaaS Categories', href: '/categories/' }}
+    ctaSecondary={{ text: 'Read Latest Comparisons', href: '/comparisons/' }}
     trustText="Structured software evaluations backed by transparent methodology"
   />
 
@@ -41,7 +41,7 @@ import { SITE_CONFIG } from '@/utils';
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         {SITE_CONFIG.categories.map((cat) => (
-          <a href={`/categories/${cat.slug}`} class="card p-6 text-left group hover:border-brand-300 hover:shadow-card transition-all duration-base no-underline flex items-start gap-4">
+          <a href={`/categories/${cat.slug}/`} class="card p-6 text-left group hover:border-brand-300 hover:shadow-card transition-all duration-base no-underline flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-200 transition-colors">
               <svg class="icon-lg text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 {cat.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
@@ -79,10 +79,11 @@ import { SITE_CONFIG } from '@/utils';
           verdict="best-overall"
           features={["Contact Management", "Email Tracking", "Pipeline Management", "Marketing Automation", "Free Plan"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Read Review', href: '/reviews/hubspot' }}
+          cta={{ text: 'Read Review', href: '/reviews/hubspot/' }}
           pros={["Free tier (up to 2 users)", "Excellent automation", "Great UX", "Strong integrations"]}
           cons={["Gets expensive at scale", "Limited customization on free"]}
           category="CRM"
+          eager
         />
 
         <ToolCard
@@ -92,7 +93,7 @@ import { SITE_CONFIG } from '@/utils';
           verdict="best-value"
           features={["Docs & Wikis", "Project Management", "Databases", "AI Option", "Templates"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Read Review', href: '/reviews/notion' }}
+          cta={{ text: 'Read Review', href: '/reviews/notion/' }}
           pros={["Incredibly flexible", "Strong solo free tier", "Powerful databases", "Active community"]}
           cons={["Learning curve", "Mobile app slower", "No native time tracking"]}
           category="Project Management"
@@ -105,7 +106,7 @@ import { SITE_CONFIG } from '@/utils';
           verdict="best-enterprise"
           features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Free Suite (2 users)"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce' }}
+          cta={{ text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce/' }}
           pros={["Unmatched customization", "Massive ecosystem", "Free Suite (up to 2 users)", "Enterprise-grade"]}
           cons={["Steep learning curve", "Expensive", "Complex setup", "Overkill for small teams"]}
           category="CRM"
@@ -113,7 +114,7 @@ import { SITE_CONFIG } from '@/utils';
       </div>
 
       <div class="text-center mt-10">
-        <a href="/reviews" class="btn-secondary btn-lg no-underline">View All Reviews →</a>
+        <a href="/reviews/" class="btn-secondary btn-lg no-underline">View All Reviews →</a>
       </div>
     </div>
   </section>
@@ -126,7 +127,7 @@ import { SITE_CONFIG } from '@/utils';
           <h2 id="comparisons-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-2">Latest Comparisons</h2>
           <p class="text-lg text-neutral-600">Side-by-side analysis to help you choose</p>
         </div>
-        <a href="/comparisons" class="btn-ghost mt-4 md:mt-0 no-underline">View All →</a>
+        <a href="/comparisons/" class="btn-ghost mt-4 md:mt-0 no-underline">View All →</a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -143,7 +144,7 @@ import { SITE_CONFIG } from '@/utils';
             </div>
           </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">
-            <a href="/comparisons/hubspot-vs-salesforce" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
+            <a href="/comparisons/hubspot-vs-salesforce/" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
           </h3>
           <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. Compare Hub pricing, features, automation, and scalability.</p>
           <div class="flex items-center justify-between">
@@ -151,7 +152,7 @@ import { SITE_CONFIG } from '@/utils';
               <span class="score-badge score-badge-excellent text-xs">9.4</span>
               <span class="score-badge score-badge-great text-xs">8.8</span>
             </div>
-            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm no-underline">Read Comparison →</a>
+            <a href="/comparisons/hubspot-vs-salesforce/" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
         </article>
 
@@ -168,7 +169,7 @@ import { SITE_CONFIG } from '@/utils';
             </div>
           </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-3">
-            <a href="/comparisons/notion-vs-clickup" class="no-underline text-neutral-900 hover:text-brand-600">Notion vs ClickUp</a>
+            <a href="/comparisons/notion-vs-clickup/" class="no-underline text-neutral-900 hover:text-brand-600">Notion vs ClickUp</a>
           </h3>
           <p class="text-neutral-600 mb-4">Flexibility vs feature completeness. Docs-first workspace vs all-in-one project management.</p>
           <div class="flex items-center justify-between">
@@ -176,7 +177,7 @@ import { SITE_CONFIG } from '@/utils';
               <span class="score-badge score-badge-excellent text-xs">9.1</span>
               <span class="score-badge score-badge-great text-xs">8.7</span>
             </div>
-            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm no-underline">Read Comparison →</a>
+            <a href="/comparisons/notion-vs-clickup/" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
         </article>
       </div>
@@ -191,7 +192,7 @@ import { SITE_CONFIG } from '@/utils';
         <p class="text-lg text-neutral-600">Explore switching guides, testing standards, and software directories</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/alternatives/to-hubspot/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center gap-3 mb-3">
             <BrandLogo name="HubSpot CRM" size="sm" />
             <span class="badge badge-category">Alternatives</span>
@@ -201,7 +202,7 @@ import { SITE_CONFIG } from '@/utils';
           <span class="text-sm font-medium text-brand-600 group-hover:underline">View Alternatives →</span>
         </a>
 
-        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/alternatives/to-salesforce/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center gap-3 mb-3">
             <BrandLogo name="Salesforce" size="sm" />
             <span class="badge badge-category">Alternatives</span>
@@ -211,7 +212,7 @@ import { SITE_CONFIG } from '@/utils';
           <span class="text-sm font-medium text-brand-600 group-hover:underline">View Alternatives →</span>
         </a>
 
-        <a href="/methodology" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/methodology/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center gap-3 mb-3">
             <span class="badge badge-verdict">Standards</span>
           </div>
@@ -221,7 +222,7 @@ import { SITE_CONFIG } from '@/utils';
         </a>
       </div>
       <div class="text-center mt-8 text-sm text-neutral-500">
-        Learn more <a href="/about" class="text-brand-600 hover:underline font-medium">about SaaSInsights.tech</a> or review our <a href="/editorial-policy" class="text-brand-600 hover:underline font-medium">editorial standards</a>.
+        Learn more <a href="/about/" class="text-brand-600 hover:underline font-medium">about SaaSInsights.tech</a> or review our <a href="/editorial-policy/" class="text-brand-600 hover:underline font-medium">editorial standards</a>.
       </div>
     </div>
   </section>

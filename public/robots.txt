@@ -6,7 +6,6 @@ Sitemap: https://www.saasinsights.tech/sitemap-index.xml
 # Disallow admin and private areas
 Disallow: /admin/
 Disallow: /api/
-Disallow: /_astro/
 Disallow: /node_modules/
 Disallow: /.git/
 Disallow: /*.json$

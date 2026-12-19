@@ -6,6 +6,7 @@ interface Props {
   logo?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   class?: string;
+  eager?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   logo,
   size = 'md',
   class: className = '',
+  eager = false,
 } = Astro.props;
 
 const brand = getBrandInfo(name);
@@ -49,7 +51,8 @@ const initials = name
       width={dims.px}
       height={dims.px}
       class="w-full h-full object-contain"
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
       decoding="async"
     />
   ) : (

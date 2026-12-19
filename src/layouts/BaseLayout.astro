@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SITE_CONFIG } from '@/utils';
 
 interface Props {
   title: string;
@@ -42,8 +43,8 @@ const normalizedPageUrl = /^https?:\/\//i.test(pageUrl)
     : `${pageUrl}/`;
 const fullUrl = new URL(normalizedPageUrl, siteUrl).toString();
 const fullOgImage = new URL(ogImage, siteUrl).toString();
-const fullTitle = title.includes('SaaSInsights.tech') ? title : `${title} | SaaSInsights.tech`;
-const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? title : `${title} — SaaSInsights.tech`);
+const fullTitle = /\bSaaSInsights(?:\.tech)?\b/.test(title) ? title : `${title} | SaaSInsights`;
+const resolvedOgImageAlt = ogImageAlt || (/\bSaaSInsights(?:\.tech)?\b/.test(title) ? title : `${title} — SaaSInsights`);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -66,7 +67,7 @@ const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? 
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content={resolvedOgImageAlt} />
-    <meta property="og:site_name" content="SaaSInsights.tech" />
+    <meta property="og:site_name" content="SaaSInsights" />
 
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
@@ -89,7 +90,7 @@ const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? 
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImage} />
-    <meta name="twitter:site" content="@saasinsights" />
+    <meta name="twitter:site" content={SITE_CONFIG.twitterHandle} />
 
     {noIndex && noFollow && <meta name="robots" content="noindex, nofollow" />}
     {noIndex && !noFollow && <meta name="robots" content="noindex, follow" />}
@@ -102,7 +103,7 @@ const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&display=swap" media="print" onload="this.media='all'" />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="SaaSInsights.tech" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="SaaSInsights" href="/rss.xml" />
 
     <meta name="theme-color" content="#0B0F1A" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -119,7 +120,7 @@ const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? 
         {
           "@type": "Organization",
           "@id": "https://www.saasinsights.tech/#organization",
-          "name": "SaaSInsights.tech",
+          "name": "SaaSInsights",
           "url": "https://www.saasinsights.tech/",
           "logo": {
             "@type": "ImageObject",
@@ -127,9 +128,7 @@ const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? 
             "width": 512,
             "height": 512
           },
-          "sameAs": [
-            "https://github.com/rsingh077/saasinsights-tech"
-          ],
+          "sameAs": SITE_CONFIG.socialLinks.map((profile) => profile.url),
           "description": "Independent SaaS research, software comparisons, and buying guides.",
           "foundingDate": "2024",
           "knowsAbout": ["SaaS", "Software Reviews", "CRM", "Project Management"]
@@ -138,7 +137,7 @@ const resolvedOgImageAlt = ogImageAlt || (title.includes('SaaSInsights.tech') ? 
           "@type": "WebSite",
           "@id": "https://www.saasinsights.tech/#website",
           "url": "https://www.saasinsights.tech/",
-          "name": "SaaSInsights.tech",
+          "name": "SaaSInsights",
           "publisher": {
             "@id": "https://www.saasinsights.tech/#organization"
           }

@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { SITE_CONFIG } from '@/utils';
 ---
 
 <BaseLayout
@@ -24,15 +26,19 @@ import Footer from '@/components/Footer.astro';
 
     <section class="article__content">
       <h2>General Inquiries</h2>
-      <p><strong>Email:</strong> <a href="mailto:hello@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">hello@saasinsights.tech</a></p>
-      <p>We typically respond within 1-2 business days.</p>
+      <p><strong>Email:</strong> <a href={SITE_CONFIG.contactEmails.hello.mailto} class="underline text-brand-600 hover:text-brand-700">{SITE_CONFIG.contactEmails.hello.address}</a></p>
+      <p>For general questions about SaaSInsights.tech, legal notices, or feedback. We typically respond within 1-2 business days.</p>
 
-      <h2>Editorial Tips & Corrections</h2>
-      <p><strong>Email:</strong> <a href="mailto:editorial@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">editorial@saasinsights.tech</a></p>
+      <h2>Editorial Tips &amp; Corrections</h2>
+      <p><strong>Email:</strong> <a href={SITE_CONFIG.contactEmails.editorial.mailto} class="underline text-brand-600 hover:text-brand-700">{SITE_CONFIG.contactEmails.editorial.address}</a></p>
       <p>Found an error? Have a product update we missed? Know a tool we should review? We value accuracy and appreciate corrections.</p>
 
-      <h2>Partnerships & Business Development</h2>
-      <p><strong>Email:</strong> <a href="mailto:partnerships@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">partnerships@saasinsights.tech</a></p>
+      <h2>Reader Support &amp; Privacy</h2>
+      <p><strong>Email:</strong> <a href={SITE_CONFIG.contactEmails.support.mailto} class="underline text-brand-600 hover:text-brand-700">{SITE_CONFIG.contactEmails.support.address}</a></p>
+      <p>For technical issues, broken links, accessibility feedback, or privacy/data requests.</p>
+
+      <h2>Partnerships &amp; Business Development</h2>
+      <p><strong>Email:</strong> <a href={SITE_CONFIG.contactEmails.partnerships.mailto} class="underline text-brand-600 hover:text-brand-700">{SITE_CONFIG.contactEmails.partnerships.address}</a></p>
       <p>We're open to discussions about:</p>
       <ul class="list-disc pl-6 space-y-2">
         <li>Affiliate program inquiries</li>
@@ -42,11 +48,19 @@ import Footer from '@/components/Footer.astro';
       </ul>
       <p><em>Note: We do not accept payment for review scores, rankings, or editorial placement.</em></p>
 
-      <h2>Press Inquiries</h2>
-      <p><strong>Email:</strong> <a href="mailto:press@saasinsights.tech" class="underline text-brand-600 hover:text-brand-700">press@saasinsights.tech</a></p>
-      <p>Media kit, logos, and founder bios available on request.</p>
+      <h2>Newsletter &amp; Reader Updates</h2>
+      <p><strong>Email:</strong> <a href={SITE_CONFIG.contactEmails.newsletter.mailto} class="underline text-brand-600 hover:text-brand-700">{SITE_CONFIG.contactEmails.newsletter.address}</a></p>
+      <p>Questions about our email briefings, subscriber confirmation, or delivery status? Write to our newsletter desk directly.</p>
+
+      <h2>Official Social Profiles</h2>
+      <p>Follow our published research and updates on our verified channels:</p>
+      <SocialLinks variant="inline" showLabels={true} class="mb-6" />
+
+      <h2>Response Times</h2>
+      <p>General inquiries and editorial corrections are usually answered within 1-2 business days. Partnership and press requests may take up to a week during busy review cycles. If you're reporting a factual error in a review, include the page URL and what you believe is wrong — those reports jump the queue.</p>
 
       <h2>Before You Email</h2>
+
       <div class="callout callout-info">
         <p class="text-sm text-neutral-700 mb-0"><strong>Vendor submissions:</strong> We do not accept unsolicited product pitches. If you want your tool considered for review, ensure it's publicly available with transparent pricing.</p>
       </div>

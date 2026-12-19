@@ -47,6 +47,8 @@ const {
   toc = [],
   productName,
   readingTime,
+  pros = [],
+  cons = [],
 } = Astro.props;
 
 const siteUrl = 'https://www.saasinsights.tech';
@@ -57,24 +59,81 @@ const normalizedCanonical = rawCanonical === '/' || /\.[a-z0-9]+$/i.test(rawCano
 const canonicalUrl = new URL(normalizedCanonical, siteUrl).toString();
 const fullOgImage = new URL(ogImage || '/og-default.png', siteUrl).toString();
 
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": title,
-  "description": description,
-  "url": canonicalUrl,
-  "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
-  ...(publishedTime ? { "datePublished": publishedTime } : {}),
-  ...(modifiedTime ? { "dateModified": modifiedTime } : {}),
-  "image": fullOgImage,
-  ...(category ? { "articleSection": category.name } : {}),
-  "author": {
-    "@type": "Organization",
-    "name": author,
-    "@id": "https://www.saasinsights.tech/#organization"
-  },
-  "publisher": { "@id": "https://www.saasinsights.tech/#organization" }
-};
+const isReview = typeof score === 'number' && Boolean(productName);
+
+const articleSchema = isReview
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Review",
+      "name": title,
+      "headline": title,
+      "description": description,
+      "url": canonicalUrl,
+      "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+      ...(publishedTime ? { "datePublished": publishedTime } : {}),
+      ...(modifiedTime ? { "dateModified": modifiedTime } : {}),
+      "image": fullOgImage,
+      "itemReviewed": {
+        "@type": "SoftwareApplication",
+        "name": productName,
+        "applicationCategory": category?.name || 'BusinessApplication',
+        "operatingSystem": "Web",
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": score,
+        "bestRating": 10,
+        "worstRating": 1,
+      },
+      ...(pros.length > 0
+        ? {
+            "positiveNotes": {
+              "@type": "ItemList",
+              "itemListElement": pros.map((note, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "name": note,
+              })),
+            },
+          }
+        : {}),
+      ...(cons.length > 0
+        ? {
+            "negativeNotes": {
+              "@type": "ItemList",
+              "itemListElement": cons.map((note, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "name": note,
+              })),
+            },
+          }
+        : {}),
+      "author": {
+        "@type": "Organization",
+        "name": author,
+        "@id": "https://www.saasinsights.tech/#organization",
+      },
+      "publisher": { "@id": "https://www.saasinsights.tech/#organization" },
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": title,
+      "description": description,
+      "url": canonicalUrl,
+      "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl },
+      ...(publishedTime ? { "datePublished": publishedTime } : {}),
+      ...(modifiedTime ? { "dateModified": modifiedTime } : {}),
+      "image": fullOgImage,
+      ...(category ? { "articleSection": category.name } : {}),
+      "author": {
+        "@type": "Organization",
+        "name": author,
+        "@id": "https://www.saasinsights.tech/#organization",
+      },
+      "publisher": { "@id": "https://www.saasinsights.tech/#organization" },
+    };
 const sectionLabel = section ? section.charAt(0).toUpperCase() + section.slice(1) : 'Reviews';
 ---
 

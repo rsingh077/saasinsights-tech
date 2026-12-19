@@ -24,8 +24,8 @@ import { SITE_CONFIG } from '@/utils';
     tag="Software Categories"
     title="Browse All Software Categories"
     subtitle="Explore our software category hubs, side-by-side comparisons, and buying frameworks across CRM and Project Management."
-    ctaPrimary={{ text: 'View Comparisons', href: '/comparisons' }}
-    ctaSecondary={{ text: 'Read Methodology', href: '/methodology' }}
+    ctaPrimary={{ text: 'View Comparisons', href: '/comparisons/' }}
+    ctaSecondary={{ text: 'Read Methodology', href: '/methodology/' }}
     trustText="Independent analysis backed by transparent testing methodology"
   />
 
@@ -56,13 +56,41 @@ import { SITE_CONFIG } from '@/utils';
                   {cat.slug === 'project-management' && 'Plan, track, and collaborate on projects with tools built for modern teams.'}
                 </p>
                 <div class="flex items-center justify-between">
-                  <a href={`/categories/${cat.slug}`} class="btn-primary btn-sm no-underline">View Top Picks →</a>
-                  <a href={`/categories/${cat.slug}#comparison`} class="btn-ghost btn-sm no-underline">Compare All →</a>
+                  <a href={`/categories/${cat.slug}/`} class="btn-primary btn-sm no-underline">View Top Picks →</a>
+                  <a href={`/categories/${cat.slug}/#comparison`} class="btn-ghost btn-sm no-underline">Compare All →</a>
                 </div>
               </div>
             </div>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How Categories Work -->
+  <section class="section bg-neutral-50" aria-labelledby="how-categories-work">
+    <div class="container mx-auto max-w-3xl">
+      <header class="text-center mb-8">
+        <h2 id="how-categories-work" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">How Our Category Hubs Work</h2>
+        <p class="text-lg text-neutral-600">Each category hub is a complete research starting point, not a list of links.</p>
+      </header>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2">Top picks, scored</h3>
+          <p class="text-neutral-600">Every hub opens with our highest-scoring tools, evaluated on a weighted 10-point rubric covering usability, features, integrations, pricing and support.</p>
+        </div>
+        <div class="card p-6">
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2">Comparison matrix</h3>
+          <p class="text-neutral-600">A side-by-side table so you can scan pricing, free-plan limits and key capabilities across the whole category at once.</p>
+        </div>
+        <div class="card p-6">
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2">Deeper dives</h3>
+          <p class="text-neutral-600">Each hub links to full reviews, head-to-head comparisons and alternatives guides for the tools in that category.</p>
+        </div>
+        <div class="card p-6">
+          <h3 class="font-display text-lg font-semibold text-neutral-900 mb-2">Buyer FAQs</h3>
+          <p class="text-neutral-600">Common questions about pricing models, migration effort and team fit answered directly in each hub.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -76,7 +104,7 @@ import { SITE_CONFIG } from '@/utils';
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <a href="/comparisons/hubspot-vs-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/comparisons/hubspot-vs-salesforce/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center justify-between mb-3">
             <span class="badge badge-category">CRM</span>
             <div class="flex items-center gap-2">
@@ -92,7 +120,7 @@ import { SITE_CONFIG } from '@/utils';
           </div>
         </a>
 
-        <a href="/comparisons/notion-vs-clickup" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/comparisons/notion-vs-clickup/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center justify-between mb-3">
             <span class="badge badge-category">Project Management</span>
             <div class="flex items-center gap-2">
@@ -108,7 +136,7 @@ import { SITE_CONFIG } from '@/utils';
           </div>
         </a>
 
-        <a href="/alternatives/to-hubspot" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/alternatives/to-hubspot/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center justify-between mb-3">
             <span class="badge badge-category">CRM Alternatives</span>
             <BrandLogo name="HubSpot CRM" size="sm" />
@@ -121,7 +149,7 @@ import { SITE_CONFIG } from '@/utils';
           </div>
         </a>
 
-        <a href="/alternatives/to-salesforce" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/alternatives/to-salesforce/" class="card p-6 hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <div class="flex items-center justify-between mb-3">
             <span class="badge badge-category">CRM Alternatives</span>
             <BrandLogo name="Salesforce" size="sm" />
@@ -136,7 +164,7 @@ import { SITE_CONFIG } from '@/utils';
       </div>
 
       <div class="text-center mt-10">
-        <a href="/comparisons" class="btn-secondary btn-lg no-underline">View All Comparisons →</a>
+        <a href="/comparisons/" class="btn-secondary btn-lg no-underline">View All Comparisons →</a>
       </div>
     </div>
   </section>

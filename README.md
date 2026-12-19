@@ -143,4 +143,6 @@ MIT License - feel free to use for your own projects.
 
 - Issues: GitHub Issues
 - Email: hello@saasinsights.tech
-- Twitter: @saasinsights
+- X: [@SaaSInsights_](https://x.com/SaaSInsights_)
+- LinkedIn: [SaaSInsights](https://www.linkedin.com/company/saasinsights/)
+- GitHub: [rsingh077/saasinsights-tech](https://github.com/rsingh077/saasinsights-tech)

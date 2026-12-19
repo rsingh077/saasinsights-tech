@@ -1,7 +1,7 @@
 ---
 import { SITE_CONFIG } from '@/utils';
-import SiteLogo from './SiteLogo.astro';
 import SocialLinks from './SocialLinks.astro';
+import SiteLogo from './SiteLogo.astro';
 ---
 
 <footer class="footer" role="contentinfo">
@@ -23,7 +23,7 @@ import SocialLinks from './SocialLinks.astro';
       <h4>Categories</h4>
       <nav aria-label="Categories">
         {SITE_CONFIG.categories.map(cat => (
-          <a href={`/categories/${cat.slug}`} class="footer__link">{cat.name}</a>
+          <a href={`/categories/${cat.slug}/`} class="footer__link">{cat.name}</a>
         ))}
       </nav>
     </div>
@@ -32,12 +32,12 @@ import SocialLinks from './SocialLinks.astro';
     <div class="footer__column">
       <h4>Resources</h4>
       <nav aria-label="Resources">
-        <a href="/comparisons" class="footer__link">Tool Comparisons</a>
-        <a href="/reviews" class="footer__link">In-Depth Reviews</a>
-        <a href="/guides" class="footer__link">Buying Guides</a>
-        <a href="/alternatives" class="footer__link">Alternatives</a>
-        <a href="/methodology" class="footer__link">Our Methodology</a>
-        <a href="/editorial-policy" class="footer__link">Editorial Policy</a>
+        <a href="/comparisons/" class="footer__link">Tool Comparisons</a>
+        <a href="/reviews/" class="footer__link">In-Depth Reviews</a>
+        <a href="/guides/" class="footer__link">Buying Guides</a>
+        <a href="/alternatives/" class="footer__link">Alternatives</a>
+        <a href="/methodology/" class="footer__link">Our Methodology</a>
+        <a href="/editorial-policy/" class="footer__link">Editorial Policy</a>
       </nav>
     </div>
 
@@ -45,8 +45,13 @@ import SocialLinks from './SocialLinks.astro';
     <div class="footer__column">
       <h4>Company</h4>
       <nav aria-label="Company">
-        <a href="/about" class="footer__link">About Us</a>
-        <a href="/contact" class="footer__link">Contact</a>
+        <a href="/about/" class="footer__link">About Us</a>
+        <a href="/contact/" class="footer__link">Contact</a>
+        <a href={SITE_CONFIG.contactEmails.hello.mailto} class="footer__link">{SITE_CONFIG.contactEmails.hello.address}</a>
+        <a href={SITE_CONFIG.contactEmails.editorial.mailto} class="footer__link">{SITE_CONFIG.contactEmails.editorial.address}</a>
+        <a href={SITE_CONFIG.contactEmails.support.mailto} class="footer__link">{SITE_CONFIG.contactEmails.support.address}</a>
+        <a href={SITE_CONFIG.contactEmails.partnerships.mailto} class="footer__link">{SITE_CONFIG.contactEmails.partnerships.address}</a>
+        <a href={SITE_CONFIG.contactEmails.newsletter.mailto} class="footer__link">{SITE_CONFIG.contactEmails.newsletter.address}</a>
       </nav>
     </div>
 
@@ -54,9 +59,9 @@ import SocialLinks from './SocialLinks.astro';
     <div class="footer__column">
       <h4>Legal</h4>
       <nav aria-label="Legal">
-        <a href="/privacy" class="footer__link">Privacy Policy</a>
-        <a href="/terms" class="footer__link">Terms of Service</a>
-        <a href="/disclosure" class="footer__link">Affiliate Disclosure</a>
+        <a href="/privacy/" class="footer__link">Privacy Policy</a>
+        <a href="/terms/" class="footer__link">Terms of Service</a>
+        <a href="/disclosure/" class="footer__link">Affiliate Disclosure</a>
       </nav>
     </div>
   </div>

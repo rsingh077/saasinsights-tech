@@ -24,6 +24,7 @@ interface Props {
   cons?: string[];
   logo?: string | null;
   category?: string;
+  eager?: boolean;
 }
 
 const {
@@ -40,6 +41,7 @@ const {
   cons = [],
   logo,
   category,
+  eager = false,
 } = Astro.props;
 
 const scoreClass = rating >= 9.0 ? 'score-badge-excellent' :
@@ -70,7 +72,7 @@ const verdictLabels: Record<string, string> = {
   )}
 
   <div class="flex items-start gap-4">
-    <BrandLogo name={name} logo={logo ?? undefined} size="lg" />
+    <BrandLogo name={name} logo={logo ?? undefined} size="lg" eager={eager} />
 
     <div class="flex-1 min-w-0">
       <h3 class="tool-card__name">{name}</h3>

@@ -60,7 +60,7 @@ for (const comp of allComparisons) {
       badge: 'Comparison',
       title: comp.data.title,
       description: comp.data.description,
-      href: `/comparisons/${comp.slug}`,
+      href: `/comparisons/${comp.slug}/`,
       ctaLabel: 'Read Comparison',
     });
   }
@@ -75,7 +75,7 @@ for (const alt of allAlternatives) {
       badge: 'Alternatives',
       title: alt.data.title,
       description: alt.data.description,
-      href: `/alternatives/${alt.slug}`,
+      href: `/alternatives/${alt.slug}/`,
       ctaLabel: 'View Alternatives',
     });
   }
@@ -86,7 +86,7 @@ if (matchingCategory) {
     badge: 'Category Hub',
     title: `${matchingCategory.data.title} Software Guide`,
     description: matchingCategory.data.description,
-    href: `/categories/${matchingCategory.slug}`,
+    href: `/categories/${matchingCategory.slug}/`,
     ctaLabel: `Explore ${matchingCategory.data.title}`,
   });
 }
@@ -101,7 +101,7 @@ for (const alt of allAlternatives) {
       badge: 'Alternatives',
       title: alt.data.title,
       description: alt.data.description,
-      href: `/alternatives/${alt.slug}`,
+      href: `/alternatives/${alt.slug}/`,
       ctaLabel: 'View Alternatives',
     });
   }
@@ -113,7 +113,7 @@ for (const otherReview of allReviews) {
       badge: 'Review',
       title: otherReview.data.title,
       description: otherReview.data.description,
-      href: `/reviews/${otherReview.slug}`,
+      href: `/reviews/${otherReview.slug}/`,
       ctaLabel: 'Read Review',
     });
   }

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE_CONFIG } from '@/utils';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you requested could not be found. Search SaaSInsights or explore our software categories, reviews, and comparisons."
+  noIndex={true}
+>
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+
+  <section class="section bg-white" aria-labelledby="not-found-title">
+    <div class="container mx-auto max-w-3xl text-center">
+      <span class="badge badge-category mb-4">404 · Page Not Found</span>
+      <h1 id="not-found-title" class="text-4xl md:text-5xl font-extrabold text-neutral-900 mb-4">
+        We couldn't find that page
+      </h1>
+      <p class="text-lg text-neutral-600 mb-8">
+        The link may be outdated or moved. Use search below or jump directly to one of our research hubs.
+      </p>
+
+      <form action="/search/" method="get" class="max-w-md mx-auto flex gap-2 mb-10" role="search" aria-label="Search SaaSInsights">
+        <label for="not-found-search" class="sr-only">Search reviews and comparisons</label>
+        <input
+          id="not-found-search"
+          type="search"
+          name="q"
+          placeholder="Search HubSpot, Notion, CRM..."
+          class="flex-1 px-4 py-2.5 rounded-lg border border-neutral-300 text-neutral-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+        />
+        <button type="submit" class="btn-primary btn-sm shrink-0">Search</button>
+      </form>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-10">
+        {SITE_CONFIG.categories.map((cat) => (
+          <a
+            href={`/categories/${cat.slug}/`}
+            class="card p-5 hover:border-brand-300 hover:shadow-card transition-all no-underline block"
+          >
+            <h2 class="text-lg font-bold text-neutral-900 mb-1">{cat.name}</h2>
+            <p class="text-sm text-neutral-600 mb-0">{cat.description}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/" class="btn-primary btn-sm no-underline">Back to Home</a>
+        <a href="/reviews/" class="btn-secondary btn-sm no-underline">In-Depth Reviews</a>
+        <a href="/comparisons/" class="btn-secondary btn-sm no-underline">Tool Comparisons</a>
+        <a href="/alternatives/" class="btn-secondary btn-sm no-underline">Alternatives</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

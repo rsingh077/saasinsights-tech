@@ -24,8 +24,8 @@ import { SITE_CONFIG } from '@/utils';
     tag="Head-to-Head Analysis"
     title="Side-by-Side Tool Comparisons"
     subtitle="Can't decide between two tools? Our head-to-head comparisons break down pricing, features, pros and cons, and give you a clear verdict."
-    ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
-    ctaSecondary={{ text: 'See All Reviews', href: '/reviews' }}
+    ctaPrimary={{ text: 'Browse by Category', href: '/categories/' }}
+    ctaSecondary={{ text: 'See All Reviews', href: '/reviews/' }}
     trustText="Structured comparisons backed by transparent editorial criteria"
   />
 
@@ -51,7 +51,7 @@ import { SITE_CONFIG } from '@/utils';
             </div>
           </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-3 group-hover:text-brand-600 transition-colors">
-            <a href="/comparisons/hubspot-vs-salesforce" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
+            <a href="/comparisons/hubspot-vs-salesforce/" class="no-underline text-neutral-900 hover:text-brand-600">HubSpot vs Salesforce</a>
           </h3>
           <p class="text-neutral-600 mb-4">All-in-one growth platform vs enterprise CRM powerhouse. Compare Hub pricing, features, automation, and scalability.</p>
           <div class="flex items-center justify-between">
@@ -59,7 +59,7 @@ import { SITE_CONFIG } from '@/utils';
               <span class="score-badge score-badge-excellent text-xs">9.4</span>
               <span class="score-badge score-badge-great text-xs">8.8</span>
             </div>
-            <a href="/comparisons/hubspot-vs-salesforce" class="btn-primary btn-sm no-underline">Read Comparison →</a>
+            <a href="/comparisons/hubspot-vs-salesforce/" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
         </article>
 
@@ -76,7 +76,7 @@ import { SITE_CONFIG } from '@/utils';
             </div>
           </div>
           <h3 class="text-xl font-semibold text-neutral-900 mb-3">
-            <a href="/comparisons/notion-vs-clickup" class="no-underline text-neutral-900 hover:text-brand-600">Notion vs ClickUp</a>
+            <a href="/comparisons/notion-vs-clickup/" class="no-underline text-neutral-900 hover:text-brand-600">Notion vs ClickUp</a>
           </h3>
           <p class="text-neutral-600 mb-4">Flexibility vs feature completeness. Docs-first workspace vs all-in-one project management.</p>
           <div class="flex items-center justify-between">
@@ -84,12 +84,12 @@ import { SITE_CONFIG } from '@/utils';
               <span class="score-badge score-badge-excellent text-xs">9.1</span>
               <span class="score-badge score-badge-great text-xs">8.7</span>
             </div>
-            <a href="/comparisons/notion-vs-clickup" class="btn-primary btn-sm no-underline">Read Comparison →</a>
+            <a href="/comparisons/notion-vs-clickup/" class="btn-primary btn-sm no-underline">Read Comparison →</a>
           </div>
         </article>
 
         {SITE_CONFIG.categories.map((cat) => (
-          <a href={`/categories/${cat.slug}`} class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group no-underline">
+          <a href={`/categories/${cat.slug}/`} class="card comparison-card p-6 hover:border-brand-300 hover:shadow-card-hover transition-all duration-base group no-underline">
             <div class="flex items-center gap-3 mb-4">
               <span class="badge badge-category">{cat.name} Hub</span>
             </div>
@@ -105,6 +105,23 @@ import { SITE_CONFIG } from '@/utils';
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- What We Compare -->
+  <section class="section bg-neutral-50" aria-labelledby="what-we-compare">
+    <div class="container mx-auto max-w-3xl">
+      <header class="text-center mb-8">
+        <h2 id="what-we-compare" class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">What Every Comparison Covers</h2>
+        <p class="text-lg text-neutral-600">Consistent criteria across every matchup, so the verdicts are actually comparable.</p>
+      </header>
+      <ul class="space-y-4">
+        <li class="card p-5"><strong class="text-neutral-900">Pricing &amp; plan structure</strong> <span class="text-neutral-600">— free tiers, per-seat vs per-tier pricing, and where costs escalate as your team grows.</span></li>
+        <li class="card p-5"><strong class="text-neutral-900">Core features</strong> <span class="text-neutral-600">— the workflows each tool does natively, what needs add-ons, and the gaps that matter day to day.</span></li>
+        <li class="card p-5"><strong class="text-neutral-900">Usability &amp; setup effort</strong> <span class="text-neutral-600">— onboarding curve, admin complexity, and how long before a team is genuinely productive.</span></li>
+        <li class="card p-5"><strong class="text-neutral-900">Integrations &amp; ecosystem</strong> <span class="text-neutral-600">— native connections, marketplace depth, and API flexibility.</span></li>
+        <li class="card p-5"><strong class="text-neutral-900">Clear verdict</strong> <span class="text-neutral-600">— who each tool is for, and a recommendation for the common case rather than a fence-sitting tie.</span></li>
+      </ul>
     </div>
   </section>
 

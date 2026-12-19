@@ -23,8 +23,8 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
     tag="Hands-On Software Reviews"
     title="In-Depth SaaS Tool Reviews"
     subtitle="Structured workflow analysis, pricing tier breakdowns, and feature limits to help you choose software with confidence."
-    ctaPrimary={{ text: 'Browse by Category', href: '/categories' }}
-    ctaSecondary={{ text: 'See Comparisons', href: '/comparisons' }}
+    ctaPrimary={{ text: 'Browse by Category', href: '/categories/' }}
+    ctaSecondary={{ text: 'See Comparisons', href: '/comparisons/' }}
     trustText="Independent analysis backed by transparent evaluation criteria"
   />
 
@@ -44,7 +44,7 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
           verdict="best-overall"
           features={["Contact Management", "Email Tracking", "Pipeline Management", "Marketing Automation", "Free Plan"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Read Review', href: '/reviews/hubspot' }}
+          cta={{ text: 'Read Review', href: '/reviews/hubspot/' }}
           pros={["Free tier (up to 2 users)", "Excellent automation", "Great UX", "Strong integrations"]}
           cons={["Gets expensive at scale", "Limited customization on free"]}
           category="CRM"
@@ -57,7 +57,7 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
           verdict="best-value"
           features={["Docs & Wikis", "Project Management", "Databases", "AI Option", "Templates"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Read Review', href: '/reviews/notion' }}
+          cta={{ text: 'Read Review', href: '/reviews/notion/' }}
           pros={["Incredibly flexible", "Strong solo free tier", "Powerful databases", "Active community"]}
           cons={["Learning curve", "Mobile app slower", "No native time tracking"]}
           category="Project Management"
@@ -70,7 +70,7 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
           verdict="best-startups"
           features={["Issue Tracking", "Sprints", "Roadmaps", "Git Integration", "Keyboard-First"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: false }}
-          cta={{ text: 'Explore PM Hub', href: '/categories/project-management' }}
+          cta={{ text: 'Explore PM Hub', href: '/categories/project-management/' }}
           pros={["Exceptional UX", "Fast performance", "Great GitHub sync", "Thoughtful design"]}
           cons={["Less customizable", "No free private teams", "Limited reporting"]}
           category="Project Management"
@@ -83,7 +83,7 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
           verdict="best-enterprise"
           features={["Custom Objects", "Advanced Automation", "AppExchange", "Einstein AI", "Free Suite (2 users)"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce' }}
+          cta={{ text: 'Compare vs HubSpot', href: '/comparisons/hubspot-vs-salesforce/' }}
           pros={["Unmatched customization", "Massive ecosystem", "Free Suite (up to 2 users)", "Enterprise-grade"]}
           cons={["Steep learning curve", "Expensive", "Complex setup", "Overkill for small teams"]}
           category="CRM"
@@ -96,7 +96,7 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
           verdict="best-value"
           features={["Visual Pipeline", "Activity Reminders", "Email Integration", "Sales Reporting", "Mobile App"]}
           pricing={{ startingPrice: 14, period: 'month', freePlan: false, freeTrial: true }}
-          cta={{ text: 'Compare in CRM Hub', href: '/categories/crm' }}
+          cta={{ text: 'Compare in CRM Hub', href: '/categories/crm/' }}
           pros={["Intuitive pipeline view", "Great for sales teams", "Good mobile app", "Reasonable pricing"]}
           cons={["Limited marketing features", "Basic reporting", "No free plan"]}
           category="CRM"
@@ -109,7 +109,7 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
           verdict="best-enterprise"
           features={["Tasks & Docs", "Goals", "Time Tracking", "Whiteboards", "Automation"]}
           pricing={{ startingPrice: 0, period: 'month', freePlan: true, freeTrial: true }}
-          cta={{ text: 'Compare vs Notion', href: '/comparisons/notion-vs-clickup' }}
+          cta={{ text: 'Compare vs Notion', href: '/comparisons/notion-vs-clickup/' }}
           pros={["Feature-packed", "Highly customizable", "Great free plan", "All-in-one"]}
           cons={["Overwhelming UI", "Performance issues", "Steep learning curve", "Notification overload"]}
           category="Project Management"
@@ -127,13 +127,13 @@ import NewsletterSection from '@/components/NewsletterSection.astro';
     <div class="container mx-auto">
       <h2 id="by-category-heading" class="text-3xl md:text-4xl font-bold text-neutral-900 text-center mb-10">Reviews by Category</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <a href="/categories/crm" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/categories/crm/" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
           <h3 class="text-xl font-semibold text-neutral-900 mb-2">CRM Reviews</h3>
           <p class="text-neutral-600 mb-4">HubSpot CRM review, Salesforce comparison, and CRM category hub</p>
           <span class="text-sm font-medium text-brand-600 group-hover:underline">Read CRM Reviews →</span>
         </a>
-        <a href="/categories/project-management" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
+        <a href="/categories/project-management/" class="card p-6 text-center hover:border-brand-300 hover:shadow-card transition-all duration-base group no-underline">
           <svg class="icon-2xl text-brand-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
           <h3 class="text-xl font-semibold text-neutral-900 mb-2">Project Management</h3>
           <p class="text-neutral-600 mb-4">Notion review, ClickUp comparison, and Project Management hub</p>

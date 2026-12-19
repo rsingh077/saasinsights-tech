@@ -87,13 +87,22 @@ export interface SocialProfile {
   ariaLabel: string;
 }
 
+export interface ContactEmail {
+  id: 'hello' | 'editorial' | 'support' | 'partnerships' | 'newsletter';
+  address: string;
+  label: string;
+  description: string;
+  mailto: string;
+}
+
 export const SITE_CONFIG = {
-  name: 'SaaSInsights.tech',
+  name: 'SaaSInsights',
   description: 'Independent SaaS tool comparisons, software reviews, and buying guides.',
   url: 'https://www.saasinsights.tech',
   ogImage: '/og-default.png',
-  twitterHandle: '@saasinsights',
+  twitterHandle: '@SaaSInsights_',
   author: 'SaaSInsights Editorial Team',
+  newsletterSender: 'SaaSInsights <newsletter@saasinsights.tech>',
   socialLinks: [
     {
       id: 'x',
@@ -117,17 +126,54 @@ export const SITE_CONFIG = {
       ariaLabel: 'View SaaSInsights on GitHub',
     },
   ] as readonly SocialProfile[],
+  contactEmails: {
+    hello: {
+      id: 'hello',
+      address: 'hello@saasinsights.tech',
+      label: 'General Inquiries',
+      description: 'General questions, feedback, and site inquiries',
+      mailto: 'mailto:hello@saasinsights.tech?subject=SaaSInsights%20General%20Inquiry',
+    },
+    editorial: {
+      id: 'editorial',
+      address: 'editorial@saasinsights.tech',
+      label: 'Editorial Tips & Corrections',
+      description: 'Product updates, factual corrections, and methodology questions',
+      mailto: 'mailto:editorial@saasinsights.tech?subject=Editorial%20Tip%20or%20Correction',
+    },
+    support: {
+      id: 'support',
+      address: 'support@saasinsights.tech',
+      label: 'Reader Support',
+      description: 'Account, privacy, accessibility, and technical support',
+      mailto: 'mailto:support@saasinsights.tech?subject=SaaSInsights%20Support%20Request',
+    },
+    partnerships: {
+      id: 'partnerships',
+      address: 'partnerships@saasinsights.tech',
+      label: 'Partnerships & Business Development',
+      description: 'Affiliate programs, data licensing, and co-marketing inquiries',
+      mailto: 'mailto:partnerships@saasinsights.tech?subject=SaaSInsights%20Partnership%20Inquiry',
+    },
+    newsletter: {
+      id: 'newsletter',
+      address: 'newsletter@saasinsights.tech',
+      label: 'Newsletter & Subscriber Updates',
+      description: 'Newsletter delivery, subscription help, and editorial briefings',
+      mailto: 'mailto:newsletter@saasinsights.tech?subject=SaaSInsights%20Newsletter%20Inquiry',
+    },
+  } satisfies Record<'hello' | 'editorial' | 'support' | 'partnerships' | 'newsletter', ContactEmail>,
   categories: [
     { slug: 'crm', name: 'CRM', icon: 'users' },
     { slug: 'project-management', name: 'Project Management', icon: 'kanban' },
   ],
   navItems: [
     { href: '/', label: 'Home' },
-    { href: '/categories', label: 'Categories' },
-    { href: '/comparisons', label: 'Comparisons' },
-    { href: '/reviews', label: 'Reviews' },
-    { href: '/guides', label: 'Guides' },
-    { href: '/alternatives', label: 'Alternatives' },
+    { href: '/categories/', label: 'Categories' },
+    { href: '/comparisons/', label: 'Comparisons' },
+    { href: '/reviews/', label: 'Reviews' },
+    { href: '/guides/', label: 'Guides' },
+    { href: '/alternatives/', label: 'Alternatives' },
   ],
 } as const;
 
