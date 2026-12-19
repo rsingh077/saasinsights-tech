@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
-import type { CampaignContentBlock, CampaignDraftInput } from './campaign-types';
+import type { CampaignContentBlock, CampaignDraftInput } from './campaign-types.js';
 import {
   OFFICIAL_NEWSLETTER_SENDER_EMAIL,
   OFFICIAL_NEWSLETTER_SENDER_NAME,
-} from './email-provider';
+} from './email-provider.js';
 
 const UNSUB_PLACEHOLDER = '__SAASINSIGHTS_UNSUBSCRIBE_URL__';
 const MAX_BLOCKS = 50;

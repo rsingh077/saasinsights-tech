@@ -1,4 +1,4 @@
-import type { ApiRequest, ApiResponse } from './newsletter-types';
+import type { ApiRequest, ApiResponse } from './newsletter-types.js';
 
 export function getHeader(req: ApiRequest, name: string): string | undefined {
   const val = req.headers[name] ?? req.headers[name.toLowerCase()];

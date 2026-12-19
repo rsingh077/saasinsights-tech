@@ -10,9 +10,9 @@ import type {
   SuppressionStatus,
   WelcomeClaimResult,
   WelcomeDeliveryState,
-} from './newsletter-types';
-import { NewsletterConfigError } from './newsletter-types';
-import { assertStagingDatabaseIsolation } from './staging-guard';
+} from './newsletter-types.js';
+import { NewsletterConfigError } from './newsletter-types.js';
+import { assertStagingDatabaseIsolation } from './staging-guard.js';
 
 const WELCOME_ACCEPTED_PREFIXES = [
   'welcome_accepted:',

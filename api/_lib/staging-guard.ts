@@ -1,4 +1,4 @@
-import { NewsletterConfigError } from './newsletter-types';
+import { NewsletterConfigError } from './newsletter-types.js';
 
 export type NewsletterEnvironment = 'production' | 'staging' | 'local';
 

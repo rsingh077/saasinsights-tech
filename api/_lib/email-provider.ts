@@ -6,9 +6,9 @@ import type {
   EmailDispatchResult,
   EmailProvider,
   WelcomeLookupResult,
-} from './newsletter-types';
-import { EmailProviderError, NewsletterConfigError } from './newsletter-types';
-import { assertStagingRecipientAllowed, isStagingEnvironment } from './staging-guard';
+} from './newsletter-types.js';
+import { EmailProviderError, NewsletterConfigError } from './newsletter-types.js';
+import { assertStagingRecipientAllowed, isStagingEnvironment } from './staging-guard.js';
 
 const BREVO_SEND_TIMEOUT_MS = 10_000;
 const BREVO_LOOKUP_TIMEOUT_MS = 5_000;

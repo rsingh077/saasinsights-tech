@@ -1,19 +1,19 @@
 import crypto from 'node:crypto';
-import type { CampaignStore } from './campaign-types';
-import { reconcileCampaignFromWebhook } from './campaign-service';
+import type { CampaignStore } from './campaign-types.js';
+import { reconcileCampaignFromWebhook } from './campaign-service.js';
 import type {
   DeliveryEventType,
   EmailProvider,
   EmailProviderFailureKind,
   NewsletterStore,
   SubscriberRecord,
-} from './newsletter-types';
-import { EmailProviderError, NewsletterConfigError } from './newsletter-types';
-import { checkStagingRecipient } from './staging-guard';
+} from './newsletter-types.js';
+import { EmailProviderError, NewsletterConfigError } from './newsletter-types.js';
+import { checkStagingRecipient } from './staging-guard.js';
 import {
   OFFICIAL_NEWSLETTER_SENDER_EMAIL,
   OFFICIAL_NEWSLETTER_SENDER_NAME,
-} from './email-provider';
+} from './email-provider.js';
 
 const POLICY_VERSION = '2026-12';
 const CONFIRM_TOKEN_TTL_SECONDS = 60 * 60 * 24; // 24 hours

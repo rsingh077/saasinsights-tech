@@ -9,9 +9,9 @@ import type {
   CampaignRecord,
   CampaignStatus,
   CampaignStore,
-} from './campaign-types';
-import { NewsletterConfigError } from './newsletter-types';
-import { assertStagingDatabaseIsolation } from './staging-guard';
+} from './campaign-types.js';
+import { NewsletterConfigError } from './newsletter-types.js';
+import { assertStagingDatabaseIsolation } from './staging-guard.js';
 
 interface SupabaseCampaignRow {
   id: string;

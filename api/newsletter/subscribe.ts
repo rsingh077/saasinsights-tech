@@ -1,9 +1,9 @@
-import type { ApiRequest, ApiResponse } from '../_lib/newsletter-types';
-import { NewsletterConfigError } from '../_lib/newsletter-types';
-import { createNewsletterStore } from '../_lib/newsletter-store';
-import { createEmailProvider } from '../_lib/email-provider';
-import { handleSubscribe } from '../_lib/newsletter-service';
-import { getHeader, readRawBody, sendJson, sendStatusHtml } from '../_lib/http-helpers';
+import type { ApiRequest, ApiResponse } from '../_lib/newsletter-types.js';
+import { NewsletterConfigError } from '../_lib/newsletter-types.js';
+import { createNewsletterStore } from '../_lib/newsletter-store.js';
+import { createEmailProvider } from '../_lib/email-provider.js';
+import { handleSubscribe } from '../_lib/newsletter-service.js';
+import { getHeader, readRawBody, sendJson, sendStatusHtml } from '../_lib/http-helpers.js';
 
 function isJsonRequest(req: ApiRequest): boolean {
   const accept = getHeader(req, 'accept') || '';

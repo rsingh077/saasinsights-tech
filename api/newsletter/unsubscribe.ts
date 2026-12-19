@@ -1,14 +1,14 @@
-import type { ApiRequest, ApiResponse } from '../_lib/newsletter-types';
-import { NewsletterConfigError } from '../_lib/newsletter-types';
-import { createNewsletterStore } from '../_lib/newsletter-store';
-import { handleUnsubscribe } from '../_lib/newsletter-service';
+import type { ApiRequest, ApiResponse } from '../_lib/newsletter-types.js';
+import { NewsletterConfigError } from '../_lib/newsletter-types.js';
+import { createNewsletterStore } from '../_lib/newsletter-store.js';
+import { handleUnsubscribe } from '../_lib/newsletter-service.js';
 import {
   extractQueryParam,
   readRawBody,
   sendJson,
   sendStatusHtml,
   wantsJson,
-} from '../_lib/http-helpers';
+} from '../_lib/http-helpers.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   if (req.method !== 'GET' && req.method !== 'POST') {

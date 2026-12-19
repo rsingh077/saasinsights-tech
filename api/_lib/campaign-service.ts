@@ -7,30 +7,30 @@ import type {
   CampaignRecipientStatus,
   CampaignRecord,
   CampaignStore,
-} from './campaign-types';
+} from './campaign-types.js';
 import {
   CampaignValidationError,
   computeCampaignContentSha256,
   injectUnsubscribeUrl,
   renderCampaignTemplates,
   validateCampaignDraftInput,
-} from './campaign-template';
+} from './campaign-template.js';
 import {
   OFFICIAL_NEWSLETTER_SENDER_EMAIL,
   OFFICIAL_NEWSLETTER_SENDER_NAME,
-} from './email-provider';
+} from './email-provider.js';
 import {
   deriveUnsubscribeToken,
   normalizeAndValidateEmail,
   sha256,
-} from './newsletter-service';
-import type { EmailProvider, NewsletterStore } from './newsletter-types';
-import { EmailProviderError, NewsletterConfigError } from './newsletter-types';
+} from './newsletter-service.js';
+import type { EmailProvider, NewsletterStore } from './newsletter-types.js';
+import { EmailProviderError, NewsletterConfigError } from './newsletter-types.js';
 import {
   assertStagingRecipientAllowed,
   checkStagingRecipient,
   loadStagingAllowlist,
-} from './staging-guard';
+} from './staging-guard.js';
 
 const SITE_ORIGIN = 'https://www.saasinsights.tech';
 const DEFAULT_STALE_CLAIM_SECONDS = 300;
