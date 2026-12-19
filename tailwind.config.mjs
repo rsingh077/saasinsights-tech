@@ -16,6 +16,10 @@ export default {
           800: '#1e40af',
           900: '#1e3a8a',
           950: '#172554',
+          violet: '#7c3aed',
+          royal: '#2563eb',
+          cyan: '#06b6d4',
+          navy: '#0b0f1a',
         },
         accent: {
           500: '#dc2626',

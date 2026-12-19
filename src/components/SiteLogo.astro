@@ -1,0 +1,55 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  size?: 'sm' | 'md' | 'lg';
+  showWordmark?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'light',
+  size = 'md',
+  showWordmark = true,
+  class: className = '',
+} = Astro.props;
+
+const sizeMap: Record<
+  NonNullable<Props['size']>,
+  { px: number; imgClass: string; textClass: string; gapClass: string }
+> = {
+  sm: { px: 28, imgClass: 'w-7 h-7 rounded-[7px]', textClass: 'text-lg sm:text-xl', gapClass: 'gap-2' },
+  md: { px: 32, imgClass: 'w-8 h-8 rounded-[8px]', textClass: 'text-2xl', gapClass: 'gap-2.5' },
+  lg: { px: 40, imgClass: 'w-10 h-10 rounded-[10px]', textClass: 'text-3xl', gapClass: 'gap-3' },
+};
+
+const dims = sizeMap[size];
+const textColor = variant === 'dark' ? 'text-white' : 'text-brand-navy';
+const iconBorder =
+  variant === 'dark'
+    ? 'ring-1 ring-white/15'
+    : 'ring-1 ring-brand-navy/10 shadow-subtle';
+---
+
+<span class:list={['inline-flex items-center min-w-0', dims.gapClass, className]}>
+  <img
+    src="/brand-icon-96.png"
+    alt={showWordmark ? '' : 'SaaSInsights logo'}
+    width={dims.px}
+    height={dims.px}
+    class:list={['shrink-0 block object-cover', dims.imgClass, iconBorder]}
+    loading="eager"
+    decoding="async"
+    aria-hidden={showWordmark ? 'true' : undefined}
+  />
+  {showWordmark && (
+    <span
+      class:list={[
+        'font-display font-bold tracking-tight whitespace-nowrap leading-none',
+        dims.textClass,
+        textColor,
+      ]}
+    >
+      SaaSInsights
+    </span>
+  )}
+</span>

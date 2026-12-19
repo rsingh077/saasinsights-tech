@@ -4,6 +4,11 @@
 
 @layer base {
   :root {
+    --brand-violet: #7c3aed;
+    --brand-royal: #2563eb;
+    --brand-cyan: #06b6d4;
+    --brand-navy: #0b0f1a;
+    --brand-gradient: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-royal) 50%, var(--brand-cyan) 100%);
     --color-bg-primary: #ffffff;
     --color-bg-secondary: #fafafa;
     --color-bg-tertiary: #f5f5f5;
@@ -784,10 +789,10 @@
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-brand-600 to-brand-800 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-violet via-brand-royal to-brand-cyan bg-clip-text text-transparent;
   }
 
   .gradient-border {
-    @apply relative before:absolute before:inset-0 before:rounded-card before:bg-gradient-to-r before:from-brand-500 before:to-brand-700 before:-z-10;
+    @apply relative before:absolute before:inset-0 before:rounded-card before:bg-gradient-to-r before:from-brand-violet before:via-brand-royal before:to-brand-cyan before:-z-10;
   }
 }
