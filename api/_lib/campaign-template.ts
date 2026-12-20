@@ -4,8 +4,13 @@ import {
   OFFICIAL_NEWSLETTER_SENDER_EMAIL,
   OFFICIAL_NEWSLETTER_SENDER_NAME,
 } from './email-provider.js';
+import {
+  EMAIL_UNSUB_PLACEHOLDER,
+  renderPrimaryButton,
+} from './email-templates/shared-layout.js';
+import { renderEditorialNewsletterEmail } from './email-templates/newsletter.js';
 
-const UNSUB_PLACEHOLDER = '__SAASINSIGHTS_UNSUBSCRIBE_URL__';
+const UNSUB_PLACEHOLDER = EMAIL_UNSUB_PLACEHOLDER;
 const MAX_BLOCKS = 50;
 const MAX_LIST_ITEMS = 20;
 const DEFAULT_BATCH_SIZE = 10;
@@ -194,25 +199,25 @@ export function renderCampaignTemplates(params: {
     switch (block.type) {
       case 'heading':
         htmlBlocks.push(
-          `<h2 style="font-size:20px;line-height:1.35;font-weight:700;color:#ffffff;margin:24px 0 10px;">${escapeHtml(block.text)}</h2>`
+          `<h2 style="margin: 24px 0 10px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; line-height: 1.35; font-weight: 700; color: #0F172A;">${escapeHtml(block.text)}</h2>`
         );
         textBlocks.push(`## ${block.text}`, '');
         break;
       case 'paragraph':
         htmlBlocks.push(
-          `<p style="font-size:15px;line-height:1.65;color:#cbd5e1;margin:0 0 16px;">${renderParagraphLines(block.text)}</p>`
+          `<p style="margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; color: #334155;">${renderParagraphLines(block.text)}</p>`
         );
         textBlocks.push(block.text, '');
         break;
       case 'bullet_list': {
         const titleHtml = block.title
-          ? `<p style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a78bfa;margin:0 0 10px;">${escapeHtml(block.title)}</p>`
+          ? `<p style="margin: 0 0 10px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7C3AED;">${escapeHtml(block.title)}</p>`
           : '';
         const itemsHtml = block.items
-          .map((item) => `<li style="margin:0 0 6px;">${escapeHtml(item)}</li>`)
+          .map((item) => `<li style="margin: 0 0 6px 0;">${escapeHtml(item)}</li>`)
           .join('');
         htmlBlocks.push(
-          `<div style="background:#0B0F1A;border:1px solid #1f2937;border-radius:10px;padding:18px 20px;margin:0 0 20px;">${titleHtml}<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#cbd5e1;">${itemsHtml}</ul></div>`
+          `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 20px 0; background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px;"><tr><td style="padding: 18px 20px;">${titleHtml}<ul style="margin: 0; padding-left: 18px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.65; color: #334155;">${itemsHtml}</ul></td></tr></table>`
         );
         if (block.title) textBlocks.push(block.title.toUpperCase());
         for (const item of block.items) textBlocks.push(`- ${item}`);
@@ -221,72 +226,37 @@ export function renderCampaignTemplates(params: {
       }
       case 'callout': {
         const titleHtml = block.title
-          ? `<p style="font-size:13px;font-weight:700;color:#06B6D4;margin:0 0 6px;">${escapeHtml(block.title)}</p>`
+          ? `<p style="margin: 0 0 6px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; color: #2563EB;">${escapeHtml(block.title)}</p>`
           : '';
         htmlBlocks.push(
-          `<div style="border-left:3px solid #7C3AED;background:#0B0F1A;border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 20px;">${titleHtml}<p style="font-size:14px;line-height:1.6;color:#e2e8f0;margin:0;">${renderParagraphLines(block.text)}</p></div>`
+          `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 20px 0; background-color: #F8FAFC; border-left: 4px solid #2563EB; border-radius: 0 8px 8px 0;"><tr><td style="padding: 14px 18px;">${titleHtml}<p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6; color: #334155;">${renderParagraphLines(block.text)}</p></td></tr></table>`
         );
         if (block.title) textBlocks.push(`[${block.title}]`);
         textBlocks.push(block.text, '');
         break;
       }
       case 'button':
-        htmlBlocks.push(
-          `<p style="margin:22px 0;"><a href="${escapeHtml(block.url)}" style="display:inline-block;background:linear-gradient(90deg,#7C3AED 0%,#2563EB 100%);color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 24px;border-radius:8px;">${escapeHtml(block.label)}</a></p>`
-        );
+        htmlBlocks.push(renderPrimaryButton(block.label, block.url));
         textBlocks.push(`${block.label}: ${block.url}`, '');
         break;
       case 'divider':
-        htmlBlocks.push(`<hr style="border:none;border-top:1px solid #1f2937;margin:24px 0;" />`);
+        htmlBlocks.push(
+          `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 24px 0;"><tr><td height="1" bgcolor="#E2E8F0" style="background-color: #E2E8F0; font-size: 0; line-height: 0;">&nbsp;</td></tr></table>`
+        );
         textBlocks.push('---', '');
         break;
     }
   }
 
-  const preheaderHtml = params.preheader
-    ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">${escapeHtml(params.preheader)}</div>`
-    : '';
-
-  const htmlBody = `<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${escapeHtml(params.subject)}</title>
-  </head>
-  <body style="margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0B0F1A;color:#e2e8f0;padding:32px 16px;">
-    ${preheaderHtml}
-    <div style="max-width:600px;margin:0 auto;background:#111827;border:1px solid #1f2937;border-radius:14px;overflow:hidden;">
-      <div style="height:4px;background:linear-gradient(90deg,#7C3AED 0%,#2563EB 50%,#06B6D4 100%);"></div>
-      <div style="padding:32px;">
-        <p style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#06B6D4;margin:0 0 8px;">SaaSInsights</p>
-        <h1 style="font-size:26px;line-height:1.25;font-weight:700;color:#ffffff;margin:0 0 20px;">${escapeHtml(params.subject)}</h1>
-        ${htmlBlocks.join('\n        ')}
-        <hr style="border:none;border-top:1px solid #1f2937;margin:28px 0 18px;" />
-        <p style="font-size:12px;line-height:1.6;color:#94a3b8;margin:0 0 6px;">INDEPENDENT SAAS RESEARCH, REVIEWS &amp; COMPARISONS</p>
-        <p style="font-size:12px;line-height:1.6;color:#94a3b8;margin:0;">
-          You received this email because you subscribed to ${escapeHtml(OFFICIAL_NEWSLETTER_SENDER_NAME)}.
-          <a href="${UNSUB_PLACEHOLDER}" style="color:#06B6D4;text-decoration:underline;">Unsubscribe with one click</a>
-          or review our <a href="https://www.saasinsights.tech/privacy/" style="color:#94a3b8;text-decoration:underline;">Privacy Policy</a>.
-        </p>
-      </div>
-    </div>
-  </body>
-</html>`;
-
-  const textBody = [
-    params.subject,
-    ...(params.preheader ? [params.preheader] : []),
-    '',
-    ...textBlocks,
-    '---',
-    `Sender: ${OFFICIAL_NEWSLETTER_SENDER_NAME} (${OFFICIAL_NEWSLETTER_SENDER_EMAIL})`,
-    'INDEPENDENT SAAS RESEARCH, REVIEWS & COMPARISONS',
-    `Unsubscribe with one click: ${UNSUB_PLACEHOLDER}`,
-    'Privacy Policy: https://www.saasinsights.tech/privacy/',
-  ].join('\n');
-
-  return { htmlBody, textBody };
+  return renderEditorialNewsletterEmail({
+    subject: params.subject,
+    preheader: params.preheader,
+    bodyHtml: htmlBlocks.join('\n'),
+    bodyText: textBlocks.join('\n'),
+    unsubscribeUrl: UNSUB_PLACEHOLDER,
+    senderName: OFFICIAL_NEWSLETTER_SENDER_NAME,
+    senderEmail: OFFICIAL_NEWSLETTER_SENDER_EMAIL,
+  });
 }
 
 export function injectUnsubscribeUrl(

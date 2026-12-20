@@ -14,6 +14,8 @@ import {
   OFFICIAL_NEWSLETTER_SENDER_EMAIL,
   OFFICIAL_NEWSLETTER_SENDER_NAME,
 } from './email-provider.js';
+import { buildConfirmationEmail } from './email-templates/confirmation.js';
+import { buildWelcomeEmail } from './email-templates/welcome.js';
 
 const POLICY_VERSION = '2026-12';
 const CONFIRM_TOKEN_TTL_SECONDS = 60 * 60 * 24; // 24 hours
@@ -191,124 +193,6 @@ function resolveSiteOrigin(inputOrigin?: string): string {
     // Fall back to canonical www origin
   }
   return 'https://www.saasinsights.tech';
-}
-
-function buildWelcomeEmail(params: {
-  unsubscribeUrl?: string;
-}): { subject: string; html: string; text: string } {
-  const { unsubscribeUrl } = params;
-  const subject = 'Welcome to SaaSInsights!';
-  const text = [
-    'Welcome to SaaSInsights!',
-    '',
-    'Thank you for subscribing! Your subscription is now active.',
-    '',
-    'What to expect from SaaSInsights:',
-    '- Independent SaaS reviews backed by transparent scoring methodology',
-    '- Side-by-side software comparisons with pricing and trade-off breakdowns',
-    '- Practical alternatives and buying guides across CRM and Project Management',
-    '',
-    'Read our latest research: https://www.saasinsights.tech/',
-    '',
-    ...(unsubscribeUrl
-      ? ['Unsubscribe anytime with one click:', unsubscribeUrl, '']
-      : ['To unsubscribe anytime, reply to newsletter@saasinsights.tech.', '']),
-    `Sender: ${OFFICIAL_NEWSLETTER_SENDER_NAME} (${OFFICIAL_NEWSLETTER_SENDER_EMAIL})`,
-    'Tagline: INDEPENDENT SAAS RESEARCH, REVIEWS & COMPARISONS',
-    'Privacy Policy: https://www.saasinsights.tech/privacy/',
-  ].join('\n');
-
-  const unsubFooter = unsubscribeUrl
-    ? `You can <a href="${unsubscribeUrl}" style="color: #06B6D4; text-decoration: underline;">unsubscribe anytime with one click</a> or review our <a href="https://www.saasinsights.tech/privacy/" style="color: #94a3b8; text-decoration: underline;">Privacy Policy</a>.`
-    : `Reply to <a href="mailto:${OFFICIAL_NEWSLETTER_SENDER_EMAIL}" style="color: #06B6D4; text-decoration: underline;">${OFFICIAL_NEWSLETTER_SENDER_EMAIL}</a> to unsubscribe anytime, or review our <a href="https://www.saasinsights.tech/privacy/" style="color: #94a3b8; text-decoration: underline;">Privacy Policy</a>.`;
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-  <body style="margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0B0F1A; color: #e2e8f0; padding: 32px 16px;">
-    <div style="max-width: 580px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 14px; overflow: hidden;">
-      <div style="height: 4px; background: linear-gradient(90deg, #7C3AED 0%, #2563EB 50%, #06B6D4 100%);"></div>
-      <div style="padding: 32px;">
-        <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #06B6D4; margin: 0 0 8px;">SaaSInsights</p>
-        <h1 style="font-size: 26px; line-height: 1.25; font-weight: 700; color: #ffffff; margin: 0 0 16px;">Welcome to SaaSInsights!</h1>
-        <p style="font-size: 15px; line-height: 1.6; color: #cbd5e1; margin: 0 0 16px;">
-          Thank you for subscribing! Your subscription is now active and future research briefings will be sent from <strong style="color: #ffffff;">${OFFICIAL_NEWSLETTER_SENDER_EMAIL}</strong>.
-        </p>
-        <div style="background: #0B0F1A; border: 1px solid #1f2937; border-radius: 10px; padding: 18px 20px; margin: 0 0 24px;">
-          <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; margin: 0 0 10px;">What You&rsquo;ll Receive</p>
-          <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #cbd5e1;">
-            <li>Independent SaaS reviews with clear pros, cons, and pricing tiers</li>
-            <li>Side-by-side comparisons designed for real buying decisions</li>
-            <li>Practical software alternatives and category buying guides</li>
-          </ul>
-        </div>
-        <p style="margin: 0 0 28px;">
-          <a href="https://www.saasinsights.tech/" style="display: inline-block; background: linear-gradient(90deg, #7C3AED 0%, #2563EB 100%); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 8px;">Explore Latest Research</a>
-        </p>
-        <hr style="border: none; border-top: 1px solid #1f2937; margin: 0 0 18px;" />
-        <p style="font-size: 12px; line-height: 1.6; color: #94a3b8; margin: 0 0 6px;">
-          INDEPENDENT SAAS RESEARCH, REVIEWS &amp; COMPARISONS
-        </p>
-        <p style="font-size: 12px; line-height: 1.6; color: #94a3b8; margin: 0;">
-          ${unsubFooter}
-        </p>
-      </div>
-    </div>
-  </body>
-</html>`;
-
-  return { subject, html, text };
-}
-
-function buildResubscribeConfirmationEmail(params: {
-  confirmUrl: string;
-  unsubscribeUrl?: string;
-}): { subject: string; html: string; text: string } {
-  const { confirmUrl, unsubscribeUrl } = params;
-  const subject = 'Confirm re-subscribing to SaaSInsights';
-  const text = [
-    'Confirm re-subscribing to SaaSInsights',
-    '',
-    'We received a request to re-activate your SaaSInsights newsletter subscription.',
-    'Because this address was previously unsubscribed, we will not re-activate it without your confirmation.',
-    '',
-    'Confirm re-subscription (expires in 24 hours):',
-    confirmUrl,
-    '',
-    'If you did not request this, you can safely ignore this email and remain unsubscribed.',
-    ...(unsubscribeUrl ? ['', 'Unsubscribe link:', unsubscribeUrl] : []),
-    '',
-    `Sender: ${OFFICIAL_NEWSLETTER_SENDER_NAME} (${OFFICIAL_NEWSLETTER_SENDER_EMAIL})`,
-    'Privacy Policy: https://www.saasinsights.tech/privacy/',
-  ].join('\n');
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-  <body style="margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0B0F1A; color: #e2e8f0; padding: 32px 16px;">
-    <div style="max-width: 580px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 14px; overflow: hidden;">
-      <div style="height: 4px; background: linear-gradient(90deg, #7C3AED 0%, #2563EB 50%, #06B6D4 100%);"></div>
-      <div style="padding: 32px;">
-        <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #06B6D4; margin: 0 0 8px;">SaaSInsights</p>
-        <h1 style="font-size: 24px; line-height: 1.3; font-weight: 700; color: #ffffff; margin: 0 0 16px;">Confirm re-subscribing to SaaSInsights</h1>
-        <p style="font-size: 15px; line-height: 1.6; color: #cbd5e1; margin: 0 0 20px;">
-          We received a request to re-activate your newsletter subscription from <strong style="color: #ffffff;">${OFFICIAL_NEWSLETTER_SENDER_EMAIL}</strong>. Because this email address was previously unsubscribed, you remain unsubscribed unless you click below.
-        </p>
-        <p style="margin: 0 0 24px;">
-          <a href="${confirmUrl}" style="display: inline-block; background: linear-gradient(90deg, #7C3AED 0%, #2563EB 100%); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 8px;">Confirm Re-subscription</a>
-        </p>
-        <p style="font-size: 13px; line-height: 1.5; color: #94a3b8; margin: 0 0 16px;">
-          This link expires in 24 hours. If the button does not work, copy and paste:<br />
-          <a href="${confirmUrl}" style="color: #06B6D4; word-break: break-all;">${confirmUrl}</a>
-        </p>
-        <hr style="border: none; border-top: 1px solid #1f2937; margin: 0 0 16px;" />
-        <p style="font-size: 12px; line-height: 1.6; color: #94a3b8; margin: 0;">
-          If you did not request this, no action is needed — you will stay unsubscribed. Review our <a href="https://www.saasinsights.tech/privacy/" style="color: #94a3b8; text-decoration: underline;">Privacy Policy</a>.
-        </p>
-      </div>
-    </div>
-  </body>
-</html>`;
-
-  return { subject, html, text };
 }
 
 function timingSafeStringEqual(a: string, b: string): boolean {
@@ -512,9 +396,11 @@ export async function handleSubscribe(
     };
     await deps.store.saveSubscriber(existing);
 
-    const resubContent = buildResubscribeConfirmationEmail({
+    const resubContent = buildConfirmationEmail({
       confirmUrl,
       unsubscribeUrl: matchingUnsubUrl,
+      senderName: OFFICIAL_NEWSLETTER_SENDER_NAME,
+      senderEmail: OFFICIAL_NEWSLETTER_SENDER_EMAIL,
     });
     const resubHeaders: Record<string, string> = matchingUnsubUrl
       ? {
@@ -819,7 +705,11 @@ export async function handleSubscribe(
 
   const record = claim.record;
   const welcomeTag = buildWelcomeTag(record.id);
-  const emailContent = buildWelcomeEmail({ unsubscribeUrl });
+  const emailContent = buildWelcomeEmail({
+    unsubscribeUrl,
+    senderName: OFFICIAL_NEWSLETTER_SENDER_NAME,
+    senderEmail: OFFICIAL_NEWSLETTER_SENDER_EMAIL,
+  });
   const headers: Record<string, string> = unsubscribeUrl
     ? {
         'List-Unsubscribe': `<${unsubscribeUrl}>`,
