@@ -143,4 +143,4 @@ MIT License - feel free to use for your own projects.
 
 - Issues: GitHub Issues
 - Email: hello@saasinsights.tech
-- Twitter: @saasinsights
+- Twitter: @saasinsights_
