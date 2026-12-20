@@ -4,22 +4,41 @@ interface Props {
 }
 
 const { items } = Astro.props;
+
+const siteUrl = 'https://www.saasinsights.tech';
+const normalizeHref = (href: string) => {
+  if (/^https?:\/\//i.test(href) || href === '/' || /\.[a-z0-9]+$/i.test(href) || href.endsWith('/')) {
+    return href;
+  }
+  return `${href}/`;
+};
+
+const currentUrl = new URL(normalizeHref(Astro.url.pathname), siteUrl).toString();
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": items.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": item.label,
+    "item": item.href ? new URL(normalizeHref(item.href), siteUrl).toString() : currentUrl,
+  })),
+};
 ---
 
-<nav class="breadcrumb" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
-  <ol class="flex items-center gap-2" role="list">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-2 list-none pl-0 mb-0" role="list">
     {items.map((item, index) => (
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <li class="inline-flex items-center gap-2">
         {item.href ? (
-          <a href={item.href} itemprop="item" class="hover:text-brand-600 no-underline">
-            <span itemprop="name">{item.label}</span>
-            <meta itemprop="position" content={index + 1} />
+          <a href={normalizeHref(item.href)} class="hover:text-brand-600 no-underline">
+            <span>{item.label}</span>
           </a>
         ) : (
-          <span itemprop="name" class="breadcrumb__current">{item.label}</span>
+          <span class="breadcrumb__current" aria-current="page">{item.label}</span>
         )}
         {index < items.length - 1 && (
-          <svg class="breadcrumb__separator icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="breadcrumb__separator icon-sm flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
         )}
@@ -27,3 +46,4 @@ const { items } = Astro.props;
     ))}
   </ol>
 </nav>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

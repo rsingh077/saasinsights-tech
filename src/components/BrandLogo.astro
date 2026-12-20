@@ -1,0 +1,63 @@
+---
+import { getBrandInfo } from '@/utils/brands';
+
+interface Props {
+  name: string;
+  logo?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+}
+
+const {
+  name,
+  logo,
+  size = 'md',
+  class: className = '',
+} = Astro.props;
+
+const brand = getBrandInfo(name);
+const resolvedLogo = logo || brand?.logo || null;
+
+const sizeMap: Record<NonNullable<Props['size']>, { box: string; text: string; px: number }> = {
+  sm: { box: 'w-8 h-8 rounded-md p-1', text: 'text-xs', px: 32 },
+  md: { box: 'w-11 h-11 rounded-lg p-1.5', text: 'text-sm', px: 44 },
+  lg: { box: 'w-12 h-12 rounded-lg p-2', text: 'text-base', px: 48 },
+  xl: { box: 'w-14 h-14 rounded-xl p-2', text: 'text-lg', px: 56 },
+};
+
+const dims = sizeMap[size];
+
+const initials = name
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+<div
+  class:list={[
+    'flex-shrink-0 inline-flex items-center justify-center bg-white border border-neutral-200 overflow-hidden',
+    dims.box,
+    className,
+  ]}
+>
+  {resolvedLogo ? (
+    <img
+      src={resolvedLogo}
+      alt={`${name} logo`}
+      width={dims.px}
+      height={dims.px}
+      class="w-full h-full object-contain"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <span
+      class:list={['font-display font-bold text-neutral-700 select-none tracking-tight', dims.text]}
+      aria-label={`${name} monogram`}
+    >
+      {initials}
+    </span>
+  )}
+</div>

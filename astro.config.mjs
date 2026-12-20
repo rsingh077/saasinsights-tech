@@ -4,11 +4,13 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://saasinsights.tech',
+  site: 'https://www.saasinsights.tech',
   integrations: [
     tailwind(),
     mdx(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.endsWith('/search/'),
+    }),
   ],
   markdown: {
     shikiConfig: {

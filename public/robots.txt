@@ -1,10 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saasinsights.tech/sitemap-index.xml
-
-# Crawl-delay for polite crawling
-Crawl-delay: 10
+Sitemap: https://www.saasinsights.tech/sitemap-index.xml
 
 # Disallow admin and private areas
 Disallow: /admin/

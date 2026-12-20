@@ -1,9 +1,11 @@
 ---
+import BrandLogo from './BrandLogo.astro';
+
 interface Props {
   headers: string[];
   rows: Array<{
     name: string;
-    logo?: string;
+    logo?: string | null;
     affiliate?: boolean;
     cta?: { text: string; href: string };
     winner?: boolean;
@@ -11,20 +13,41 @@ interface Props {
   }>;
   stickyHeader?: boolean;
   sortable?: boolean;
+  firstColumnLabel?: string | false;
+  showBrandLogo?: boolean;
 }
 
-const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
+const {
+  headers,
+  rows,
+  stickyHeader = true,
+  sortable = false,
+  firstColumnLabel = 'Tool',
+  showBrandLogo = true,
+} = Astro.props;
+
+const hasPrependedFirstColumn = firstColumnLabel !== false;
+const expectedCellsPerRow = hasPrependedFirstColumn
+  ? headers.length
+  : Math.max(0, headers.length - 1);
+
+const normalizedRows = rows.map((row) => ({
+  ...row,
+  cells: Array.from({ length: expectedCellsPerRow }, (_, idx) => row.cells[idx] ?? '—'),
+}));
 ---
 
 <div class="overflow-x-auto -mx-4 md:mx-0 px-4 md:px-0">
   <table class="comparison-table" role="table">
     <thead>
       <tr>
-        <th scope="col" class="w-48">Tool</th>
-        {headers.map((header, i) => (
-          <th scope="col" class={sortable && i > 0 ? 'cursor-pointer' : ''}>
+        {hasPrependedFirstColumn && (
+          <th scope="col" class="w-48">{firstColumnLabel}</th>
+        )}
+        {headers.map((header) => (
+          <th scope="col" class={sortable ? 'cursor-pointer' : ''}>
             {header}
-            {sortable && i > 0 && (
+            {sortable && (
               <svg class="icon-sm inline-block ml-1 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
               </svg>
@@ -34,23 +57,21 @@ const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
       </tr>
     </thead>
     <tbody>
-      {rows.map((row, rowIndex) => (
-        <tr class={row.winner ? 'comparison-card--winner' : ''}>
-          <td class="font-medium text-neutral-900 whitespace-nowrap">
-            <div class="flex items-center gap-3">
-              {row.logo && (
-                <div class="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center overflow-hidden flex-shrink-0">
-                  <img src={row.logo} alt="" class="w-full h-full object-contain p-1" loading="lazy" />
-                </div>
+      {normalizedRows.map((row) => (
+        <tr class={row.winner ? 'comparison-table__row--winner' : ''}>
+          <td class="font-medium text-neutral-900">
+            <div class={showBrandLogo ? 'flex flex-wrap items-center gap-2 min-w-[11rem]' : 'flex flex-wrap items-center gap-2'}>
+              {showBrandLogo && (
+                <BrandLogo name={row.name} logo={row.logo ?? undefined} size="sm" />
               )}
-              <span>{row.name}</span>
+              <span class="font-semibold">{row.name}</span>
               {row.winner && (
-                <span class="badge badge-verdict text-xs">Our Pick</span>
+                <span class="badge badge-verdict text-xs whitespace-nowrap">Our Pick</span>
               )}
             </div>
           </td>
-          {row.cells.map((cell, cellIndex) => (
-            <td class={cell.highlight ? 'highlight' : ''}>
+          {row.cells.map((cell) => (
+            <td class={typeof cell !== 'string' && cell.highlight ? 'highlight' : ''}>
               {typeof cell === 'string' ? (
                 cell
               ) : (
@@ -74,18 +95,21 @@ const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
 
 <script is:inline>
   // Simple client-side sorting for comparison tables
-  document.querySelectorAll('.comparison-table th[cursor-pointer]').forEach((th, index) => {
+  document.querySelectorAll('.comparison-table th.cursor-pointer').forEach((th) => {
     th.addEventListener('click', () => {
       const table = th.closest('table');
-      const tbody = table.querySelector('tbody');
+      const tbody = table?.querySelector('tbody');
+      if (!table || !tbody) return;
+      const colIndex = th.parentElement ? Array.from(th.parentElement.children).indexOf(th) : -1;
+      if (colIndex < 0) return;
       const rows = Array.from(tbody.querySelectorAll('tr'));
       const isAsc = th.dataset.sort === 'asc';
 
       rows.sort((a, b) => {
-        const aCell = a.cells[index + 1];
-        const bCell = b.cells[index + 1];
-        const aText = aCell.textContent.trim();
-        const bText = bCell.textContent.trim();
+        const aCell = a.cells[colIndex];
+        const bCell = b.cells[colIndex];
+        const aText = aCell ? aCell.textContent.trim() : '';
+        const bText = bCell ? bCell.textContent.trim() : '';
 
         // Try numeric comparison
         const aNum = parseFloat(aText.replace(/[^0-9.-]/g, ''));
@@ -102,7 +126,7 @@ const { headers, rows, stickyHeader = true, sortable = false } = Astro.props;
       th.dataset.sort = isAsc ? 'desc' : 'asc';
 
       // Update sort indicators
-      table.querySelectorAll('th[cursor-pointer]').forEach(h => {
+      table.querySelectorAll('th.cursor-pointer').forEach(h => {
         h.classList.remove('sort-asc', 'sort-desc');
       });
       th.classList.add(isAsc ? 'sort-desc' : 'sort-asc');

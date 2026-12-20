@@ -79,16 +79,47 @@ export function classNames(...classes: (string | boolean | undefined | null)[]):
   return classes.filter(Boolean).join(' ');
 }
 
+export interface SocialProfile {
+  id: 'x' | 'linkedin' | 'github';
+  name: string;
+  handle: string;
+  url: string;
+  ariaLabel: string;
+}
+
 export const SITE_CONFIG = {
   name: 'SaaSInsights.tech',
-  description: 'Expert SaaS tool comparisons, reviews, and buying guides. We test software so you don\'t have to.',
-  url: 'https://saasinsights.tech',
-  ogImage: '/og-default.svg',
+  description: 'Independent SaaS tool comparisons, software reviews, and buying guides.',
+  url: 'https://www.saasinsights.tech',
+  ogImage: '/og-default.png',
   twitterHandle: '@saasinsights',
-  author: 'SaaSInsights Team',
+  author: 'SaaSInsights Editorial Team',
+  socialLinks: [
+    {
+      id: 'x',
+      name: 'X',
+      handle: '@SaaSInsights_',
+      url: 'https://x.com/SaaSInsights_',
+      ariaLabel: 'Follow SaaSInsights on X',
+    },
+    {
+      id: 'linkedin',
+      name: 'LinkedIn',
+      handle: 'SaaSInsights',
+      url: 'https://www.linkedin.com/company/saasinsights/',
+      ariaLabel: 'Follow SaaSInsights on LinkedIn',
+    },
+    {
+      id: 'github',
+      name: 'GitHub',
+      handle: 'rsingh077/saasinsights-tech',
+      url: 'https://github.com/rsingh077/saasinsights-tech',
+      ariaLabel: 'View SaaSInsights on GitHub',
+    },
+  ] as readonly SocialProfile[],
   categories: [
-    { slug: 'crm', name: 'CRM', count: 24, icon: 'users' },
-    { slug: 'project-management', name: 'Project Management', count: 18, icon: 'kanban' },
+    { slug: 'crm', name: 'CRM', icon: 'users' },
+    { slug: 'project-management', name: 'Project Management', icon: 'kanban' },
   ],
   navItems: [
     { href: '/', label: 'Home' },
