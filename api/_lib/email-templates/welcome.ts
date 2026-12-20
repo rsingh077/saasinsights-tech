@@ -23,8 +23,11 @@ export function buildWelcomeEmail(params: {
   const subject = 'Welcome to SaaSInsights';
 
   const bodyHtml = `
+<p style="margin: 0 0 12px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; font-weight: 600; color: #0F172A;">
+  We&rsquo;re glad you&rsquo;re here.
+</p>
 <p style="margin: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; color: #334155;">
-  Welcome! Thank you for subscribing to <strong>${escapeEmailHtml(senderName)}</strong>, an independent SaaS research publication. Your subscription is now active and future briefings will arrive from <strong>${escapeEmailHtml(senderEmail)}</strong>.
+  Thank you for subscribing to <strong>${escapeEmailHtml(senderName)}</strong>, an independent SaaS research publication. Your subscription is now active and future briefings will arrive from <strong>${escapeEmailHtml(senderEmail)}</strong>.
 </p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 20px 0 24px 0; background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;">
   <tr>
@@ -40,8 +43,18 @@ export function buildWelcomeEmail(params: {
   </tr>
 </table>
 ${renderPrimaryButton('Explore Latest Research', SITE_HOME_URL)}
-<p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #64748B;">
+<p style="margin: 0 0 12px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6; font-weight: 600; color: #0F172A;">
+  Better software decisions start with better research.
+</p>
+<p style="margin: 0 0 20px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #64748B;">
   You can manage your preferences or unsubscribe anytime using the one-click link in the footer below.
+</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 16px 0;">
+  <tr><td height="1" bgcolor="#E2E8F0" style="background-color: #E2E8F0; font-size: 0; line-height: 0;">&nbsp;</td></tr>
+</table>
+<p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #0F172A;">
+  <strong>The SaaSInsights Editorial Team</strong><br />
+  <span style="color: #64748B; font-size: 13px;">Independent Software Research &amp; Editorial</span>
 </p>`.trim();
 
   const html = renderSharedEmailLayout({
@@ -61,6 +74,8 @@ ${renderPrimaryButton('Explore Latest Research', SITE_HOME_URL)}
   const text = [
     'Welcome to SaaSInsights',
     '',
+    "We're glad you're here.",
+    '',
     'Thank you for subscribing to SaaSInsights, an independent SaaS research publication. Your subscription is now active.',
     '',
     'What you can expect:',
@@ -70,6 +85,11 @@ ${renderPrimaryButton('Explore Latest Research', SITE_HOME_URL)}
     '- Independent research: Objective analysis free from vendor-paid rankings',
     '',
     `Explore latest research: ${SITE_HOME_URL}`,
+    '',
+    'Better software decisions start with better research.',
+    '',
+    'The SaaSInsights Editorial Team',
+    'Independent Software Research & Editorial',
     '',
     ...(safeUnsubUrl
       ? ['Unsubscribe anytime with one click:', safeUnsubUrl, '']

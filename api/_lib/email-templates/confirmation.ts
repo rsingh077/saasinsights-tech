@@ -42,8 +42,15 @@ ${renderPrimaryButton('Confirm Subscription', safeConfirmUrl)}
     </td>
   </tr>
 </table>
-<p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #64748B;">
+<p style="margin: 0 0 20px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #64748B;">
   If you did not request this subscription, no action is needed and your address will remain inactive.
+</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 0 0 16px 0;">
+  <tr><td height="1" bgcolor="#E2E8F0" style="background-color: #E2E8F0; font-size: 0; line-height: 0;">&nbsp;</td></tr>
+</table>
+<p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #0F172A;">
+  <strong>The SaaSInsights Editorial Team</strong><br />
+  <span style="color: #64748B; font-size: 13px;">Independent Software Research &amp; Editorial</span>
 </p>`.trim();
 
   const html = renderSharedEmailLayout({

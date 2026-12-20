@@ -1,6 +1,7 @@
 export const EMAIL_UNSUB_PLACEHOLDER = '__SAASINSIGHTS_UNSUBSCRIBE_URL__';
 export const SITE_HOME_URL = 'https://www.saasinsights.tech/';
 export const SITE_PRIVACY_URL = 'https://www.saasinsights.tech/privacy/';
+export const SITE_LOGO_ICON_URL = 'https://www.saasinsights.tech/brand-icon-96.png';
 export const DEFAULT_SENDER_NAME = 'SaaSInsights';
 export const DEFAULT_SENDER_EMAIL = 'newsletter@saasinsights.tech';
 
@@ -120,13 +121,30 @@ export function renderSharedEmailLayout(params: {
                 </table>
               </td>
             </tr>
-            <!-- Navy Editorial Header -->
+            <!-- Clean Light Branded Header (matches SiteLogo.astro) -->
             <tr>
-              <td bgcolor="#0B0F1A" style="background-color: #0B0F1A; padding: 26px 32px;">
-                <p style="margin: 0 0 6px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #06B6D4;">${escapeEmailHtml(eyebrow)}</p>
-                <p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF;">
-                  <a href="${SITE_HOME_URL}" target="_blank" rel="noopener noreferrer" style="color: #FFFFFF; text-decoration: none;">${escapeEmailHtml(senderName)}</a>
-                </p>
+              <td bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 24px 32px 20px 32px; border-bottom: 1px solid #E2E8F0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td align="left" style="vertical-align: middle;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td style="vertical-align: middle; padding-right: 10px;">
+                            <a href="${SITE_HOME_URL}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                              <img src="${SITE_LOGO_ICON_URL}" alt="${escapeEmailHtml(senderName)}" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0; border-radius: 8px;" />
+                            </a>
+                          </td>
+                          <td style="vertical-align: middle;">
+                            <a href="${SITE_HOME_URL}" target="_blank" rel="noopener noreferrer" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #0B0F1A; text-decoration: none; line-height: 1.1;">${escapeEmailHtml(senderName)}</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    <td align="right" style="vertical-align: middle;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2563EB;">${escapeEmailHtml(eyebrow)}</span>
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
             <!-- Main Content -->
