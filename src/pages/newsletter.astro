@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
+import { SITE_CONFIG } from '@/utils';
+---
+
+<BaseLayout
+  title="SaaSInsights Newsletter — Independent SaaS Research Briefings"
+  description="Subscribe to the SaaSInsights newsletter for independent SaaS reviews, side-by-side comparisons, and practical buying guides. Unsubscribe anytime with one click."
+  canonical="/newsletter/"
+>
+  <Fragment slot="header">
+    <Header />
+  </Fragment>
+
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+
+  <!-- Page Intro -->
+  <section class="bg-white border-b border-neutral-200 py-14 sm:py-16">
+    <div class="container mx-auto max-w-3xl px-4 text-center">
+      <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 rounded-full mb-4">
+        Independent SaaS Research
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 mb-4 tracking-tight">
+        The SaaSInsights Newsletter
+      </h1>
+      <p class="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
+        Hands-on software reviews, transparent pricing breakdowns, and side-by-side comparisons delivered from{' '}
+        <span class="font-medium text-neutral-800">{SITE_CONFIG.contactEmails.newsletter.address}</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Primary Subscription Form -->
+  <NewsletterSection
+    id="subscribe"
+    heading="Subscribe to Editorial Briefings"
+    description="Enter your work or personal email below. Single opt-in activation, zero vendor-sponsored placements, and one-click unsubscribe in every email."
+    headingLevel="h2"
+  />
+
+  <!-- What Subscribers Receive -->
+  <section class="section bg-white" aria-labelledby="newsletter-benefits-heading">
+    <div class="container mx-auto max-w-5xl px-4">
+      <header class="text-center max-w-2xl mx-auto mb-10">
+        <h2 id="newsletter-benefits-heading" class="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3">
+          What You&rsquo;ll Receive
+        </h2>
+        <p class="text-neutral-600">
+          Focused research briefings built for software buyers, operators, and technical teams.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="card p-6">
+          <span class="badge badge-category mb-3">Reviews</span>
+          <h3 class="text-lg font-semibold text-neutral-900 mb-2">Hands-On SaaS Evaluations</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Deep-dive product assessments covering real workflow friction, pricing tier traps, and documented scoring criteria.
+          </p>
+        </article>
+
+        <article class="card p-6">
+          <span class="badge badge-verdict mb-3">Comparisons</span>
+          <h3 class="text-lg font-semibold text-neutral-900 mb-2">Side-by-Side Breakdowns</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Direct head-to-head analyses across CRM and Project Management platforms so your team can shortlist faster.
+          </p>
+        </article>
+
+        <article class="card p-6">
+          <span class="badge badge-beta mb-3">Buying Guides</span>
+          <h3 class="text-lg font-semibold text-neutral-900 mb-2">Procurement Frameworks</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Structured checklists, migration readiness notes, and evaluation scorecards without vendor-paid rankings.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-10 rounded-xl border border-neutral-200 bg-neutral-50 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h3 class="text-base font-semibold text-neutral-900 mb-1">Privacy &amp; Delivery Standards</h3>
+          <p class="text-sm text-neutral-600">
+            We store only the minimal data required to deliver briefings and honor immediate one-click unsubscribes.
+            Read our <a href="/privacy/" class="text-brand-600 hover:underline font-medium">Privacy Policy</a>,{' '}
+            <a href="/editorial-policy/" class="text-brand-600 hover:underline font-medium">Editorial Policy</a>, or{' '}
+            <a href="/methodology/" class="text-brand-600 hover:underline font-medium">Methodology</a>.
+          </p>
+        </div>
+        <a href="/rss.xml" class="btn-secondary btn-sm shrink-0 no-underline">
+          Prefer RSS?
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
